@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   },
   description:
     "Free everyday calculators — age, percentage, BMI and loans. No sign-up, no tracking, calculations run in your browser.",
+  verification: {
+    google: "AixAHH4Xl0-gk_sGRX-W6xJUfcWGrxIwAuDoY0RR8UI",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
