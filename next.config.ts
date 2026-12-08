@@ -10,9 +10,15 @@ import type { NextConfig } from "next";
  * 'unsafe-inline' for scripts/styles (still blocking objects,
  * framing, foreign images and form targets), and is revisited if
  * a backend is ever added. See ARCHITECTURE.md.
+ *
+ * Google Analytics exception (added 2026-12-08, only active when
+ * NEXT_PUBLIC_GA_ID is set): gtag.js loads from
+ * www.googletagmanager.com, and GA4 sends events to
+ * www.google-analytics.com / region1.google-analytics.com.
+ * No other third-party origin is allowed.
  */
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" },
+  { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },
