@@ -9,6 +9,7 @@ import {
 } from "@/lib/calculators/percentage";
 import type { Dictionary } from "@/lib/i18n/getDictionary";
 import CalculatorShell from "./CalculatorShell";
+import ResultActions from "./ResultActions";
 import StatGrid from "./StatGrid";
 
 interface PercentageCalculatorProps {
@@ -20,10 +21,15 @@ interface PercentageCalculatorProps {
  * All maths lives in lib/calculators/percentage.ts; this component
  * only wires inputs, mode switching, validation and clipboard.
  * Results are shown statically (no count-up animation).
+ *
+ * Design rule (owner request): the form reads like a question, so an
+ * ordinary person knows instantly what goes where — no algebra
+ * letters (no X/Y), no guessing which box is which. The numbers sit
+ * inside the sentence itself: "What is [20] % of [250] ?"
  */
 
-const inputClass =
-  "w-full rounded-xl border border-white/20 bg-navy-950/60 px-4 py-3.5 text-base font-semibold text-ink transition hover:border-lavender/50 focus:border-brand-light focus:outline-none focus:ring-4 focus:ring-brand/30";
+const blankClass =
+  "mx-1 inline-block w-24 rounded-xl border border-brand-light/60 bg-navy-950/60 px-3 py-2 text-center text-lg font-extrabold text-ink transition placeholder:text-muted-2/60 hover:border-lavender/60 focus:border-brand-light focus:outline-none focus:ring-4 focus:ring-brand/30 sm:w-28";
 
 export default function PercentageCalculator({ dict }: PercentageCalculatorProps) {
   const [mode, setMode] = useState<PercentageMode>("of");
@@ -31,14 +37,13 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
   const [second, setSecond] = useState("");
   const [errorKey, setErrorKey] = useState<keyof Dictionary["percentage"]["errors"] | null>(null);
   const [result, setResult] = useState<PercentageResult | null>(null);
-  const [copied, setCopied] = useState(false);
 
   const labels =
     mode === "of"
-      ? { first: dict.percentLabel, firstHint: dict.percentHint, second: dict.valueLabel, secondHint: dict.valueHint }
+      ? { first: dict.percentLabel, firstHint: dict.percentHint, second: dict.valueLabel, secondHint: dict.valueHint, firstPlaceholder: "20", secondPlaceholder: "250" }
       : mode === "is"
-        ? { first: dict.partLabel, firstHint: dict.partHint, second: dict.wholeLabel, secondHint: dict.wholeHint }
-        : { first: dict.fromLabel, firstHint: dict.fromHint, second: dict.toLabel, secondHint: dict.toHint };
+        ? { first: dict.partLabel, firstHint: dict.partHint, second: dict.wholeLabel, secondHint: dict.wholeHint, firstPlaceholder: "50", secondPlaceholder: "250" }
+        : { first: dict.fromLabel, firstHint: dict.fromHint, second: dict.toLabel, secondHint: dict.toHint, firstPlaceholder: "100", secondPlaceholder: "120" };
 
   const runCalculation = (m: PercentageMode, a: string, b: string) => {
     const calc = calculatePercentage(m, a, b);
@@ -49,7 +54,6 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
     }
     setErrorKey(null);
     setResult(calc.result);
-    setCopied(false);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -57,13 +61,12 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
     runCalculation(mode, first, second);
   };
 
+  // Switching modes keeps what was typed — the user only picked the
+  // wrong question, they should not lose their numbers.
   const handleModeChange = (m: PercentageMode) => {
     setMode(m);
-    setFirst("");
-    setSecond("");
     setErrorKey(null);
     setResult(null);
-    setCopied(false);
   };
 
   const handleClear = () => {
@@ -71,7 +74,6 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
     setSecond("");
     setErrorKey(null);
     setResult(null);
-    setCopied(false);
   };
 
   const handleTryExample = () => {
@@ -90,31 +92,16 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
     return `${formatNumber(r.first)} → ${formatNumber(r.second)} = ${sign}${formatNumber(r.answer)}% (${direction})`;
   };
 
-  const handleCopy = async () => {
-    if (!result) return;
+  const copyText = ((): string => {
+    if (!result) return "";
     const text = working(result);
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-      } catch {
-        /* clipboard unavailable — copy simply does nothing */
-      }
-      document.body.removeChild(ta);
-    }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2200);
-  };
+    return text;
+  })();
 
-  const modes: Array<{ id: PercentageMode; label: string }> = [
-    { id: "of", label: dict.modeOf },
-    { id: "is", label: dict.modeIs },
-    { id: "change", label: dict.modeChange },
+  const modes: Array<{ id: PercentageMode; label: string; example: string }> = [
+    { id: "of", label: dict.modeOf, example: dict.modeOfExample },
+    { id: "is", label: dict.modeIs, example: dict.modeIsExample },
+    { id: "change", label: dict.modeChange, example: dict.modeChangeExample },
   ];
 
   const stats = result
@@ -141,7 +128,8 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
   return (
     <CalculatorShell title={dict.title} description={dict.description} badge="Free · No sign-up">
       <form onSubmit={handleSubmit} noValidate>
-        <div role="group" aria-label={dict.modeLabel} className="flex flex-wrap gap-2">
+        <p className="mb-3 text-[13.5px] font-bold tracking-wide text-lavender-soft">{dict.modeLabel}</p>
+        <div role="group" aria-label={dict.modeLabel} className="grid gap-2 sm:grid-cols-3">
           {modes.map((m) => (
             <button
               key={m.id}
@@ -150,48 +138,113 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
               onClick={() => handleModeChange(m.id)}
               className={
                 mode === m.id
-                  ? "rounded-full bg-gradient-to-r from-brand-deep to-indigo-600 px-4 py-2.5 text-sm font-extrabold text-white shadow-lg shadow-brand/40"
-                  : "rounded-full border border-white/20 bg-white/5 px-4 py-2.5 text-sm font-bold text-lavender-soft transition hover:bg-white/10"
+                  ? "rounded-2xl bg-gradient-to-r from-brand-deep to-indigo-600 px-4 py-3 text-left shadow-lg shadow-brand/40"
+                  : "rounded-2xl border border-white/20 bg-white/5 px-4 py-3 text-left transition hover:bg-white/10"
               }
             >
-              {m.label}
+              <span className="block text-sm font-extrabold text-white">{m.label}</span>
+              <span className="mt-0.5 block text-[13px] font-semibold text-lavender-soft/80">{m.example}</span>
             </button>
           ))}
         </div>
 
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="pct-first" className="mb-2 block text-[13.5px] font-bold tracking-wide text-lavender-soft">
-              {labels.first}
-            </label>
-            <input
-              type="text"
-              inputMode="decimal"
-              id="pct-first"
-              name="pct-first"
-              autoComplete="off"
-              value={first}
-              onChange={(e) => setFirst(e.target.value)}
-              className={inputClass}
-            />
-            <p className="mt-1.5 text-[13px] text-muted-2">{labels.firstHint}</p>
-          </div>
-          <div>
-            <label htmlFor="pct-second" className="mb-2 block text-[13.5px] font-bold tracking-wide text-lavender-soft">
-              {labels.second}
-            </label>
-            <input
-              type="text"
-              inputMode="decimal"
-              id="pct-second"
-              name="pct-second"
-              autoComplete="off"
-              value={second}
-              onChange={(e) => setSecond(e.target.value)}
-              className={inputClass}
-            />
-            <p className="mt-1.5 text-[13px] text-muted-2">{labels.secondHint}</p>
-          </div>
+        <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+          <p className="text-[clamp(19px,4.5vw,26px)] font-bold leading-[2.1] text-ink">
+            {mode === "of" && (
+              <>
+                What is{" "}
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  id="pct-first"
+                  name="pct-first"
+                  autoComplete="off"
+                  aria-label={labels.first}
+                  placeholder={labels.firstPlaceholder}
+                  value={first}
+                  onChange={(e) => setFirst(e.target.value)}
+                  className={blankClass}
+                />
+                % of{" "}
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  id="pct-second"
+                  name="pct-second"
+                  autoComplete="off"
+                  aria-label={labels.second}
+                  placeholder={labels.secondPlaceholder}
+                  value={second}
+                  onChange={(e) => setSecond(e.target.value)}
+                  className={blankClass}
+                />
+                ?
+              </>
+            )}
+            {mode === "is" && (
+              <>
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  id="pct-first"
+                  name="pct-first"
+                  autoComplete="off"
+                  aria-label={labels.first}
+                  placeholder={labels.firstPlaceholder}
+                  value={first}
+                  onChange={(e) => setFirst(e.target.value)}
+                  className={blankClass}
+                />
+                is what % of{" "}
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  id="pct-second"
+                  name="pct-second"
+                  autoComplete="off"
+                  aria-label={labels.second}
+                  placeholder={labels.secondPlaceholder}
+                  value={second}
+                  onChange={(e) => setSecond(e.target.value)}
+                  className={blankClass}
+                />
+                ?
+              </>
+            )}
+            {mode === "change" && (
+              <>
+                From{" "}
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  id="pct-first"
+                  name="pct-first"
+                  autoComplete="off"
+                  aria-label={labels.first}
+                  placeholder={labels.firstPlaceholder}
+                  value={first}
+                  onChange={(e) => setFirst(e.target.value)}
+                  className={blankClass}
+                />
+                to{" "}
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  id="pct-second"
+                  name="pct-second"
+                  autoComplete="off"
+                  aria-label={labels.second}
+                  placeholder={labels.secondPlaceholder}
+                  value={second}
+                  onChange={(e) => setSecond(e.target.value)}
+                  className={blankClass}
+                />
+              </>
+            )}
+          </p>
+          <p className="mt-3 text-[13px] text-muted-2">
+            {labels.firstHint} {labels.secondHint}
+          </p>
         </div>
 
         {errorKey && (
@@ -199,6 +252,13 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
             {dict.errors[errorKey]}
           </p>
         )}
+
+        <p className="mt-5 text-sm text-muted">
+          {dict.tryExample}{" "}
+          <button type="button" onClick={handleTryExample} className="font-bold text-lavender hover:underline">
+            {dict.tryButton}
+          </button>
+        </p>
 
         <div className="mt-5 flex flex-wrap gap-3">
           <button
@@ -220,13 +280,6 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
         </div>
       </form>
 
-      <p className="mt-4 text-sm text-muted">
-        {dict.tryExample}{" "}
-        <button type="button" onClick={handleTryExample} className="font-bold text-lavender hover:underline">
-          {dict.tryButton}
-        </button>
-      </p>
-
       {result && (
         <div className="mt-6 animate-rise" aria-live="polite">
           <div className="rounded-3xl border border-brand-light/40 bg-gradient-to-br from-brand/30 via-indigo-600/15 to-blue-600/10 p-5 sm:p-7">
@@ -244,14 +297,13 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
           <StatGrid stats={stats} />
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={handleCopy}
-              className="rounded-xl border border-sky-400/40 bg-blue-600/25 px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-blue-600/40"
-            >
-              {dict.copy}
-            </button>
-            {copied && <span className="text-sm font-bold text-emerald-300">{dict.copied}</span>}
+            <ResultActions
+              text={copyText}
+              copyLabel={dict.copy}
+              copiedLabel={dict.copied}
+              shareLabel={dict.share}
+              sharedLabel={dict.shared}
+            />
           </div>
         </div>
       )}

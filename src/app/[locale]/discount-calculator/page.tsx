@@ -4,10 +4,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import DiscountCalculator from "@/components/DiscountCalculator";
 import Faq from "@/components/Faq";
-import { discountContent } from "@/content/calculators/discount.en";
-import { getCalculator } from "@/lib/calculators/registry";
+import { getCalculatorContent } from "@/content/calculators/loader";
+import { getLocalizedCalculators, type LocalizedCalculator } from "@/content/calculators/loader";
 import { getDictionary } from "@/lib/i18n/getDictionary";
-import { isLocale, locales } from "@/lib/i18n/locales";
+import { localeAlternates } from "@/lib/i18n/alternates";
+import { isLocale, locales, openGraphLocales } from "@/lib/i18n/locales";
 import { getSiteUrl } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -22,27 +23,29 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const base = getSiteUrl();
+  const dict = getDictionary(locale);
+  const content = getCalculatorContent("discount-calculator", locale);
   return {
-    title: "Discount Calculator — Sale Price, Savings & Original Price",
-    description: discountContent.description,
+    title: content.title,
+    description: content.description,
     alternates: {
       canonical: `${base}/${locale}/discount-calculator`,
-      languages: { en: `${base}/en/discount-calculator`, "x-default": `${base}/en/discount-calculator` },
+      languages: localeAlternates(base, "/discount-calculator"),
     },
     openGraph: {
-      title: "Discount Calculator — How Much Do You Save?",
-      description: discountContent.description,
+      title: content.title,
+      description: content.description,
       url: `${base}/${locale}/discount-calculator`,
       images: [
         {
           url: `${base}/og-image.png`,
           width: 1200,
           height: 630,
-          alt: "AllCalcHub — Every calculation you need, all in one place.",
+          alt: dict.site.description,
         },
       ],
       siteName: "AllCalcHub",
-      locale: "en_US",
+      locale: openGraphLocales[locale] ?? "en_US",
       type: "website",
     },
   };
@@ -53,6 +56,7 @@ export default async function DiscountCalculatorPage({ params }: { params: Promi
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
   const base = getSiteUrl();
+  const content = getCalculatorContent("discount-calculator", locale);
   const pageUrl = `${base}/${locale}/discount-calculator`;
 
   const jsonLd = {
@@ -60,16 +64,16 @@ export default async function DiscountCalculatorPage({ params }: { params: Promi
     "@graph": [
       {
         "@type": "WebApplication",
-        name: "Discount Calculator",
+        name: content.title,
         url: pageUrl,
         applicationCategory: "UtilitiesApplication",
         operatingSystem: "Any",
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        description: discountContent.description,
+        description: content.description,
       },
       {
         "@type": "FAQPage",
-        mainEntity: discountContent.faqs.map((f) => ({
+        mainEntity: content.faqs.map((f) => ({
           "@type": "Question",
           name: f.question,
           acceptedAnswer: { "@type": "Answer", text: f.answer },
@@ -78,19 +82,20 @@ export default async function DiscountCalculatorPage({ params }: { params: Promi
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${base}/${locale}` },
-          { "@type": "ListItem", position: 2, name: "Discount Calculator", item: pageUrl },
+          { "@type": "ListItem", position: 1, name: dict.nav.home, item: `${base}/${locale}` },
+          { "@type": "ListItem", position: 2, name: content.title, item: pageUrl },
         ],
       },
     ],
   };
 
-  const related = discountContent.related
-    .map((slug) => getCalculator(slug))
-    .filter((c): c is NonNullable<typeof c> => Boolean(c));
+  const localized = getLocalizedCalculators(locale);
+  const related = content.related
+    .map((slug) => localized.find((c) => c.slug === slug))
+    .filter((c): c is LocalizedCalculator => Boolean(c));
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pb-20">
+    <div className="calculator-view mx-auto max-w-6xl px-5">
       {/* Hero */}
       <section className="pt-14 text-center sm:pt-16" aria-labelledby="discount-title">
         <p className="inline-flex items-center gap-2 rounded-full border border-brand-light/40 bg-brand/15 px-4 py-2 text-[13px] font-bold text-lavender-soft animate-fade-in">
@@ -118,7 +123,7 @@ export default async function DiscountCalculatorPage({ params }: { params: Promi
         </h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {[
-            { n: "1", t: "Pick a direction", d: "Original price to sale price, or sale price back to the original price." },
+            { n: "1", t: "Pick a direction", d: "I know the original price, or I know the sale price." },
             { n: "2", t: "Enter price and discount", d: "Type the price in your own currency and the discount percentage." },
             { n: "3", t: "See what you save and pay", d: "The amount saved, the final price and the original price, all in your currency." },
           ].map((s, i) => (
@@ -144,15 +149,15 @@ export default async function DiscountCalculatorPage({ params }: { params: Promi
           <div className="rounded-3xl border border-brand-light/40 bg-gradient-to-br from-navy-700 to-navy-900 p-6 shadow-xl sm:p-7">
             <h3 className="text-lg font-extrabold">The formula</h3>
             <code className="mt-3 block overflow-x-auto rounded-xl border border-white/10 bg-navy-950/70 px-4 py-4 text-[15.5px] font-bold text-amber-200">
-              {discountContent.formulaCode}
+              {content.formulaCode}
             </code>
-            <p className="mt-4 text-[15px] text-muted">{discountContent.formula}</p>
+            <p className="mt-4 text-[15px] text-muted">{content.formula}</p>
           </div>
           <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-7">
-            <h3 className="text-lg font-extrabold">{discountContent.workedExample.heading}</h3>
-            <p className="mt-2 text-[15px] text-muted">{discountContent.workedExample.input}</p>
+            <h3 className="text-lg font-extrabold">{content.workedExample.heading}</h3>
+            <p className="mt-2 text-[15px] text-muted">{content.workedExample.input}</p>
             <p className="mt-4 rounded-xl border border-brand-light/40 bg-brand/15 px-4 py-3.5 font-bold">
-              {discountContent.workedExample.result}
+              {content.workedExample.result}
             </p>
           </div>
         </div>
@@ -164,7 +169,7 @@ export default async function DiscountCalculatorPage({ params }: { params: Promi
         <h2 id="faq-title" className="mt-2 text-[clamp(26px,3.6vw,34px)] font-extrabold tracking-tight">
           {dict.discount.faqTitle}
         </h2>
-        <Faq items={discountContent.faqs} />
+        <Faq items={content.faqs} />
       </section>
 
       {/* Related calculators */}

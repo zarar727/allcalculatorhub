@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { calculateAge, formatLong, validateAgeInputs, type AgeResult } from "@/lib/calculators/age";
 import type { Dictionary } from "@/lib/i18n/getDictionary";
 import CalculatorShell from "./CalculatorShell";
+import ResultActions from "./ResultActions";
 import DateField from "./DateField";
 import ResultCard from "./ResultCard";
 
@@ -36,7 +37,9 @@ export default function AgeCalculator({ dict }: AgeCalculatorProps) {
   const [errorKey, setErrorKey] = useState<keyof Dictionary["age"]["errors"] | null>(null);
   const [result, setResult] = useState<AgeResult | null>(null);
   const [display, setDisplay] = useState<Record<string, string>>({});
-  const [copied, setCopied] = useState(false);
+  // Zodiac sign is optional — on by default, uncheck to hide it
+  // from the result and from the copied/shared text.
+  const [showZodiac, setShowZodiac] = useState(true);
   const resultRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number>(0);
   const reducedMotion = useRef(false);
@@ -101,7 +104,6 @@ export default function AgeCalculator({ dict }: AgeCalculatorProps) {
       setErrorKey(null);
       setResult(calc.result);
       animateCounts(calc.result);
-      setCopied(false);
       requestAnimationFrame(() => {
         resultRef.current?.scrollIntoView({
           behavior: reducedMotion.current ? "auto" : "smooth",
@@ -123,7 +125,6 @@ export default function AgeCalculator({ dict }: AgeCalculatorProps) {
     setErrorKey(null);
     setResult(null);
     setDisplay({});
-    setCopied(false);
   };
 
   const handleTryExample = () => {
@@ -132,29 +133,14 @@ export default function AgeCalculator({ dict }: AgeCalculatorProps) {
     runCalculation("2000-01-01", "2026-01-01");
   };
 
-  const handleCopy = async () => {
-    if (!result) return;
+  const copyText = ((): string => {
+    if (!result) return "";
     const text =
       `I am ${result.years} years, ${result.months} months and ${result.days} days old ` +
-      `(${fmt(result.totalDays)} days lived). Born on a ${result.weekday} (${result.zodiac}). ` +
+      `(${fmt(result.totalDays)} days lived). Born on a ${result.weekday}${showZodiac ? ` (${result.zodiac})` : ""}. ` +
       `Next birthday: ${formatLong(result.nextBirthday)} — in ${result.daysToNext} days.`;
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-      } catch {
-        /* clipboard unavailable — copy simply does nothing */
-      }
-      document.body.removeChild(ta);
-    }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2200);
-  };
+    return text;
+  })();
 
   return (
     <CalculatorShell title={dict.title} description={dict.description} badge="Free · No sign-up">
@@ -183,6 +169,23 @@ export default function AgeCalculator({ dict }: AgeCalculatorProps) {
           </p>
         )}
 
+        <p className="mt-5 text-sm text-muted">
+          {dict.tryExample}{" "}
+          <button type="button" onClick={handleTryExample} className="font-bold text-lavender hover:underline">
+            {dict.tryButton}
+          </button>
+        </p>
+
+        <label className="mt-4 flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-muted">
+          <input
+            type="checkbox"
+            checked={showZodiac}
+            onChange={(e) => setShowZodiac(e.target.checked)}
+            className="h-4 w-4 shrink-0 accent-violet-500"
+          />
+          {dict.zodiacToggle}
+        </label>
+
         <div className="mt-5 flex flex-wrap gap-3">
           <button
             type="submit"
@@ -203,25 +206,17 @@ export default function AgeCalculator({ dict }: AgeCalculatorProps) {
         </div>
       </form>
 
-      <p className="mt-4 text-sm text-muted">
-        {dict.tryExample}{" "}
-        <button type="button" onClick={handleTryExample} className="font-bold text-lavender hover:underline">
-          {dict.tryButton}
-        </button>
-      </p>
-
       {result && (
         <div ref={resultRef}>
-          <ResultCard result={result} display={display} dict={dict} />
+          <ResultCard result={result} display={display} dict={dict} showZodiac={showZodiac} />
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={handleCopy}
-              className="rounded-xl border border-sky-400/40 bg-blue-600/25 px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-blue-600/40"
-            >
-              {dict.copy}
-            </button>
-            {copied && <span className="text-sm font-bold text-emerald-300">{dict.copied}</span>}
+            <ResultActions
+              text={copyText}
+              copyLabel={dict.copy}
+              copiedLabel={dict.copied}
+              shareLabel={dict.share}
+              sharedLabel={dict.shared}
+            />
           </div>
         </div>
       )}

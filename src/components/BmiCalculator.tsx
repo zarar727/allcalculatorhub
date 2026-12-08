@@ -3,12 +3,17 @@
 import { useState } from "react";
 import {
   calculateBmi,
+  calculateBmiFeetInches,
   calculateBmiImperial,
+  cmToInches,
+  kgToLb,
+  round1,
   type BmiResult,
   type BmiUnit,
 } from "@/lib/calculators/bmi";
 import type { Dictionary } from "@/lib/i18n/getDictionary";
 import CalculatorShell from "./CalculatorShell";
+import ResultActions from "./ResultActions";
 import StatGrid from "./StatGrid";
 
 interface BmiCalculatorProps {
@@ -29,12 +34,16 @@ export default function BmiCalculator({ dict }: BmiCalculatorProps) {
   const [unit, setUnit] = useState<BmiUnit>("metric");
   const [weight, setWeight] = useState("");
   const [height, setHeight] = useState("");
+  // Feet + inches, for people who think in ft and in (5 ft 9 in),
+  // not in total inches (69 in).
+  const [feet, setFeet] = useState("");
+  const [inches, setInches] = useState("");
   const [errorKey, setErrorKey] = useState<keyof Dictionary["bmi"]["errors"] | null>(null);
   const [result, setResult] = useState<BmiResult | null>(null);
-  const [copied, setCopied] = useState(false);
 
-  const runCalculation = (u: BmiUnit, w: string, h: string) => {
-    const calc = u === "metric" ? calculateBmi(w, h) : calculateBmiImperial(w, h);
+  const runCalculation = (u: BmiUnit, w: string, h: string, f = "", i = "") => {
+    const calc =
+      u === "metric" ? calculateBmi(w, h) : u === "imperial" ? calculateBmiImperial(w, h) : calculateBmiFeetInches(w, f, i);
     if (!calc.ok) {
       setErrorKey(calc.error as keyof Dictionary["bmi"]["errors"]);
       setResult(null);
@@ -42,68 +51,74 @@ export default function BmiCalculator({ dict }: BmiCalculatorProps) {
     }
     setErrorKey(null);
     setResult(calc.result);
-    setCopied(false);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    runCalculation(unit, weight, height);
+    runCalculation(unit, weight, height, feet, inches);
   };
 
   const handleUnitChange = (u: BmiUnit) => {
     setUnit(u);
     setWeight("");
     setHeight("");
+    setFeet("");
+    setInches("");
     setErrorKey(null);
     setResult(null);
-    setCopied(false);
   };
 
   const handleClear = () => {
     setWeight("");
     setHeight("");
+    setFeet("");
+    setInches("");
     setErrorKey(null);
     setResult(null);
-    setCopied(false);
   };
 
   const handleTryExample = () => {
     setUnit("metric");
     setWeight("70");
     setHeight("175");
+    setFeet("");
+    setInches("");
     runCalculation("metric", "70", "175");
   };
 
   const categoryName = (r: BmiResult): string => dict[r.category];
 
-  const handleCopy = async () => {
-    if (!result) return;
-    const text =
-      `My BMI is ${result.bmi} (${categoryName(result)}). ` +
-      `Weight ${result.weightKg} kg, height ${result.heightCm} cm. ` +
-      `Healthy weight range: ${result.healthyMinKg} – ${result.healthyMaxKg} kg.`;
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-      } catch {
-        /* clipboard unavailable — copy simply does nothing */
-      }
-      document.body.removeChild(ta);
-    }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2200);
+  // Result figures in the unit the user typed: kg/cm for metric,
+  // lb/in for imperial, lb/ft+in for feet and inches.
+  const weightDisplay = (r: BmiResult) =>
+    unit === "metric" ? `${r.weightKg} kg` : `${round1(kgToLb(r.weightKg))} lb`;
+  const heightDisplay = (r: BmiResult) => {
+    if (unit === "metric") return `${r.heightCm} cm`;
+    if (unit === "imperial") return `${round1(cmToInches(r.heightCm))} in`;
+    const totalInches = cmToInches(r.heightCm);
+    const ft = Math.floor(totalInches / 12);
+    return `${ft} ft ${round1(totalInches - ft * 12)} in`;
   };
+  const rangeDisplay = (r: BmiResult) =>
+    unit === "metric"
+      ? `${r.healthyMinKg} – ${r.healthyMaxKg} kg`
+      : `${round1(kgToLb(r.healthyMinKg))} – ${round1(kgToLb(r.healthyMaxKg))} lb`;
+
+  const copyText = ((): string => {
+    if (!result) return "";
+    const text =
+      `My BMI is ${result.bmi} (${categoryName(result)}; Asian action points: ${dict[result.asianCategory]}). ` +
+      `Weight ${weightDisplay(result)}, height ${heightDisplay(result)}. ` +
+      `Healthy weight range: ${rangeDisplay(result)}. ${dict.adultsOnly}`;
+    return text;
+  })();
 
   const weightLabel = unit === "metric" ? dict.weightLabel : dict.weightLbLabel;
   const weightHint = unit === "metric" ? dict.weightHint : dict.weightLbHint;
   const heightLabel = unit === "metric" ? dict.heightLabel : dict.heightInLabel;
   const heightHint = unit === "metric" ? dict.heightHint : dict.heightInHint;
+  const heightStatLabel =
+    unit === "feetInches" ? `${dict.heightFeetLabel} & ${dict.heightInchesLabel}` : heightLabel;
 
   return (
     <CalculatorShell title={dict.title} description={dict.description} badge="Free · No sign-up">
@@ -113,6 +128,7 @@ export default function BmiCalculator({ dict }: BmiCalculatorProps) {
             [
               { id: "metric", label: dict.metricLabel },
               { id: "imperial", label: dict.imperialLabel },
+              { id: "feetInches", label: dict.feetInchesLabel },
             ] as Array<{ id: BmiUnit; label: string }>
           ).map((u) => (
             <button
@@ -148,29 +164,82 @@ export default function BmiCalculator({ dict }: BmiCalculatorProps) {
             />
             <p className="mt-1.5 text-[13px] text-muted-2">{weightHint}</p>
           </div>
-          <div>
-            <label htmlFor="bmi-height" className="mb-2 block text-[13.5px] font-bold tracking-wide text-lavender-soft">
-              {heightLabel}
-            </label>
-            <input
-              type="text"
-              inputMode="decimal"
-              id="bmi-height"
-              name="bmi-height"
-              autoComplete="off"
-              value={height}
-              onChange={(e) => setHeight(e.target.value)}
-              className={inputClass}
-            />
-            <p className="mt-1.5 text-[13px] text-muted-2">{heightHint}</p>
-          </div>
+          {unit === "feetInches" ? (
+            <div>
+              <span className="mb-2 block text-[13.5px] font-bold tracking-wide text-lavender-soft">{dict.heightLabel}</span>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="bmi-feet" className="mb-1.5 block text-[13px] font-semibold text-muted">
+                    {dict.heightFeetLabel}
+                  </label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    id="bmi-feet"
+                    name="bmi-feet"
+                    autoComplete="off"
+                    value={feet}
+                    onChange={(e) => setFeet(e.target.value)}
+                    placeholder="5"
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="bmi-inches" className="mb-1.5 block text-[13px] font-semibold text-muted">
+                    {dict.heightInchesLabel}
+                  </label>
+                  <input
+                    type="text"
+                    inputMode="decimal"
+                    id="bmi-inches"
+                    name="bmi-inches"
+                    autoComplete="off"
+                    value={inches}
+                    onChange={(e) => setInches(e.target.value)}
+                    placeholder="9"
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+              <p className="mt-1.5 text-[13px] text-muted-2">{dict.heightFtInHint}</p>
+            </div>
+          ) : (
+            <div>
+              <label htmlFor="bmi-height" className="mb-2 block text-[13.5px] font-bold tracking-wide text-lavender-soft">
+                {heightLabel}
+              </label>
+              <input
+                type="text"
+                inputMode="decimal"
+                id="bmi-height"
+                name="bmi-height"
+                autoComplete="off"
+                value={height}
+                onChange={(e) => setHeight(e.target.value)}
+                className={inputClass}
+              />
+              <p className="mt-1.5 text-[13px] text-muted-2">{heightHint}</p>
+            </div>
+          )}
         </div>
+
+        <p className="mt-4 text-[13.5px] text-muted">{dict.bandsNote}</p>
+        <p className="mt-2 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-[13.5px] font-semibold text-amber-100">
+          {dict.adultsOnly}
+        </p>
 
         {errorKey && (
           <p role="alert" className="mt-4 rounded-xl border border-rose-400/40 bg-rose-500/10 px-4 py-3 text-sm font-semibold text-rose-200">
             {dict.errors[errorKey]}
           </p>
         )}
+
+        <p className="mt-5 text-sm text-muted">
+          {dict.tryExample}{" "}
+          <button type="button" onClick={handleTryExample} className="font-bold text-lavender hover:underline">
+            {dict.tryButton}
+          </button>
+        </p>
 
         <div className="mt-5 flex flex-wrap gap-3">
           <button
@@ -192,13 +261,6 @@ export default function BmiCalculator({ dict }: BmiCalculatorProps) {
         </div>
       </form>
 
-      <p className="mt-4 text-sm text-muted">
-        {dict.tryExample}{" "}
-        <button type="button" onClick={handleTryExample} className="font-bold text-lavender hover:underline">
-          {dict.tryButton}
-        </button>
-      </p>
-
       {result && (
         <div className="mt-6 animate-rise" aria-live="polite">
           <div className="rounded-3xl border border-brand-light/40 bg-gradient-to-br from-brand/30 via-indigo-600/15 to-blue-600/10 p-5 sm:p-7">
@@ -215,25 +277,26 @@ export default function BmiCalculator({ dict }: BmiCalculatorProps) {
           <StatGrid
             stats={[
               { value: categoryName(result), label: dict.categoryLabel },
-              { value: `${result.healthyMinKg} – ${result.healthyMaxKg} kg`, label: dict.healthyRangeLabel },
-              { value: `${result.weightKg} kg`, label: dict.weightLabel },
-              { value: `${result.heightCm} cm`, label: dict.heightLabel },
+              { value: dict[result.asianCategory], label: dict.asianLabel },
+              { value: rangeDisplay(result), label: dict.healthyRangeLabel },
+              { value: weightDisplay(result), label: weightLabel },
+              { value: heightDisplay(result), label: heightStatLabel },
             ]}
           />
+          <p className="mt-3 text-[13px] text-muted-2">{dict.asianNote}</p>
 
           <p className="mt-4 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-[13.5px] leading-relaxed text-muted">
             {dict.disclaimer}
           </p>
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={handleCopy}
-              className="rounded-xl border border-sky-400/40 bg-blue-600/25 px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-blue-600/40"
-            >
-              {dict.copy}
-            </button>
-            {copied && <span className="text-sm font-bold text-emerald-300">{dict.copied}</span>}
+            <ResultActions
+              text={copyText}
+              copyLabel={dict.copy}
+              copiedLabel={dict.copied}
+              shareLabel={dict.share}
+              sharedLabel={dict.shared}
+            />
           </div>
         </div>
       )}

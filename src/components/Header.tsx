@@ -1,5 +1,7 @@
 import Link from "next/link";
 import HeaderSearch from "./HeaderSearch";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { getLocalizedCalculators } from "@/content/calculators/loader";
 import type { Dictionary } from "@/lib/i18n/getDictionary";
 import type { Locale } from "@/lib/i18n/locales";
 
@@ -42,7 +44,7 @@ export default function Header({ dict, locale }: HeaderProps) {
             </small>
           </span>
         </Link>
-        <HeaderSearch dict={dict} locale={locale} />
+        <HeaderSearch dict={dict} locale={locale} items={getLocalizedCalculators(locale)} />
         <nav aria-label={dict.nav.calculators} className="ml-auto flex items-center gap-1">
           <Link
             href={base}
@@ -69,9 +71,7 @@ export default function Header({ dict, locale }: HeaderProps) {
             {dict.nav.faq}
           </Link>
         </nav>
-        <span className="hidden rounded-full border border-brand-light/40 bg-brand/20 px-3 py-1.5 text-xs font-bold text-lavender-soft md:inline-block">
-          English
-        </span>
+        <LanguageSwitcher dict={dict} locale={locale} />
       </div>
     </header>
   );

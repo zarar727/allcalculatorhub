@@ -4,10 +4,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import BmiCalculator from "@/components/BmiCalculator";
 import Faq from "@/components/Faq";
-import { bmiContent } from "@/content/calculators/bmi.en";
-import { getCalculator } from "@/lib/calculators/registry";
+import { getCalculatorContent } from "@/content/calculators/loader";
+import { getLocalizedCalculators, type LocalizedCalculator } from "@/content/calculators/loader";
 import { getDictionary } from "@/lib/i18n/getDictionary";
-import { isLocale, locales } from "@/lib/i18n/locales";
+import { localeAlternates } from "@/lib/i18n/alternates";
+import { isLocale, locales, openGraphLocales } from "@/lib/i18n/locales";
 import { getSiteUrl } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -22,27 +23,29 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const base = getSiteUrl();
+  const dict = getDictionary(locale);
+  const content = getCalculatorContent("bmi-calculator", locale);
   return {
-    title: "BMI Calculator — Body Mass Index, Category & Healthy Weight Range",
-    description: bmiContent.description,
+    title: content.title,
+    description: content.description,
     alternates: {
       canonical: `${base}/${locale}/bmi-calculator`,
-      languages: { en: `${base}/en/bmi-calculator`, "x-default": `${base}/en/bmi-calculator` },
+      languages: localeAlternates(base, "/bmi-calculator"),
     },
     openGraph: {
-      title: "BMI Calculator — Body Mass Index & Healthy Weight",
-      description: bmiContent.description,
+      title: content.title,
+      description: content.description,
       url: `${base}/${locale}/bmi-calculator`,
       images: [
         {
           url: `${base}/og-image.png`,
           width: 1200,
           height: 630,
-          alt: "AllCalcHub — Every calculation you need, all in one place.",
+          alt: dict.site.description,
         },
       ],
       siteName: "AllCalcHub",
-      locale: "en_US",
+      locale: openGraphLocales[locale] ?? "en_US",
       type: "website",
     },
   };
@@ -53,6 +56,7 @@ export default async function BmiCalculatorPage({ params }: { params: Promise<{ 
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
   const base = getSiteUrl();
+  const content = getCalculatorContent("bmi-calculator", locale);
   const pageUrl = `${base}/${locale}/bmi-calculator`;
 
   const jsonLd = {
@@ -60,16 +64,16 @@ export default async function BmiCalculatorPage({ params }: { params: Promise<{ 
     "@graph": [
       {
         "@type": "WebApplication",
-        name: "BMI Calculator",
+        name: content.title,
         url: pageUrl,
         applicationCategory: "UtilitiesApplication",
         operatingSystem: "Any",
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        description: bmiContent.description,
+        description: content.description,
       },
       {
         "@type": "FAQPage",
-        mainEntity: bmiContent.faqs.map((f) => ({
+        mainEntity: content.faqs.map((f) => ({
           "@type": "Question",
           name: f.question,
           acceptedAnswer: { "@type": "Answer", text: f.answer },
@@ -78,19 +82,20 @@ export default async function BmiCalculatorPage({ params }: { params: Promise<{ 
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${base}/${locale}` },
-          { "@type": "ListItem", position: 2, name: "BMI Calculator", item: pageUrl },
+          { "@type": "ListItem", position: 1, name: dict.nav.home, item: `${base}/${locale}` },
+          { "@type": "ListItem", position: 2, name: content.title, item: pageUrl },
         ],
       },
     ],
   };
 
-  const related = bmiContent.related
-    .map((slug) => getCalculator(slug))
-    .filter((c): c is NonNullable<typeof c> => Boolean(c));
+  const localized = getLocalizedCalculators(locale);
+  const related = content.related
+    .map((slug) => localized.find((c) => c.slug === slug))
+    .filter((c): c is LocalizedCalculator => Boolean(c));
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pb-20">
+    <div className="calculator-view mx-auto max-w-6xl px-5">
       {/* Hero */}
       <section className="pt-14 text-center sm:pt-16" aria-labelledby="bmi-title">
         <p className="inline-flex items-center gap-2 rounded-full border border-brand-light/40 bg-brand/15 px-4 py-2 text-[13px] font-bold text-lavender-soft animate-fade-in">
@@ -118,7 +123,7 @@ export default async function BmiCalculatorPage({ params }: { params: Promise<{ 
         </h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {[
-            { n: "1", t: "Choose your units", d: "Metric (kg and cm) or imperial (lb and inches) — switch any time." },
+            { n: "1", t: "Choose your units", d: "Metric (kg and cm), imperial (lb and inches), or feet and inches — switch any time." },
             { n: "2", t: "Enter weight and height", d: "Type your weight and height into the labelled fields." },
             { n: "3", t: "See your BMI and healthy range", d: "Your BMI, your weight category, and the healthy weight range for your height." },
           ].map((s, i) => (
@@ -144,15 +149,15 @@ export default async function BmiCalculatorPage({ params }: { params: Promise<{ 
           <div className="rounded-3xl border border-brand-light/40 bg-gradient-to-br from-navy-700 to-navy-900 p-6 shadow-xl sm:p-7">
             <h3 className="text-lg font-extrabold">The formula</h3>
             <code className="mt-3 block overflow-x-auto rounded-xl border border-white/10 bg-navy-950/70 px-4 py-4 text-[15.5px] font-bold text-amber-200">
-              {bmiContent.formulaCode}
+              {content.formulaCode}
             </code>
-            <p className="mt-4 text-[15px] text-muted">{bmiContent.formula}</p>
+            <p className="mt-4 text-[15px] text-muted">{content.formula}</p>
           </div>
           <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-7">
-            <h3 className="text-lg font-extrabold">{bmiContent.workedExample.heading}</h3>
-            <p className="mt-2 text-[15px] text-muted">{bmiContent.workedExample.input}</p>
+            <h3 className="text-lg font-extrabold">{content.workedExample.heading}</h3>
+            <p className="mt-2 text-[15px] text-muted">{content.workedExample.input}</p>
             <p className="mt-4 rounded-xl border border-brand-light/40 bg-brand/15 px-4 py-3.5 font-bold">
-              {bmiContent.workedExample.result}
+              {content.workedExample.result}
             </p>
           </div>
         </div>
@@ -167,7 +172,7 @@ export default async function BmiCalculatorPage({ params }: { params: Promise<{ 
         <h2 id="faq-title" className="mt-2 text-[clamp(26px,3.6vw,34px)] font-extrabold tracking-tight">
           {dict.bmi.faqTitle}
         </h2>
-        <Faq items={bmiContent.faqs} />
+        <Faq items={content.faqs} />
       </section>
 
       {/* Related calculators */}

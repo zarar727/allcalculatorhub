@@ -45,6 +45,18 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  async redirects() {
+    return [
+      {
+        // The standalone Mortgage Calculator was merged into the Loan
+        // Calculator as its "Home loan" mode (final round, Section E).
+        // Old links and search results keep working.
+        source: "/:locale/mortgage-calculator",
+        destination: "/:locale/loan-calculator",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateDiscount, formatMoney, roundMoney } from "@/lib/calculators/discount";
+import { calculateDiscount, roundMoney } from "@/lib/calculators/discount";
 
 /**
  * Discount calculation tests.
@@ -138,16 +138,90 @@ describe("calculateDiscount — invalid inputs", () => {
   });
 });
 
-describe("roundMoney / formatMoney helpers", () => {
+describe("roundMoney helper", () => {
   it("rounds to 2 decimals", () => {
     expect(roundMoney(2.9985)).toBe(3);
     expect(roundMoney(49.995)).toBe(50);
     expect(roundMoney(16.994)).toBe(16.99);
   });
+  // Money formatting lives in ONE place now (lib/currency.ts) —
+  // see tests/numbers.test.ts. This module has no own formatMoney.
+});
 
-  it("formats money with commas and 2 decimals, no currency symbol", () => {
-    expect(formatMoney(1500)).toBe("1,500.00");
-    expect(formatMoney(500)).toBe("500.00");
-    expect(formatMoney(0)).toBe("0.00");
+describe("second discount (sequential)", () => {
+  it("20% then 10% off 1,000 = 720 (not 700)", () => {
+    const r = calculateDiscount("discount", "1000", "20", { secondPercent: "10" });
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.amountSaved).toBe(200);
+    expect(r.result.secondAmountSaved).toBe(80); // 10% of 800
+    expect(r.result.finalPrice).toBe(720);
+  });
+
+  it("no second discount keeps the old result", () => {
+    const r = calculateDiscount("discount", "1000", "20");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.secondDiscountPercent).toBe(0);
+    expect(r.result.secondAmountSaved).toBe(0);
+    expect(r.result.finalPrice).toBe(800);
+  });
+
+  it("reverse mode undoes both discounts: 720 paid after 20% + 10% = 1,000 original", () => {
+    const r = calculateDiscount("reverse", "720", "20", { secondPercent: "10" });
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.originalPrice).toBe(1000);
+    expect(r.result.amountSaved).toBe(200); // first discount
+    expect(r.result.secondAmountSaved).toBe(80); // second discount
+  });
+
+  it("second discount above 100 is rejected", () => {
+    const r = calculateDiscount("discount", "1000", "20", { secondPercent: "101" });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.error).toBe("secondPercentOutOfRange");
+  });
+});
+
+describe("VAT / GST", () => {
+  it("add 18% VAT to 1,000 = 180 tax, 1,180 total", () => {
+    const r = calculateDiscount("discount", "1000", "0", { vatMode: "add", vatRate: "18" });
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.vatAmount).toBe(180);
+    expect(r.result.priceWithVat).toBe(1180);
+  });
+
+  it("remove 18% VAT from 1,180 = 180 tax, 1,000 without tax", () => {
+    const r = calculateDiscount("discount", "1180", "0", { vatMode: "remove", vatRate: "18" });
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.vatAmount).toBe(180);
+    expect(r.result.priceWithVat).toBe(1000);
+  });
+
+  it("VAT applies after the discount: 1,000 - 20% = 800, + 18% VAT = 144 tax, 944 total", () => {
+    const r = calculateDiscount("discount", "1000", "20", { vatMode: "add", vatRate: "18" });
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.finalPrice).toBe(800);
+    expect(r.result.vatAmount).toBe(144);
+    expect(r.result.priceWithVat).toBe(944);
+  });
+
+  it("VAT rate is required when a VAT mode is chosen, and must be 0-100", () => {
+    expect(calculateDiscount("discount", "1000", "0", { vatMode: "add", vatRate: "" }).ok).toBe(false);
+    const missing = calculateDiscount("discount", "1000", "0", { vatMode: "add", vatRate: "" });
+    if (!missing.ok) expect(missing.error).toBe("vatRateRequired");
+    const tooHigh = calculateDiscount("discount", "1000", "0", { vatMode: "add", vatRate: "101" });
+    if (!tooHigh.ok) expect(tooHigh.error).toBe("vatRateOutOfRange");
+  });
+
+  it("no VAT mode means zero VAT and priceWithVat = final price", () => {
+    const r = calculateDiscount("discount", "1000", "20");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.vatAmount).toBe(0);
+    expect(r.result.priceWithVat).toBe(800);
   });
 });

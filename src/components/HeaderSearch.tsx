@@ -2,14 +2,19 @@
 
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { searchCalculators } from "@/lib/calculators/registry";
+import { usePathname, useRouter } from "next/navigation";
+import { searchItems } from "@/lib/calculators/registry";
+import type { LocalizedCalculator } from "@/content/calculators/loader";
 import type { Dictionary } from "@/lib/i18n/getDictionary";
 import type { Locale } from "@/lib/i18n/locales";
 
 interface HeaderSearchProps {
   dict: Dictionary;
   locale: Locale;
+  /** Localised search index (translated titles/descriptions), built
+   * by the server Header — the search box itself is a client
+   * component and must not import the content files directly. */
+  items: LocalizedCalculator[];
 }
 
 function SearchIcon({ className }: { className?: string }) {
@@ -39,17 +44,27 @@ function SearchIcon({ className }: { className?: string }) {
  * Desktop: inline input in the header bar. Mobile: a search icon
  * expands a full-width input row below the header bar.
  */
-export default function HeaderSearch({ dict, locale }: HeaderSearchProps) {
+export default function HeaderSearch({ dict, locale, items }: HeaderSearchProps) {
   const [query, setQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showResults, setShowResults] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
   const desktopInputRef = useRef<HTMLInputElement>(null);
   const mobileInputRef = useRef<HTMLInputElement>(null);
 
-  const results = useMemo(() => searchCalculators(query), [query]);
+  const results = useMemo(() => searchItems(items, query), [items, query]);
   const firstLive = results.find((c) => c.status === "live");
   const hasQuery = query.trim().length > 0;
+
+  // Homepage-only: the hero already has the big search bar, so the
+  // header search hides here and the homepage shows exactly ONE
+  // search bar. It stays on every calculator page, where it is the
+  // only search. (Placed after all hooks — an early return above
+  // them would break React's hook order.)
+  if (pathname === `/${locale}` || pathname === `/${locale}/`) {
+    return null;
+  }
 
   const goToFirstLive = () => {
     if (firstLive) {
@@ -116,7 +131,7 @@ export default function HeaderSearch({ dict, locale }: HeaderSearchProps) {
   );
 
   const inputClass =
-    "w-full rounded-xl border border-white/20 bg-navy-950/70 py-2.5 pl-10 pr-3 text-sm font-semibold text-ink placeholder:text-muted-2 focus:border-brand-light focus:outline-none focus:ring-4 focus:ring-brand/30";
+    "w-full rounded-xl border border-white/20 bg-navy-950/70 py-2.5 pl-10 pr-3 text-sm font-semibold text-ink shadow-[0_0_20px_rgba(124,92,255,0.25)] placeholder:text-muted-2 focus:border-brand-light focus:outline-none focus:ring-4 focus:ring-brand/30 focus:shadow-[0_0_36px_rgba(124,92,255,0.55)]";
 
   return (
     <>

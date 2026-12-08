@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateCompound, periodsPerYear, validateCompoundInputs } from "@/lib/calculators/compound";
+import { calculateCompound, futureValueOfDeposits, periodsPerYear, validateCompoundInputs } from "@/lib/calculators/compound";
 
 /**
  * Compound interest tests — the worked example on the page is
@@ -95,5 +95,69 @@ describe("calculateCompound — invalid inputs", () => {
     const r = calculateCompound(1000, 5, 10, "daily" as never);
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.error).toBe("frequencyInvalid");
+  });
+});
+
+describe("calculateCompound — currency", () => {
+  it("defaults to PKR and keeps the currency on the result", () => {
+    const r = calculateCompound(1000, 5, 10, "yearly");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.currency).toBe("PKR");
+    expect(r.result.finalAmount).toBeCloseTo(1628.89, 2);
+  });
+
+  it("keeps an explicit EUR currency", () => {
+    const r = calculateCompound(1000, 5, 10, "yearly", "EUR");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.currency).toBe("EUR");
+  });
+});
+
+describe("monthly deposit", () => {
+  it("no deposit is the plain compound result", () => {
+    const r = calculateCompound(1000, 5, 10, "yearly", "PKR", 0);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.monthlyDeposit).toBe(0);
+    expect(r.result.totalDeposits).toBe(0);
+    expect(r.result.finalAmount).toBeCloseTo(1628.89, 2);
+  });
+
+  it("monthly deposit grows: 100/month at 12% for 1 year = 1,268.25", () => {
+    // FV of 12 deposits of 100 at 1% per month: 100 * ((1.01^12 - 1) / 0.01) = 1,268.25
+    const r = calculateCompound(0 + 1, 12, 1, "yearly", "PKR", 100);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.totalDeposits).toBe(1200);
+    expect(futureValueOfDeposits(100, 12, 1)).toBeCloseTo(1268.25, 2);
+  });
+
+  it("0% rate: deposits add up with no interest", () => {
+    const r = calculateCompound(1000, 0, 2, "yearly", "PKR", 100);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.finalAmount).toBe(1000 + 2400);
+    expect(r.result.totalInterest).toBe(0);
+  });
+
+  it("total interest = final - principal - deposits", () => {
+    const r = calculateCompound(1000, 5, 10, "monthly", "PKR", 50);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.totalInterest).toBeCloseTo(
+      r.result.finalAmount - r.result.principal - r.result.totalDeposits,
+      2,
+    );
+    expect(r.result.breakdown).toHaveLength(10);
+    const breakdownInterest = r.result.breakdown.reduce((s, y) => s + y.interestEarned, 0);
+    expect(breakdownInterest).toBeCloseTo(r.result.totalInterest, 1);
+  });
+
+  it("negative deposit is rejected", () => {
+    const r = calculateCompound(1000, 5, 10, "yearly", "PKR", -50);
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.error).toBe("depositInvalid");
   });
 });

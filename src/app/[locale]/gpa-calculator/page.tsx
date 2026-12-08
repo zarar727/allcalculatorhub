@@ -4,11 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import GpaCalculator from "@/components/GpaCalculator";
 import Faq from "@/components/Faq";
-import { gpaContent } from "@/content/calculators/gpa.en";
-import { GRADE_LETTERS, GRADE_POINTS } from "@/lib/calculators/gpa";
-import { getCalculator } from "@/lib/calculators/registry";
+import { getCalculatorContent } from "@/content/calculators/loader";
+import { GPA_SCALES, scaleGradeLetters, type GpaScale } from "@/lib/calculators/gpa";
+import { getLocalizedCalculators, type LocalizedCalculator } from "@/content/calculators/loader";
 import { getDictionary } from "@/lib/i18n/getDictionary";
-import { isLocale, locales } from "@/lib/i18n/locales";
+import { localeAlternates } from "@/lib/i18n/alternates";
+import { isLocale, locales, openGraphLocales } from "@/lib/i18n/locales";
 import { getSiteUrl } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -23,27 +24,29 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const base = getSiteUrl();
+  const dict = getDictionary(locale);
+  const content = getCalculatorContent("gpa-calculator", locale);
   return {
-    title: "GPA Calculator — Calculate Your Grade Point Average (4.0 Scale)",
-    description: gpaContent.description,
+    title: content.title,
+    description: content.description,
     alternates: {
       canonical: `${base}/${locale}/gpa-calculator`,
-      languages: { en: `${base}/en/gpa-calculator`, "x-default": `${base}/en/gpa-calculator` },
+      languages: localeAlternates(base, "/gpa-calculator"),
     },
     openGraph: {
-      title: "GPA Calculator — Grade Point Average (4.0 Scale)",
-      description: gpaContent.description,
+      title: content.title,
+      description: content.description,
       url: `${base}/${locale}/gpa-calculator`,
       images: [
         {
           url: `${base}/og-image.png`,
           width: 1200,
           height: 630,
-          alt: "AllCalcHub — Every calculation you need, all in one place.",
+          alt: dict.site.description,
         },
       ],
       siteName: "AllCalcHub",
-      locale: "en_US",
+      locale: openGraphLocales[locale] ?? "en_US",
       type: "website",
     },
   };
@@ -54,6 +57,7 @@ export default async function GpaCalculatorPage({ params }: { params: Promise<{ 
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
   const base = getSiteUrl();
+  const content = getCalculatorContent("gpa-calculator", locale);
   const pageUrl = `${base}/${locale}/gpa-calculator`;
 
   const jsonLd = {
@@ -61,16 +65,16 @@ export default async function GpaCalculatorPage({ params }: { params: Promise<{ 
     "@graph": [
       {
         "@type": "WebApplication",
-        name: "GPA Calculator",
+        name: content.title,
         url: pageUrl,
         applicationCategory: "UtilitiesApplication",
         operatingSystem: "Any",
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        description: gpaContent.description,
+        description: content.description,
       },
       {
         "@type": "FAQPage",
-        mainEntity: gpaContent.faqs.map((f) => ({
+        mainEntity: content.faqs.map((f) => ({
           "@type": "Question",
           name: f.question,
           acceptedAnswer: { "@type": "Answer", text: f.answer },
@@ -79,19 +83,20 @@ export default async function GpaCalculatorPage({ params }: { params: Promise<{ 
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${base}/${locale}` },
-          { "@type": "ListItem", position: 2, name: "GPA Calculator", item: pageUrl },
+          { "@type": "ListItem", position: 1, name: dict.nav.home, item: `${base}/${locale}` },
+          { "@type": "ListItem", position: 2, name: content.title, item: pageUrl },
         ],
       },
     ],
   };
 
-  const related = gpaContent.related
-    .map((slug) => getCalculator(slug))
-    .filter((c): c is NonNullable<typeof c> => Boolean(c));
+  const localized = getLocalizedCalculators(locale);
+  const related = content.related
+    .map((slug) => localized.find((c) => c.slug === slug))
+    .filter((c): c is LocalizedCalculator => Boolean(c));
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pb-20">
+    <div className="calculator-view mx-auto max-w-6xl px-5">
       {/* Hero */}
       <section className="pt-14 text-center sm:pt-16" aria-labelledby="gpa-title">
         <p className="inline-flex items-center gap-2 rounded-full border border-brand-light/40 bg-brand/15 px-4 py-2 text-[13px] font-bold text-lavender-soft animate-fade-in">
@@ -120,8 +125,8 @@ export default async function GpaCalculatorPage({ params }: { params: Promise<{ 
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {[
             { n: "1", t: "Add your courses", d: "Start with three rows — add more (up to 12) or remove the ones you do not need." },
-            { n: "2", t: "Pick a grade and credits", d: "Choose each course's letter grade and enter its credit hours (0 to 10)." },
-            { n: "3", t: "See your GPA", d: "Your weighted GPA on the 4.0 scale, with total credits and total grade points." },
+            { n: "2", t: "Pick your scale, grade and credits", d: "Choose the scale your school uses, then each course's grade and its credit hours (0 to 10)." },
+            { n: "3", t: "See your GPA", d: "Your weighted GPA on your chosen scale, with total credits and total grade points." },
           ].map((s, i) => (
             <article key={s.n} className="rounded-3xl border border-white/10 bg-white/[0.04] p-6" style={{ "--d": `${i * 0.1}s` } as CSSProperties}>
               <div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-brand-deep to-indigo-600 text-lg font-extrabold text-white shadow-lg shadow-brand/40">
@@ -145,33 +150,54 @@ export default async function GpaCalculatorPage({ params }: { params: Promise<{ 
           <div className="rounded-3xl border border-brand-light/40 bg-gradient-to-br from-navy-700 to-navy-900 p-6 shadow-xl sm:p-7">
             <h3 className="text-lg font-extrabold">The formula</h3>
             <code className="mt-3 block overflow-x-auto rounded-xl border border-white/10 bg-navy-950/70 px-4 py-4 text-[15.5px] font-bold text-amber-200">
-              {gpaContent.formulaCode}
+              {content.formulaCode}
             </code>
-            <p className="mt-4 text-[15px] text-muted">{gpaContent.formula}</p>
+            <p className="mt-4 text-[15px] text-muted">{content.formula}</p>
           </div>
           <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-7">
-            <h3 className="text-lg font-extrabold">{gpaContent.workedExample.heading}</h3>
-            <p className="mt-2 text-[15px] text-muted">{gpaContent.workedExample.input}</p>
+            <h3 className="text-lg font-extrabold">{content.workedExample.heading}</h3>
+            <p className="mt-2 text-[15px] text-muted">{content.workedExample.input}</p>
             <p className="mt-4 rounded-xl border border-brand-light/40 bg-brand/15 px-4 py-3.5 font-bold">
-              {gpaContent.workedExample.result}
+              {content.workedExample.result}
             </p>
           </div>
         </div>
 
-        {/* Grade point scale table */}
+        {/* Grade point scale tables */}
         <div className="mt-4 rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-7">
           <h3 className="text-lg font-extrabold">{dict.gpa.scaleTitle}</h3>
-          <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
-            {GRADE_LETTERS.map((g) => (
-              <div key={g} className="rounded-xl border border-white/10 bg-navy-950/60 px-3 py-3 text-center">
-                <span className="block text-lg font-extrabold">{g}</span>
-                <span className="mt-0.5 block text-sm font-semibold text-muted tabular-nums">
-                  {GRADE_POINTS[g].toFixed(1)}
-                </span>
+          <div className="mt-4 space-y-6">
+            {(
+              [
+                { scale: "four" as GpaScale, heading: dict.gpa.scaleTableFour },
+                { scale: "five" as GpaScale, heading: dict.gpa.scaleTableFive },
+                { scale: "ten" as GpaScale, heading: dict.gpa.scaleTableTen },
+              ] as const
+            ).map(({ scale, heading }) => (
+              <div key={scale}>
+                <h4 className="text-[15px] font-extrabold text-lavender-soft">{heading}</h4>
+                <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+                  {scaleGradeLetters(scale).map((g) => (
+                    <div key={g} className="rounded-xl border border-white/10 bg-navy-950/60 px-3 py-3 text-center">
+                      <span className="block text-lg font-extrabold">{g}</span>
+                      <span className="mt-0.5 block text-sm font-semibold text-muted tabular-nums">
+                        {GPA_SCALES[scale].grades[g].toFixed(1)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
             ))}
+            <div>
+              <h4 className="text-[15px] font-extrabold text-lavender-soft">{dict.gpa.scaleTablePercentage}</h4>
+              <p className="mt-2 text-[15px] text-muted">{dict.gpa.scaleNotes.percentage}</p>
+            </div>
+            <div>
+              <h4 className="text-[15px] font-extrabold text-lavender-soft">{dict.gpa.scaleTablePakistan}</h4>
+              <p className="mt-2 text-[15px] text-muted">{dict.gpa.scaleNotes.pakistan}</p>
+            </div>
           </div>
-          <p className="mt-4 text-[15px] text-muted">{dict.gpa.scaleNote}</p>
+          <p className="mt-4 text-[15px] text-muted">{dict.gpa.scaleTableNote}</p>
         </div>
       </section>
 
@@ -181,7 +207,7 @@ export default async function GpaCalculatorPage({ params }: { params: Promise<{ 
         <h2 id="faq-title" className="mt-2 text-[clamp(26px,3.6vw,34px)] font-extrabold tracking-tight">
           {dict.gpa.faqTitle}
         </h2>
-        <Faq items={gpaContent.faqs} />
+        <Faq items={content.faqs} />
       </section>
 
       {/* Related calculators */}

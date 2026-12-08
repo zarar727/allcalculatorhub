@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GRADE_POINTS, calculateGpa, validateGpaInputs } from "@/lib/calculators/gpa";
+import { GPA_SCALES, GRADE_POINTS, calculateGpa, validateGpaInputs } from "@/lib/calculators/gpa";
 
 /**
  * GPA calculation tests.
@@ -111,5 +111,198 @@ describe("calculateGpa — invalid inputs", () => {
 
   it("rejects courses that are all 0 credits", () => {
     expect(validateGpaInputs([{ grade: "A", credits: 0 }])).toBe("noCredits");
+  });
+});
+
+describe("calculateGpa — 5.0 scale (Bangladesh boards)", () => {
+  it("uses the Bangladesh 5.0 scale (A+ = 5.0, A = 4.0, A− = 3.5, B = 3.0, C = 2.0, D = 1.0, F = 0)", () => {
+    expect(GPA_SCALES.five.grades["A+"]).toBe(5.0);
+    expect(GPA_SCALES.five.grades["A"]).toBe(4.0);
+    expect(GPA_SCALES.five.grades["A-"]).toBe(3.5);
+    expect(GPA_SCALES.five.grades["B"]).toBe(3.0);
+    expect(GPA_SCALES.five.grades["C"]).toBe(2.0);
+    expect(GPA_SCALES.five.grades["D"]).toBe(1.0);
+    expect(GPA_SCALES.five.grades["F"]).toBe(0);
+  });
+
+  it("A+ (3cr) + B (3cr) is 4.00 on the 5.0 scale", () => {
+    const r = calculateGpa(
+      [
+        { grade: "A+", credits: 3 },
+        { grade: "B", credits: 3 },
+      ],
+      "five",
+    );
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.gpa).toBe(4);
+    expect(r.result.scale).toBe("five");
+  });
+
+  it("rejects B+ on the 5.0 scale (that grade does not exist there)", () => {
+    expect(validateGpaInputs([{ grade: "B+", credits: 3 }], "five")).toBe("gradeInvalid");
+  });
+});
+
+describe("calculateGpa — 10.0 scale (India CGPA, UGC)", () => {
+  it("uses the UGC 10-point scale (O = 10, A+ = 9, A = 8, B+ = 7, B = 6, C = 5, P = 4, F = 0)", () => {
+    expect(GPA_SCALES.ten.grades["O"]).toBe(10);
+    expect(GPA_SCALES.ten.grades["A+"]).toBe(9);
+    expect(GPA_SCALES.ten.grades["A"]).toBe(8);
+    expect(GPA_SCALES.ten.grades["B+"]).toBe(7);
+    expect(GPA_SCALES.ten.grades["B"]).toBe(6);
+    expect(GPA_SCALES.ten.grades["C"]).toBe(5);
+    expect(GPA_SCALES.ten.grades["P"]).toBe(4);
+    expect(GPA_SCALES.ten.grades["F"]).toBe(0);
+  });
+
+  it("O (4cr) + A (4cr) is 9.00 on the 10.0 scale", () => {
+    const r = calculateGpa(
+      [
+        { grade: "O", credits: 4 },
+        { grade: "A", credits: 4 },
+      ],
+      "ten",
+    );
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.gpa).toBe(9);
+    expect(r.result.scale).toBe("ten");
+  });
+});
+
+describe("calculateGpa — percentage scale", () => {
+  it("averages marks weighted by credits: 90 (3cr) + 80 (1cr) = 87.50", () => {
+    const r = calculateGpa(
+      [
+        { grade: "90", credits: 3 },
+        { grade: "80", credits: 1 },
+      ],
+      "percentage",
+    );
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.gpa).toBe(87.5);
+    expect(r.result.scale).toBe("percentage");
+  });
+
+  it("rejects marks above 100, below 0 and non-numbers", () => {
+    expect(validateGpaInputs([{ grade: "101", credits: 3 }], "percentage")).toBe("marksInvalid");
+    expect(validateGpaInputs([{ grade: "-5", credits: 3 }], "percentage")).toBe("marksInvalid");
+    expect(validateGpaInputs([{ grade: "abc", credits: 3 }], "percentage")).toBe("marksInvalid");
+  });
+});
+
+describe("calculateGpa — rows with no grade are ignored", () => {
+  it("a blank grade row is skipped when another row has a grade", () => {
+    const r = calculateGpa([
+      { grade: "", credits: 3 },
+      { grade: "A", credits: 3 },
+    ]);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.gpa).toBe(4);
+    expect(r.result.courseCount).toBe(1);
+  });
+
+  it("all rows blank is still an error", () => {
+    expect(
+      validateGpaInputs([
+        { grade: "", credits: 3 },
+        { grade: "", credits: 3 },
+      ]),
+    ).toBe("gradeInvalid");
+  });
+});
+
+describe("Pakistan scale (percentage + division)", () => {
+  it("weighted average percentage with First division at 80%", () => {
+    const r = calculateGpa(
+      [
+        { grade: "85", credits: 3 },
+        { grade: "70", credits: 3 },
+      ],
+      "pakistan",
+    );
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.gpa).toBe(77.5);
+    expect(r.result.division).toBe("first");
+  });
+
+  it("division boundaries: 60 First, 59.99 Second, 45 Second, 44.99 Third, 33 Third, 32.99 Fail", () => {
+    const div = (m: string) => {
+      const r = calculateGpa([{ grade: m, credits: 1 }], "pakistan");
+      expect(r.ok).toBe(true);
+      return r.ok ? r.result.division : undefined;
+    };
+    expect(div("60")).toBe("first");
+    expect(div("59.99")).toBe("second");
+    expect(div("45")).toBe("second");
+    expect(div("44.99")).toBe("third");
+    expect(div("33")).toBe("third");
+    expect(div("32.99")).toBe("fail");
+  });
+
+  it("percentage and pakistan give the same average but only pakistan adds a division", () => {
+    const rows = [{ grade: "80", credits: 2 }];
+    const pct = calculateGpa(rows, "percentage");
+    const pk = calculateGpa(rows, "pakistan");
+    expect(pct.ok && pk.ok).toBe(true);
+    if (!pct.ok || !pk.ok) return;
+    expect(pct.result.gpa).toBe(pk.result.gpa);
+    expect(pct.result.division).toBeUndefined();
+    expect(pk.result.division).toBe("first");
+  });
+});
+
+describe("editable grade points", () => {
+  it("a university that gives A = 3.8 instead of 4.0 changes the GPA", () => {
+    const rows = [{ grade: "A", credits: 3 }];
+    const std = calculateGpa(rows, "four");
+    const custom = calculateGpa(rows, "four", { A: 3.8 });
+    expect(std.ok && custom.ok).toBe(true);
+    if (!std.ok || !custom.ok) return;
+    expect(std.result.gpa).toBe(4);
+    expect(custom.result.gpa).toBe(3.8);
+  });
+
+  it("custom points are validated: above the scale max is rejected", () => {
+    const r = calculateGpa([{ grade: "A", credits: 3 }], "four", { A: 4.5 });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.error).toBe("pointsInvalid");
+  });
+
+  it("custom points do not affect other letters", () => {
+    const r = calculateGpa([{ grade: "B", credits: 3 }], "four", { A: 3.8 });
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.gpa).toBe(3);
+  });
+});
+
+describe("semester CGPA", () => {
+  it("per-semester CGPA plus overall, from labelled rows", () => {
+    const r = calculateGpa(
+      [
+        { grade: "A", credits: 3, semester: "1" },
+        { grade: "B", credits: 3, semester: "1" },
+        { grade: "A", credits: 3, semester: "2" },
+      ],
+      "four",
+    );
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.gpa).toBe(3.67); // (4*3 + 3*3 + 4*3) / 9 = 33/9
+    expect(r.result.semesters).toHaveLength(2);
+    expect(r.result.semesters[0]).toEqual({ semester: "1", gpa: 3.5, totalCredits: 6, courseCount: 2 });
+    expect(r.result.semesters[1]).toEqual({ semester: "2", gpa: 4, totalCredits: 3, courseCount: 1 });
+  });
+
+  it("no semester labels means no per-semester breakdown", () => {
+    const r = calculateGpa([{ grade: "A", credits: 3 }], "four");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.semesters).toEqual([]);
   });
 });

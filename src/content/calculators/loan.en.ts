@@ -9,9 +9,9 @@ import type { CalculatorContent } from "@/lib/calculators/types";
 export const loanContent: CalculatorContent = {
   slug: "loan-calculator",
   title: "Loan / EMI Calculator",
-  description: "Free loan / EMI calculator: enter the amount, rate and term to get your monthly EMI, total interest and total payment. No sign-up.",
+  description: "Free loan / EMI calculator: enter the amount, rate and term to get your monthly EMI, total interest and total payment. Includes a Home loan mode for mortgages. No sign-up.",
   formula:
-    "EMI is worked out from the monthly interest rate r = annual rate ÷ 100 ÷ 12 and the number of monthly payments n = years × 12. With a rate above zero, EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1). If the rate is 0%, the EMI is simply the loan amount divided by the number of months. The yearly schedule below the result applies each monthly payment to interest first, then to the remaining balance.",
+    "EMI is worked out from the monthly interest rate r = annual rate ÷ 100 ÷ 12 and the number of monthly payments n = years × 12. With a rate above zero, EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1). If the rate is 0%, the EMI is simply the loan amount divided by the number of months. The yearly schedule below the result applies each monthly payment to interest first, then to the remaining balance. You can also choose a flat rate (interest on the full amount for the whole term, which costs more than the same reducing rate), add extra payments to finish early and save interest, or switch to an Islamic financing estimate (no interest — an agreed profit instead). Switch to Home loan mode for a mortgage: enter the home price and down payment, and the loan is the price minus the down payment, with a 15-year vs 30-year comparison.",
   formulaCode: "EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1),  r = annual rate ÷ 100 ÷ 12,  n = years × 12",
   workedExample: {
     heading: "Worked example",
@@ -30,6 +30,26 @@ export const loanContent: CalculatorContent = {
         "Interest is charged on the balance you still owe, month by month, over the whole term. A longer term means more monthly interest charges, so the total interest grows even though the monthly payment falls.",
     },
     {
+      question: "How do I calculate a home loan (mortgage)?",
+      answer:
+        "Switch to Home loan mode at the top of the calculator and enter the home price, your down payment, the interest rate and the term in years. The loan is the home price minus the down payment. The result shows the monthly payment, total interest and total payment — plus a 15-year vs 30-year comparison, so you can see how a shorter term costs more each month but much less interest overall. Principal and interest only: tax, insurance and other costs are not included.",
+    },
+    {
+      question: "What is the difference between a flat rate and a reducing balance rate?",
+      answer:
+        "A reducing balance rate charges interest on the amount you still owe, so the interest falls as you repay. A flat rate charges interest on the full loan amount for the whole term. The same 10% costs much more as a flat rate — this calculator lets you compare both.",
+    },
+    {
+      question: "How do extra payments save interest?",
+      answer:
+        "Any extra amount you pay goes straight to the principal, so the balance falls faster and less interest builds up. The calculator shows how many months you save and how much interest you save. Extra payments do not reduce the interest on a flat-rate loan, because flat interest is fixed for the whole term.",
+    },
+    {
+      question: "What is the Islamic financing estimate?",
+      answer:
+        "An Islamic bank does not charge interest: it buys the asset and sells it to you at an agreed profit (murabaha) or leases it to you (ijara). Turn on the Islamic financing option and the calculator estimates the monthly payment from the profit rate instead of an interest rate. It is an estimate only — the real amount depends on the bank's contract and the asset's price.",
+    },
+    {
       question: "What happens if the interest rate is 0%?",
       answer:
         "With a 0% rate there is no interest at all: the EMI is simply the loan amount divided by the number of months, and the total payment equals the loan amount.",
@@ -45,5 +65,5 @@ export const loanContent: CalculatorContent = {
         "No. The calculation runs in your browser only. Your loan amount, rate and term are never sent to a server, stored, or shared.",
     },
   ],
-  related: ["compound-interest-calculator", "mortgage-calculator", "percentage-calculator", "salary-calculator"],
+  related: ["compound-interest-calculator", "percentage-calculator", "salary-calculator", "vat-gst-calculator"],
 };

@@ -9,7 +9,7 @@ import type { CalculatorContent } from "@/lib/calculators/types";
 export const percentageContent: CalculatorContent = {
   slug: "percentage-calculator",
   title: "Percentage Calculator",
-  description: "Free percentage calculator: what is X% of Y, X as a percentage of Y, and percentage increase or decrease — with the working shown. No sign-up.",
+  description: "Free percentage calculator: find a percentage of a number, what percentage one number is of another, and percentage increase or decrease — with the working shown. No sign-up.",
   formula:
     "A percentage is a part out of 100. To find X% of Y, divide X by 100 and multiply by Y. To find what percentage X is of Y, divide X by Y and multiply by 100. For a change, subtract the old number from the new number, divide by the old number and multiply by 100 — a positive answer is an increase, a negative answer is a decrease.",
   formulaCode: "X% of Y = (X ÷ 100) × Y  ·  X as % of Y = (X ÷ Y) × 100  ·  Change % = ((New − Old) ÷ Old) × 100",
@@ -22,12 +22,12 @@ export const percentageContent: CalculatorContent = {
     {
       question: "How do I calculate a percentage of a number?",
       answer:
-        "Divide the percentage by 100 and multiply by the number. For example, 20% of 250 is (20 ÷ 100) × 250 = 50. Use the “X% of Y” mode above and the working is shown for you.",
+        "Divide the percentage by 100 and multiply by the number. For example, 20% of 250 is (20 ÷ 100) × 250 = 50. Use the “Find % of a number” mode above and the working is shown for you.",
     },
     {
       question: "How do I find what percentage one number is of another?",
       answer:
-        "Divide the first number by the second and multiply by 100. For example, 50 as a percentage of 250 is (50 ÷ 250) × 100 = 20%. Use the “X is what % of Y” mode above.",
+        "Divide the first number by the second and multiply by 100. For example, 50 as a percentage of 250 is (50 ÷ 250) × 100 = 20%. Use the “What % is it?” mode above.",
     },
     {
       question: "How do I work out a percentage increase or decrease?",

@@ -20,13 +20,22 @@ describe("calculateAge — worked example from the page", () => {
 });
 
 describe("calculateAge — leap years", () => {
-  it("29 Feb 2000 → 28 Feb 2026 is 25y 11m 30d; birthday observed 28 Feb", () => {
+  it("29 Feb 2000 → 28 Feb 2026 is exactly 26y: birthday observed 28 Feb in non-leap years", () => {
     const r = calculateAge("2000-02-29", "2026-02-28");
     expect(r.ok).toBe(true);
     if (!r.ok) return;
-    expect([r.result.years, r.result.months, r.result.days]).toEqual([25, 11, 30]);
+    expect([r.result.years, r.result.months, r.result.days]).toEqual([26, 0, 0]);
     expect(r.result.nextBirthday.toISOString().slice(0, 10)).toBe("2026-02-28");
     expect(r.result.daysToNext).toBe(0);
+  });
+
+  it("29 Feb birth: next-birthday countdown also uses 28 Feb in non-leap years", () => {
+    const r = calculateAge("2000-02-29", "2026-02-27");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.nextBirthday.toISOString().slice(0, 10)).toBe("2026-02-28");
+    expect(r.result.daysToNext).toBe(1);
+    expect([r.result.years, r.result.months, r.result.days]).toEqual([25, 11, 29]);
   });
 
   it("identifies leap years correctly", () => {
@@ -49,11 +58,38 @@ describe("calculateAge — general cases", () => {
     expect(r.result.nextBirthday.toISOString().slice(0, 10)).toBe("2027-06-15");
   });
 
-  it("month boundaries borrow days correctly (31 Jan → 28 Feb)", () => {
+  it("month end is clamped: 31 Jan → 28 Feb is exactly 1 month, never negative days", () => {
     const r = calculateAge("2000-01-31", "2026-02-28");
     expect(r.ok).toBe(true);
     if (!r.ok) return;
-    expect([r.result.years, r.result.months, r.result.days]).toEqual([26, 0, 28]);
+    expect([r.result.years, r.result.months, r.result.days]).toEqual([26, 1, 0]);
+    expect(r.result.days).toBeGreaterThanOrEqual(0);
+  });
+
+  it("31 Jan 2000 → 1 Mar 2026 is 26y 1m 1d (user-specified case)", () => {
+    const r = calculateAge("2000-01-31", "2026-03-01");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect([r.result.years, r.result.months, r.result.days]).toEqual([26, 1, 1]);
+  });
+
+  it("days are never negative across month-end cases", () => {
+    const cases: Array<[string, string]> = [
+      ["2000-01-31", "2026-03-01"],
+      ["2000-03-31", "2026-04-30"],
+      ["2000-01-30", "2026-02-28"],
+      ["2000-10-31", "2026-11-30"],
+      ["2000-02-29", "2026-02-28"],
+      ["2000-08-31", "2026-09-30"],
+    ];
+    for (const [dob, at] of cases) {
+      const r = calculateAge(dob, at);
+      expect(r.ok).toBe(true);
+      if (!r.ok) continue;
+      expect(r.result.days).toBeGreaterThanOrEqual(0);
+      expect(r.result.months).toBeGreaterThanOrEqual(0);
+      expect(r.result.years).toBeGreaterThanOrEqual(0);
+    }
   });
 
   it("same day is 0 years and 0 days", () => {

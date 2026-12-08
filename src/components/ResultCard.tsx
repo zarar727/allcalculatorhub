@@ -8,6 +8,9 @@ interface ResultCardProps {
   /** Animated (counted-up) display values, keyed by stat id. */
   display: Record<string, string>;
   dict: Dictionary["age"];
+  /** Zodiac sign is optional — when false the zodiac stat and its
+   * note are hidden (the toggle lives in AgeCalculator). */
+  showZodiac: boolean;
 }
 
 /**
@@ -15,7 +18,7 @@ interface ResultCardProps {
  * Purely presentational: all maths lives in lib/calculators/age.ts
  * and all animation values are passed in as props.
  */
-export default function ResultCard({ result, display, dict }: ResultCardProps) {
+export default function ResultCard({ result, display, dict, showZodiac }: ResultCardProps) {
   return (
     <div className="mt-6 animate-rise" aria-live="polite">
       <div className="rounded-3xl border border-brand-light/40 bg-gradient-to-br from-brand/30 via-indigo-600/15 to-blue-600/10 p-5 sm:p-7">
@@ -38,9 +41,11 @@ export default function ResultCard({ result, display, dict }: ResultCardProps) {
           { value: display.totalWeeks ?? String(result.totalWeeks), label: dict.totalWeeks },
           { value: display.totalHours ?? String(result.totalHours), label: dict.totalHours },
           { value: result.weekday, label: dict.bornOn },
-          { value: result.zodiac, label: dict.zodiac },
+          ...(showZodiac ? [{ value: result.zodiac, label: dict.zodiac }] : []),
         ]}
       />
+
+      {showZodiac && <p className="mt-3 text-[13px] text-muted-2">{dict.zodiacNote}</p>}
 
       <div className="mt-3 flex flex-wrap items-center gap-4 rounded-2xl border border-emerald-400/30 bg-emerald-400/10 p-4">
         <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-emerald-400/20 text-emerald-300">

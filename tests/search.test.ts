@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { searchCalculators } from "@/lib/calculators/registry";
+import { calculators, getLiveCalculators, searchCalculators } from "@/lib/calculators/registry";
 
 /**
  * Header/global search tests — the search must match calculator
@@ -19,10 +19,9 @@ describe("searchCalculators — synonyms the owner asked for", () => {
     expect(slugs("EMI")).toContain("loan-calculator");
   });
 
-  it('"loan" finds Loan and Mortgage calculators', () => {
+  it('"loan" finds the Loan Calculator', () => {
     const found = slugs("loan");
     expect(found).toContain("loan-calculator");
-    expect(found).toContain("mortgage-calculator");
   });
 
   it('"percent" finds the Percentage Calculator', () => {
@@ -34,8 +33,9 @@ describe("searchCalculators — synonyms the owner asked for", () => {
     expect(slugs("weight")).toContain("bmi-calculator");
   });
 
-  it('"mortgage" finds the Mortgage Calculator', () => {
-    expect(slugs("mortgage")).toContain("mortgage-calculator");
+  it('"mortgage" and "home loan" find the Loan Calculator (Home loan mode)', () => {
+    expect(slugs("mortgage")).toContain("loan-calculator");
+    expect(slugs("home loan")).toContain("loan-calculator");
   });
 
   it('"gpa" / "grade" find the GPA Calculator', () => {
@@ -68,9 +68,9 @@ describe("searchCalculators — synonyms the owner asked for", () => {
 });
 
 describe("searchCalculators — general behaviour", () => {
-  it("empty query returns all 10 calculators", () => {
-    expect(searchCalculators("").length).toBe(10);
-    expect(searchCalculators("   ").length).toBe(10);
+  it("empty query returns every calculator in the registry", () => {
+    expect(searchCalculators("").length).toBe(calculators.length);
+    expect(searchCalculators("   ").length).toBe(calculators.length);
   });
 
   it("an unknown word returns no results", () => {
@@ -85,6 +85,6 @@ describe("searchCalculators — general behaviour", () => {
     for (const c of searchCalculators("calculator")) {
       expect(c.status).toBe("live");
     }
-    expect(searchCalculators("calculator").length).toBe(10);
+    expect(searchCalculators("calculator").length).toBe(getLiveCalculators().length);
   });
 });

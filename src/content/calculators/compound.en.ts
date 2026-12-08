@@ -3,8 +3,8 @@ import type { CalculatorContent } from "@/lib/calculators/types";
 /**
  * Compound Interest Calculator page content (English).
  * All figures below are verified by tests in tests/compound.test.ts:
- * $1,000 at 5% per year for 10 years, compounded yearly, grows to
- * $1,628.89 — total interest $628.89.
+ * Rs. 1,000 at 5% per year for 10 years, compounded yearly, grows
+ * to Rs. 1,628.89 — total interest Rs. 628.89.
  */
 export const compoundContent: CalculatorContent = {
   slug: "compound-interest-calculator",
@@ -15,8 +15,8 @@ export const compoundContent: CalculatorContent = {
   formulaCode: "A = P × (1 + r ÷ n)^(n × t),  total interest = A − P",
   workedExample: {
     heading: "Worked example",
-    input: "Principal: $1,000 · Rate: 5% per year · Term: 10 years · Compounded yearly",
-    result: "Final amount: $1,628.89 · Total interest: $628.89",
+    input: "Principal: Rs. 1,000 · Rate: 5% per year · Term: 10 years · Compounded yearly",
+    result: "Final amount: Rs. 1,628.89 · Total interest: Rs. 628.89",
   },
   faqs: [
     {
@@ -45,5 +45,5 @@ export const compoundContent: CalculatorContent = {
         "No. The calculation runs in your browser only. Your amounts and rates are never sent to a server, stored, or shared.",
     },
   ],
-  related: ["loan-calculator", "mortgage-calculator", "percentage-calculator", "salary-calculator"],
+  related: ["loan-calculator", "percentage-calculator", "salary-calculator", "zakat-calculator"],
 };

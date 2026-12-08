@@ -3,15 +3,17 @@ import type { CalculatorContent } from "@/lib/calculators/types";
 /**
  * GPA Calculator page content (English).
  * All figures below are verified by tests in tests/gpa.test.ts.
- * The scale is the standard 4.0 scale; the page states clearly
- * that some schools use a different scale.
+ * Five scales: 4.0 (US), 5.0 (Bangladesh, school level), 10.0 (India
+ * UGC CGPA) and plain percentage. The page states clearly that
+ * some schools use a different scale.
  */
 export const gpaContent: CalculatorContent = {
   slug: "gpa-calculator",
   title: "GPA Calculator",
-  description: "Free GPA calculator: enter your courses, grades and credit hours for your weighted GPA on the 4.0 scale. No sign-up.",
+  description:
+    "Free GPA calculator: enter your courses, grades and credit hours for your weighted GPA — 4.0 (US), 5.0 (Bangladesh, school level), 10.0 (India CGPA), percentage, or percentage (Pakistan). No sign-up.",
   formula:
-    "Each letter grade is worth a number of grade points on the standard 4.0 scale (A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0). Multiply each grade's points by that course's credit hours, add all the results together, then divide by the total credit hours. Courses with 0 credits do not count. This is the standard 4.0 scale used by many schools; some schools use a different scale, so always check your own school's rules if your GPA is official.",
+    "Each grade is worth a number of grade points on the scale you pick — for example, on the 4.0 scale A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0. Multiply each grade's points by that course's credit hours, add all the results together, then divide by the total credit hours. On the Percentage scale your marks are averaged the same way. Courses with 0 credits do not count. Always check your own school's rules if your GPA is official.",
   formulaCode: "GPA = Σ(grade points × credits) ÷ Σ(credits)",
   workedExample: {
     heading: "Worked example",
@@ -22,7 +24,7 @@ export const gpaContent: CalculatorContent = {
     {
       question: "How is GPA calculated?",
       answer:
-        "Each grade is worth points on the 4.0 scale — A is 4.0, B is 3.0, C is 2.0, D is 1.0 and F is 0. Multiply each grade's points by the course's credit hours, add the results, and divide by the total credit hours.",
+        "Each grade is worth points on the scale you pick — on the 4.0 scale A is 4.0, B is 3.0, C is 2.0, D is 1.0 and F is 0. Multiply each grade's points by the course's credit hours, add the results, and divide by the total credit hours.",
     },
     {
       question: "What is the difference between weighted and unweighted GPA?",
@@ -37,7 +39,7 @@ export const gpaContent: CalculatorContent = {
     {
       question: "What if my school uses a different grading scale?",
       answer:
-        "This calculator uses the standard 4.0 scale (A = 4.0, A− = 3.7, B+ = 3.3, and so on). Some schools use a different scale — for example, A = 4.0 but no plus or minus grades. If your school's scale differs, its official GPA may differ from this result.",
+        "Pick your school's scale at the top of the form: 4.0 (US), 5.0 (Bangladesh, school level), 10.0 (India CGPA), plain percentage, or percentage (Pakistan, with board divisions). Bangladesh board results also use a 4th-subject bonus and an F rule that this calculator does not apply, universities set their own marks bands for the 10-point scale, and grade points can be edited if your university gives a letter different points — so always check your school's rules for an official GPA.",
     },
     {
       question: "Is my grade information saved or shared?",

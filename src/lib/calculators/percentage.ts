@@ -36,19 +36,12 @@ export type PercentageCalculation =
   | { ok: true; result: PercentageResult }
   | { ok: false; error: string };
 
-/** Round to 2 decimal places (also normalises -0 to 0). */
-export function round2(value: number): number {
-  const rounded = Math.round((value + Number.EPSILON) * 100) / 100;
-  return rounded === 0 ? 0 : rounded;
-}
+import { formatPlainNumber, parseNumber, round2 } from "@/lib/numbers";
 
-/** Parse a raw input string into a finite number, or null. */
-export function parseNumber(value: string): number | null {
-  const trimmed = value.trim();
-  if (trimmed === "") return null;
-  const n = Number(trimmed);
-  return Number.isFinite(n) ? n : null;
-}
+/** Format a plain number with up to 2 decimal places, e.g. 50 or 33.33. */
+export const formatNumber = formatPlainNumber;
+
+export { round2 } from "@/lib/numbers";
 
 /** Validate raw form values. Returns an error message key, or null. */
 export function validatePercentageInputs(
@@ -83,16 +76,13 @@ export function calculatePercentage(
     return { ok: true, result: { mode, answer: round2((a / b) * 100), first: a, second: b } };
   }
   const difference = round2(b - a);
-  const percentChange = round2(((b - a) / a) * 100);
+  // Divide by the ABSOLUTE starting value: a fall from −100 to −50
+  // is a +50% change (it rose by half its size), not −50%.
+  const percentChange = round2(((b - a) / Math.abs(a)) * 100);
   const direction: PercentageDirection =
     percentChange > 0 ? "increase" : percentChange < 0 ? "decrease" : "no change";
   return {
     ok: true,
     result: { mode, answer: percentChange, first: a, second: b, difference, direction },
   };
-}
-
-/** Format a plain number with up to 2 decimal places, e.g. 50 or 33.33. */
-export function formatNumber(value: number): string {
-  return value.toLocaleString("en-US", { maximumFractionDigits: 2 });
 }

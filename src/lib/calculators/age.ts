@@ -71,6 +71,25 @@ export function birthdayInYear(dob: Date, year: number): Date {
   return new Date(Date.UTC(year, m, d));
 }
 
+/** Days in a UTC month (month is 0-based). */
+export function daysInMonth(year: number, month: number): number {
+  return new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+}
+
+/**
+ * Add whole months to a date, clamping the day to the end of the
+ * target month when it is shorter (31 Jan + 1 month = 28/29 Feb;
+ * 29 Feb + 12 months in a non-leap year = 28 Feb). This is what
+ * keeps an age's "days" remainder from ever going negative.
+ */
+export function addMonthsClamped(date: Date, months: number): Date {
+  const total = date.getUTCMonth() + months;
+  const year = date.getUTCFullYear() + Math.floor(total / 12);
+  const month = ((total % 12) + 12) % 12;
+  const day = Math.min(date.getUTCDate(), daysInMonth(year, month));
+  return new Date(Date.UTC(year, month, day));
+}
+
 export interface AgeResult {
   years: number;
   months: number;
@@ -110,18 +129,23 @@ export function calculateAge(dobISO: string, atISO: string): AgeCalculation {
   if (!at) return { ok: false, error: "atInvalid" };
   if (at < dob) return { ok: false, error: "atBeforeDob" };
 
-  let years = at.getUTCFullYear() - dob.getUTCFullYear();
-  let months = at.getUTCMonth() - dob.getUTCMonth();
-  let days = at.getUTCDate() - dob.getUTCDate();
-  if (days < 0) {
-    months -= 1;
-    const prevMonth = new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth(), 0));
-    days += prevMonth.getUTCDate();
+  // Years/months/days via the "anniversary" method, clamping the
+  // day to the end of the month: a person born on the 31st has
+  // their monthly anniversary on the last day of shorter months
+  // (28/29/30), so the days remainder can never go negative.
+  // Example: 31 Jan 2000 → 1 Mar 2026 = 26y 1m 1d (anniversary
+  // 28 Feb 2026, plus 1 day). A 29 Feb birth is observed on 28 Feb
+  // in non-leap years, for the age as well as the countdown.
+  let totalMonths =
+    (at.getUTCFullYear() - dob.getUTCFullYear()) * 12 + (at.getUTCMonth() - dob.getUTCMonth());
+  let anniversary = addMonthsClamped(dob, totalMonths);
+  if (anniversary > at) {
+    totalMonths -= 1;
+    anniversary = addMonthsClamped(dob, totalMonths);
   }
-  if (months < 0) {
-    years -= 1;
-    months += 12;
-  }
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+  const days = Math.round((at.getTime() - anniversary.getTime()) / 86400000);
 
   const totalDays = Math.round((at.getTime() - dob.getTime()) / 86400000);
   const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];

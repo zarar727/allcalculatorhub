@@ -1,12 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
+  bmiAsianCategory,
   bmiCategory,
   bmiFromMetric,
   calculateBmi,
+  calculateBmiFeetInches,
   calculateBmiImperial,
+  feetInchesToInches,
   healthyWeightRange,
   inchesToCm,
   poundsToKg,
+  validateBmiFeetInchesInputs,
 } from "@/lib/calculators/bmi";
 
 /**
@@ -128,13 +132,106 @@ describe("calculateBmi — invalid inputs", () => {
     expect(calculateBmi("0", "175")).toEqual({ ok: false, error: "weightOutOfRange" });
     expect(calculateBmi("-5", "175")).toEqual({ ok: false, error: "weightOutOfRange" });
     expect(calculateBmi("1001", "175")).toEqual({ ok: false, error: "weightOutOfRange" });
+    expect(calculateBmi("401", "175")).toEqual({ ok: false, error: "weightOutOfRange" });
+    expect(calculateBmi("400", "175").ok).toBe(true);
     expect(calculateBmiImperial("0", "69")).toEqual({ ok: false, error: "weightOutOfRange" });
+    expect(calculateBmiImperial("881", "69")).toEqual({ ok: false, error: "weightOutOfRange" });
+    expect(calculateBmiImperial("880", "69").ok).toBe(true);
   });
 
   it("rejects zero, negative and unrealistic height", () => {
     expect(calculateBmi("70", "0")).toEqual({ ok: false, error: "heightOutOfRange" });
     expect(calculateBmi("70", "301")).toEqual({ ok: false, error: "heightOutOfRange" });
+    expect(calculateBmi("70", "251")).toEqual({ ok: false, error: "heightOutOfRange" });
+    expect(calculateBmi("70", "250").ok).toBe(true);
+    expect(calculateBmi("70", "49")).toEqual({ ok: false, error: "heightOutOfRange" });
     expect(calculateBmiImperial("154", "0")).toEqual({ ok: false, error: "heightOutOfRange" });
     expect(calculateBmiImperial("154", "121")).toEqual({ ok: false, error: "heightOutOfRange" });
+    expect(calculateBmiImperial("154", "101")).toEqual({ ok: false, error: "heightOutOfRange" });
+    expect(calculateBmiImperial("154", "100").ok).toBe(true);
+  });
+});
+
+describe("category always matches the ROUNDED BMI shown", () => {
+  it("raw 24.96 rounds to 25.0, so the category is overweight — not healthy", () => {
+    // 72.13 kg at 170 cm: raw BMI 24.955… → shown as 25.0
+    const r = calculateBmi("72.13", "170");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.bmi).toBe(25);
+    expect(r.result.category).toBe("overweight");
+  });
+
+  it("raw 29.96 rounds to 30.0, so the category is obese", () => {
+    const r = calculateBmi("86.58", "170");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.bmi).toBe(30);
+    expect(r.result.category).toBe("obese");
+  });
+
+  it("raw 18.46 rounds to 18.5, so the category is healthy", () => {
+    const r = calculateBmi("53.35", "170");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.bmi).toBe(18.5);
+    expect(r.result.category).toBe("healthy");
+  });
+});
+
+describe("Asian action points (23 / 27.5)", () => {
+  it("BMI 24 is Healthy internationally but Overweight on Asian action points", () => {
+    // 69.4 kg at 170 cm: 69.4 / 2.89 = 24.01… -> 24.0
+    const r = calculateBmi("69.4", "170");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.bmi).toBe(24);
+    expect(r.result.category).toBe("healthy");
+    expect(r.result.asianCategory).toBe("overweight");
+  });
+
+  it("BMI 28 is Overweight internationally but Obese on Asian action points", () => {
+    // 80.9 kg at 170 cm: 80.9 / 2.89 = 27.99… -> 28.0
+    const r = calculateBmi("80.9", "170");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.bmi).toBe(28);
+    expect(r.result.category).toBe("overweight");
+    expect(r.result.asianCategory).toBe("obese");
+  });
+
+  it("boundaries: 22.9 healthy, 23.0 overweight, 27.4 overweight, 27.5 obese (Asian)", () => {
+    expect(bmiAsianCategory(22.9)).toBe("healthy");
+    expect(bmiAsianCategory(23)).toBe("overweight");
+    expect(bmiAsianCategory(27.4)).toBe("overweight");
+    expect(bmiAsianCategory(27.5)).toBe("obese");
+    expect(bmiAsianCategory(18.4)).toBe("underweight");
+  });
+});
+
+describe("calculateBmiFeetInches — ft + in conversion", () => {
+  it("154 lb / 5 ft 9 in is BMI 22.7 (Healthy)", () => {
+    const r = calculateBmiFeetInches("154", "5", "9");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.bmi).toBe(22.7);
+    expect(r.result.healthyMinKg).toBe(56.8);
+    expect(r.result.healthyMaxKg).toBe(76.5);
+  });
+
+  it("5 ft 0 in is 60 inches — 5 ft 9 in is 69 inches", () => {
+    expect(feetInchesToInches(5, 9)).toBe(69);
+    expect(feetInchesToInches(5, 0)).toBe(60);
+    expect(feetInchesToInches(0, 6)).toBe(6);
+  });
+
+  it("rejects inches of 12 or more (12 in is 1 ft)", () => {
+    expect(validateBmiFeetInchesInputs("154", "5", "12")).toBe("heightOutOfRange");
+    expect(validateBmiFeetInchesInputs("154", "5", "13")).toBe("heightOutOfRange");
+  });
+
+  it("rejects a zero height and a missing weight", () => {
+    expect(validateBmiFeetInchesInputs("154", "0", "0")).toBe("heightOutOfRange");
+    expect(validateBmiFeetInchesInputs("", "5", "9")).toBe("required");
   });
 });

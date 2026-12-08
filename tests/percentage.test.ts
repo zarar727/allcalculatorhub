@@ -80,6 +80,22 @@ describe("calculatePercentage — mode 'change' (increase / decrease)", () => {
     expect(r.result.direction).toBe("decrease");
   });
 
+  it("divides by the ABSOLUTE starting value: -100 → -50 is +50%, not -50%", () => {
+    const r = calculatePercentage("change", "-100", "-50");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.answer).toBe(50);
+    expect(r.result.direction).toBe("increase");
+  });
+
+  it("a fall from a negative base stays negative: -50 → -100 is -100%", () => {
+    const r = calculatePercentage("change", "-50", "-100");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.result.answer).toBe(-100);
+    expect(r.result.direction).toBe("decrease");
+  });
+
   it("80 → 80 is 0% — no change", () => {
     const r = calculatePercentage("change", "80", "80");
     expect(r.ok).toBe(true);

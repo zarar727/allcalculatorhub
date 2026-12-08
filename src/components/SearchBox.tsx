@@ -2,13 +2,16 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { searchCalculators } from "@/lib/calculators/registry";
+import { searchItems } from "@/lib/calculators/registry";
+import type { LocalizedCalculator } from "@/content/calculators/loader";
 import type { Dictionary } from "@/lib/i18n/getDictionary";
 import type { Locale } from "@/lib/i18n/locales";
 
 interface SearchBoxProps {
   dict: Dictionary;
   locale: Locale;
+  /** Localised search index, passed by the (server) homepage. */
+  items: LocalizedCalculator[];
 }
 
 /**
@@ -16,9 +19,9 @@ interface SearchBoxProps {
  * Live calculators link to their page; coming-soon entries are
  * shown with an honest label and no link.
  */
-export default function SearchBox({ dict, locale }: SearchBoxProps) {
+export default function SearchBox({ dict, locale, items }: SearchBoxProps) {
   const [query, setQuery] = useState("");
-  const results = useMemo(() => searchCalculators(query), [query]);
+  const results = useMemo(() => searchItems(items, query), [items, query]);
   const showResults = query.trim().length > 0;
 
   return (
@@ -46,7 +49,7 @@ export default function SearchBox({ dict, locale }: SearchBoxProps) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder={dict.home.searchPlaceholder}
           autoComplete="off"
-          className="w-full rounded-2xl border border-white/20 bg-navy-950/70 py-4 pl-12 pr-4 text-base font-semibold text-ink placeholder:text-muted-2 focus:border-brand-light focus:outline-none focus:ring-4 focus:ring-brand/30"
+          className="w-full rounded-2xl border border-white/20 bg-navy-950/70 py-4 pl-12 pr-4 text-base font-semibold text-ink shadow-[0_0_34px_rgba(124,92,255,0.35)] placeholder:text-muted-2 focus:border-brand-light focus:outline-none focus:ring-4 focus:ring-brand/30 focus:shadow-[0_0_48px_rgba(124,92,255,0.6)]"
         />
       </div>
       {showResults && (

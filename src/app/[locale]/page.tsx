@@ -5,9 +5,11 @@ import SearchBox from "@/components/SearchBox";
 import CountUp from "@/components/CountUp";
 import CategoryCard from "@/components/CategoryCard";
 import Faq from "@/components/Faq";
-import { categories, getCalculatorsByCategory } from "@/lib/calculators/registry";
+import { categories } from "@/lib/calculators/registry";
+import { getLocalizedCalculators } from "@/content/calculators/loader";
 import { getDictionary } from "@/lib/i18n/getDictionary";
-import { isLocale, locales } from "@/lib/i18n/locales";
+import { localeAlternates } from "@/lib/i18n/alternates";
+import { isLocale, locales, openGraphLocales } from "@/lib/i18n/locales";
 import { getSiteUrl } from "@/lib/site";
 import { notFound } from "next/navigation";
 
@@ -28,13 +30,13 @@ export async function generateMetadata({
     // Title is the page part only — the layout template appends
     // " — AllCalcHub" (previously the brand was duplicated in the
     // served title: "AllCalcHub — … — AllCalcHub").
-    title: "Free Age, Percentage, BMI & Loan Calculators",
+    title: dict.home.pageTitle,
     description: dict.site.description,
     alternates: {
       canonical: `${base}/${locale}`,
       // Page-level alternates replace the layout's, so hreflang
       // must be repeated here or the homepage has none.
-      languages: { en: `${base}/en`, "x-default": `${base}/en` },
+      languages: localeAlternates(base, ""),
     },
     openGraph: {
       // Full block (not just images): page-level openGraph must not
@@ -43,14 +45,14 @@ export async function generateMetadata({
       description: dict.site.description,
       url: `${base}/${locale}`,
       siteName: dict.site.name,
-      locale: "en_US",
+      locale: openGraphLocales[locale] ?? "en_US",
       type: "website",
       images: [
         {
           url: `${base}/og-image.png`,
           width: 1200,
           height: 630,
-          alt: "AllCalcHub — Every calculation you need, all in one place.",
+          alt: dict.site.description,
         },
       ],
     },
@@ -78,10 +80,23 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     { slug: "discount-calculator", label: dict.home.chipDiscount },
   ];
 
+  // The calculator count and names come from the registry, so they
+  // stay correct when calculators are added or removed — the hero
+  // circle and FAQ 3 never go stale again. Names are the TRANSLATED
+  // titles, so a Urdu/Hindi/Arabic FAQ answer never contains an
+  // English list in the middle of a translated sentence.
+  const localizedCalculators = getLocalizedCalculators(locale);
+  const liveCalculators = localizedCalculators.filter((c) => c.status === "live");
+  const liveCount = liveCalculators.length;
+  const liveNames = liveCalculators.map((c) => c.title).join(", ");
+  const faq3Answer = dict.home.faq3a
+    .replace("{count}", String(liveCount))
+    .replace("{names}", liveNames);
+
   const faqs = [
     { question: dict.home.faq1q, answer: dict.home.faq1a },
     { question: dict.home.faq2q, answer: dict.home.faq2a },
-    { question: dict.home.faq3q, answer: dict.home.faq3a },
+    { question: dict.home.faq3q, answer: faq3Answer },
     { question: dict.home.faq4q, answer: dict.home.faq4a },
   ];
 
@@ -140,7 +155,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           {dict.home.tagline}
         </p>
         <div className="relative animate-rise" style={{ animationDelay: "0.22s" }}>
-          <SearchBox dict={dict} locale={locale} />
+          <SearchBox dict={dict} locale={locale} items={localizedCalculators} />
         </div>
 
         {/* Shortcut chips */}
@@ -156,8 +171,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           ))}
         </div>
 
-        {/* Gold cinematic circle — glowing core with "10 Calculators".
-            Slow CSS-only orbit/glow; frozen under prefers-reduced-motion. */}
+        {/* Gold cinematic circle — glowing core with a calculator
+            icon (owner request: icon instead of the big "10"; the
+            count stays in the label below). Slow CSS-only
+            orbit/glow; frozen under prefers-reduced-motion. */}
         <div className="relative mx-auto mt-10 flex h-56 w-56 items-center justify-center animate-rise sm:h-64 sm:w-64" style={{ animationDelay: "0.38s" }}>
           <div aria-hidden="true" className="absolute inset-0 rounded-full border border-gold/50 shadow-[0_0_70px_rgba(245,197,66,0.35)]" />
           <div aria-hidden="true" className="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,transparent_0deg,rgba(245,197,66,0.65)_90deg,transparent_180deg,rgba(157,123,255,0.55)_270deg,transparent_360deg)] opacity-70 animate-spin-slow" />
@@ -166,8 +183,25 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <span className="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold shadow-[0_0_16px_rgba(245,197,66,0.9)]" />
           </div>
           <div className="relative text-center">
-            <p className="text-4xl font-extrabold tracking-tight text-gold-light">10</p>
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-lavender-soft">Calculators</p>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#ffe08a"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              className="mx-auto h-14 w-14 drop-shadow-[0_0_18px_rgba(245,197,66,0.65)]"
+            >
+              <rect x="4" y="2" width="16" height="20" rx="3" />
+              <line x1="8" y1="6" x2="16" y2="6" />
+              <line x1="8" y1="11" x2="8" y2="11.01" />
+              <line x1="12" y1="11" x2="12" y2="11.01" />
+              <line x1="16" y1="11" x2="16" y2="11.01" />
+              <line x1="8" y1="15" x2="8" y2="15.01" />
+              <line x1="12" y1="15" x2="12" y2="15.01" />
+              <line x1="16" y1="15" x2="16" y2="15.01" />
+            </svg>
+            <p className="mt-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-lavender-soft">{dict.home.calculatorsCount.replace("{count}", String(liveCount))}</p>
           </div>
         </div>
 
@@ -184,10 +218,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           ].map((t) => (
             <div
               key={t.title}
+              tabIndex={0}
               className={
                 t.big
-                  ? "min-w-0 rounded-3xl border border-brand-light/50 bg-gradient-to-br from-brand/25 to-indigo-600/15 p-4 text-left shadow-lg shadow-brand/20 sm:p-5"
-                  : "min-w-0 rounded-3xl border border-white/10 bg-white/[0.04] p-4 text-left sm:p-5"
+                  ? "min-w-0 rounded-3xl border border-brand-light/50 bg-gradient-to-br from-brand/25 to-indigo-600/15 p-4 text-left shadow-[0_0_42px_rgba(124,92,255,0.35)] transition-shadow hover:shadow-[0_0_54px_rgba(124,92,255,0.5)] focus-visible:shadow-[0_0_54px_rgba(124,92,255,0.55)] active:shadow-[0_0_54px_rgba(124,92,255,0.55)] sm:p-5"
+                  : "min-w-0 rounded-3xl border border-white/10 bg-white/[0.04] p-4 text-left shadow-[0_0_30px_rgba(124,92,255,0.25)] transition-shadow hover:shadow-[0_0_44px_rgba(124,92,255,0.45)] focus-visible:shadow-[0_0_44px_rgba(124,92,255,0.5)] active:shadow-[0_0_44px_rgba(124,92,255,0.5)] sm:p-5"
               }
             >
               <p className={t.big ? "text-[clamp(17px,4.5vw,24px)] font-extrabold leading-tight tracking-tight" : "text-[clamp(15px,4vw,20px)] font-extrabold leading-tight tracking-tight"}>
@@ -205,10 +240,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="relative mt-3 grid min-w-0 grid-cols-3 gap-3 animate-rise" style={{ animationDelay: "0.54s" }}>
           <Link
             href={`/${locale}/age-calculator`}
-            className="group min-w-0 rounded-3xl border border-white/10 bg-white/[0.04] p-4 text-left transition hover:-translate-y-0.5 hover:border-brand-light/50 animate-float"
+            className="group min-w-0 rounded-3xl border border-white/10 bg-white/[0.04] p-4 text-left shadow-[0_0_30px_rgba(124,92,255,0.25)] transition hover:-translate-y-0.5 hover:border-brand-light/50 hover:shadow-[0_0_40px_rgba(124,92,255,0.45)] focus-visible:shadow-[0_0_40px_rgba(124,92,255,0.5)] active:shadow-[0_0_40px_rgba(124,92,255,0.5)] animate-float"
             style={{ animationDelay: "-2s" }}
           >
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-brand-light">{dict.home.cardAgeLabel}</p>
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-brand-light">{dict.home.cardAgeLabel} <span className="normal-case text-muted-2">· {dict.home.exampleLabel}</span></p>
             <p className="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">
               {dict.home.cardAgeValue} <span className="text-sm font-bold text-muted">{dict.home.cardAgeUnit}</span>
             </p>
@@ -216,19 +251,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </Link>
           <Link
             href={`/${locale}/bmi-calculator`}
-            className="group min-w-0 rounded-3xl border border-white/10 bg-white/[0.04] p-4 text-left transition hover:-translate-y-0.5 hover:border-brand-light/50 animate-float"
+            className="group min-w-0 rounded-3xl border border-white/10 bg-white/[0.04] p-4 text-left shadow-[0_0_30px_rgba(124,92,255,0.25)] transition hover:-translate-y-0.5 hover:border-brand-light/50 hover:shadow-[0_0_40px_rgba(124,92,255,0.45)] focus-visible:shadow-[0_0_40px_rgba(124,92,255,0.5)] active:shadow-[0_0_40px_rgba(124,92,255,0.5)] animate-float"
             style={{ animationDelay: "-4s" }}
           >
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-brand-light">{dict.home.cardBmiLabel}</p>
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-brand-light">{dict.home.cardBmiLabel} <span className="normal-case text-muted-2">· {dict.home.exampleLabel}</span></p>
             <p className="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">{dict.home.cardBmiValue}</p>
             <p className="mt-0.5 truncate text-xs text-muted">{dict.home.cardBmiDetail}</p>
           </Link>
           <Link
             href={`/${locale}/percentage-calculator`}
-            className="group min-w-0 rounded-3xl border border-white/10 bg-white/[0.04] p-4 text-left transition hover:-translate-y-0.5 hover:border-brand-light/50 animate-float"
+            className="group min-w-0 rounded-3xl border border-white/10 bg-white/[0.04] p-4 text-left shadow-[0_0_30px_rgba(124,92,255,0.25)] transition hover:-translate-y-0.5 hover:border-brand-light/50 hover:shadow-[0_0_40px_rgba(124,92,255,0.45)] focus-visible:shadow-[0_0_40px_rgba(124,92,255,0.5)] active:shadow-[0_0_40px_rgba(124,92,255,0.5)] animate-float"
             style={{ animationDelay: "-6s" }}
           >
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-brand-light">{dict.home.cardPercentLabel}</p>
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-brand-light">{dict.home.cardPercentLabel} <span className="normal-case text-muted-2">· {dict.home.exampleLabel}</span></p>
             <p className="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">{dict.home.cardPercentValue}</p>
             <p className="mt-0.5 truncate text-xs text-muted">{dict.home.cardPercentDetail}</p>
           </Link>
@@ -240,9 +275,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="relative mt-3 animate-rise" style={{ animationDelay: "0.62s" }}>
           <Link
             href={`/${locale}/loan-calculator`}
-            className="group block rounded-3xl border border-brand-light/40 bg-gradient-to-r from-brand/25 to-indigo-600/15 p-5 text-left shadow-lg shadow-brand/20 transition hover:-translate-y-0.5 hover:border-brand-light animate-float"
+            className="group block rounded-3xl border border-brand-light/40 bg-gradient-to-r from-brand/25 to-indigo-600/15 p-5 text-left shadow-[0_0_30px_rgba(124,92,255,0.3)] transition hover:-translate-y-0.5 hover:border-brand-light hover:shadow-[0_0_44px_rgba(124,92,255,0.5)] focus-visible:shadow-[0_0_44px_rgba(124,92,255,0.55)] active:shadow-[0_0_44px_rgba(124,92,255,0.55)] animate-float"
           >
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-brand-light">{dict.home.cardLoanLabel}</p>
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-brand-light">{dict.home.cardLoanLabel} <span className="normal-case text-muted-2">· {dict.home.exampleLabel}</span></p>
             <p className="mt-1 text-3xl font-extrabold tracking-tight">
               {dict.home.cardLoanCurrency} <CountUp end={2125} />
               <span className="ml-1 text-base font-bold text-muted">{dict.home.cardLoanPer}</span>
@@ -264,9 +299,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           {categories.map((cat) => (
             <CategoryCard
               key={cat.id}
-              category={cat}
-              calculators={getCalculatorsByCategory(cat.id)}
+              category={dict.categories[cat.id] ?? { title: cat.title, description: cat.description }}
+              calculators={localizedCalculators.filter((c) => c.category === cat.id)}
               comingSoonLabel={dict.home.comingSoon}
+              liveLabel={dict.home.liveLabel}
             />
           ))}
         </div>

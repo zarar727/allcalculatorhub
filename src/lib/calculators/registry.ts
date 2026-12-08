@@ -6,7 +6,9 @@ import type { CalculatorMeta, Category, CategoryId } from "./types";
  * page). The homepage, search box, sitemap and related-links all
  * read from this registry — nothing is hardcoded in two places.
  *
- * All 10 calculators are live since Phase 2. Any future entry
+ * All 14 calculators are live since the final round (Phase 4).
+ * The Mortgage Calculator was merged into the Loan Calculator
+ * as its "Home loan" mode; /en/mortgage-calculator redirects there. Any future entry
  * labelled "coming soon" has no page yet; the UI must never
  * present a coming-soon entry as a working calculator.
  */
@@ -77,14 +79,6 @@ export const calculators: CalculatorMeta[] = [
     keywords: ["compound interest", "savings", "investment", "growth", "interest"],
   },
   {
-    slug: "mortgage-calculator",
-    category: "finance",
-    status: "live",
-    title: "Mortgage Calculator",
-    description: "Compare 15-year and 30-year mortgages: monthly payment and total interest.",
-    keywords: ["mortgage", "home loan", "house payment", "15 year", "30 year"],
-  },
-  {
     slug: "discount-calculator",
     category: "everyday-maths",
     status: "live",
@@ -107,6 +101,46 @@ export const calculators: CalculatorMeta[] = [
     title: "Date Calculator",
     description: "Days between two dates, and what date it will be in any number of days.",
     keywords: ["date", "days between", "countdown", "calendar", "difference"],
+  },
+  {
+    slug: "scientific-calculator",
+    category: "everyday-maths",
+    status: "live",
+    title: "Scientific Calculator",
+    description: "Basic and scientific calculator in one: arithmetic, sin/cos/tan, powers, roots, logs and memory.",
+    keywords: ["scientific calculator", "calculator", "sin", "cos", "tan", "log", "square root", "power"],
+  },
+  {
+    slug: "unit-converter",
+    category: "everyday-maths",
+    status: "live",
+    title: "Unit Converter",
+    description: "Convert length, weight, temperature and volume between metric and imperial units.",
+    keywords: ["unit converter", "unit calculator", "convert", "cm to inches", "kg to pounds", "celsius to fahrenheit", "litres to gallons"],
+  },
+  {
+    slug: "vat-gst-calculator",
+    category: "finance",
+    status: "live",
+    title: "VAT / GST Calculator",
+    description: "Add VAT or GST to a price, or extract the tax already included in a price, at any rate you enter.",
+    keywords: ["vat", "gst", "tax calculator", "add vat", "extract vat", "sales tax"],
+  },
+  {
+    slug: "zakat-calculator",
+    category: "finance",
+    status: "live",
+    title: "Zakat Calculator",
+    description: "Zakat is 2.5% of your zakatable wealth when it reaches the nisab you enter.",
+    keywords: ["zakat", "zakat calculator", "nisab", "islamic", "charity"],
+  },
+  {
+    slug: "bill-split-calculator",
+    category: "everyday-maths",
+    status: "live",
+    title: "Bill Split Calculator",
+    description: "Split a bill with tip between friends — each person's share, tip included.",
+    keywords: ["bill split", "split bill", "tip calculator", "share", "restaurant bill"],
   },
   {
     slug: "salary-calculator",
@@ -134,12 +168,22 @@ export function getCategory(id: CategoryId): Category {
   return categories.find((c) => c.id === id) ?? categories[0];
 }
 
-/** Case-insensitive search across titles, descriptions and keywords. */
-export function searchCalculators(query: string): CalculatorMeta[] {
+/** Case-insensitive search across titles, descriptions and keywords.
+ * Generic over the list, so the header and hero search boxes can
+ * search a LOCALISED list (translated titles) with the same rules
+ * as the English registry list. */
+export function searchItems<T extends Pick<CalculatorMeta, "title" | "description" | "keywords">>(
+  items: T[],
+  query: string,
+): T[] {
   const q = query.trim().toLowerCase();
-  if (!q) return calculators;
-  return calculators.filter((c) => {
+  if (!q) return items;
+  return items.filter((c) => {
     const haystack = [c.title, c.description, ...c.keywords].join(" ").toLowerCase();
     return q.split(/\s+/).every((word) => haystack.includes(word));
   });
+}
+
+export function searchCalculators(query: string): CalculatorMeta[] {
+  return searchItems(calculators, query);
 }
