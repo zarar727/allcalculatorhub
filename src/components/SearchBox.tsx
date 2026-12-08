@@ -1,0 +1,90 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { searchCalculators } from "@/lib/calculators/registry";
+import type { Dictionary } from "@/lib/i18n/getDictionary";
+import type { Locale } from "@/lib/i18n/locales";
+
+interface SearchBoxProps {
+  dict: Dictionary;
+  locale: Locale;
+}
+
+/**
+ * Client-side search over the calculator registry.
+ * Live calculators link to their page; coming-soon entries are
+ * shown with an honest label and no link.
+ */
+export default function SearchBox({ dict, locale }: SearchBoxProps) {
+  const [query, setQuery] = useState("");
+  const results = useMemo(() => searchCalculators(query), [query]);
+  const showResults = query.trim().length > 0;
+
+  return (
+    <div className="mx-auto mt-8 w-full max-w-xl">
+      <label htmlFor="calculator-search" className="sr-only">
+        {dict.home.searchLabel}
+      </label>
+      <div className="relative">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          id="calculator-search"
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={dict.home.searchPlaceholder}
+          autoComplete="off"
+          className="w-full rounded-2xl border border-white/20 bg-navy-950/70 py-4 pl-12 pr-4 text-base font-semibold text-ink placeholder:text-muted-2 focus:border-brand-light focus:outline-none focus:ring-4 focus:ring-brand/30"
+        />
+      </div>
+      {showResults && (
+        <div className="mt-3 overflow-hidden rounded-2xl border border-white/10 bg-navy-800/95 shadow-xl backdrop-blur">
+          {results.length === 0 ? (
+            <p className="px-4 py-4 text-sm text-muted">{dict.home.searchNoResults}</p>
+          ) : (
+            <ul>
+              {results.map((c) => (
+                <li key={c.slug} className="border-b border-white/5 last:border-0">
+                  {c.status === "live" ? (
+                    <Link
+                      href={`/${locale}/${c.slug}`}
+                      className="flex items-center justify-between gap-3 px-4 py-3 transition hover:bg-white/5"
+                    >
+                      <span>
+                        <span className="block font-bold text-ink">{c.title}</span>
+                        <span className="block text-sm text-muted">{c.description}</span>
+                      </span>
+                      <span aria-hidden="true" className="shrink-0 text-brand-light">&rarr;</span>
+                    </Link>
+                  ) : (
+                    <div className="flex items-center justify-between gap-3 px-4 py-3">
+                      <span>
+                        <span className="block font-bold text-ink">{c.title}</span>
+                        <span className="block text-sm text-muted">{c.description}</span>
+                      </span>
+                      <span className="shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-bold text-muted">
+                        {dict.home.comingSoon}
+                      </span>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

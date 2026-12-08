@@ -1,0 +1,44 @@
+import type { NextConfig } from "next";
+
+/**
+ * Security headers.
+ *
+ * CSP note: a strict nonce-based CSP requires dynamic rendering
+ * (a fresh nonce per request), which conflicts with this site's
+ * static-first architecture — Next.js inlines small scripts/styles
+ * into its static pages. The policy below therefore allows
+ * 'unsafe-inline' for scripts/styles (still blocking objects,
+ * framing, foreign images and form targets), and is revisited if
+ * a backend is ever added. See ARCHITECTURE.md.
+ */
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+];
+
+const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  // Cache Components is deliberately OFF: this site is 100% static
+  // pages, and the classic SSG behaviour is more predictable here —
+  // unknown locales return a real 404 (dynamicParams=false) and
+  // build-time values (e.g. the copyright year) are baked in at
+  // build time, as a static site should. See ARCHITECTURE.md.
+  cacheComponents: false,
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
+};
+
+export default nextConfig;
