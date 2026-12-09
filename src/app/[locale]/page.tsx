@@ -202,7 +202,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <rect x="24" y="94" width="30" height="11" rx="5.5" fill="#ffd76a" />
               <circle cx="66" cy="99.5" r="6" fill="#ffe9a8" />
             </svg>
-            <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#ffe9a8] [text-shadow:0_0_14px_rgba(245,197,66,0.8)]">
+            <span className="text-[19px] font-extrabold leading-tight text-[#ffe9a8] [text-shadow:0_0_14px_rgba(245,197,66,0.8)]">
               {dict.home.calculatorsCount.replace("{count}", String(liveCount))}
             </span>
           </span>
@@ -270,7 +270,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <p className="mt-[7px] font-display text-[1.14rem] font-extrabold leading-[1.15] tracking-[-0.02em]">
               {dict.home.cardAgeValue} <span className="text-[0.85rem] font-semibold text-lavender">{dict.home.cardAgeUnit}</span>
             </p>
-            <p className="mt-[3px] truncate text-[0.78rem] text-muted">{dict.home.cardAgeDetail}</p>
+            <p className="mt-[3px] text-[0.78rem] leading-snug text-muted">{dict.home.cardAgeDetail}</p>
           </Link>
           <Link
             href={`/${locale}/bmi-calculator`}
@@ -279,7 +279,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           >
             <p className="text-[0.66rem] font-bold uppercase tracking-[0.13em] text-brand-light">{dict.home.cardBmiLabel} <span className="normal-case text-muted-2">· {dict.home.exampleLabel}</span></p>
             <p className="mt-[7px] font-display text-[1.14rem] font-extrabold leading-[1.15] tracking-[-0.02em]">{dict.home.cardBmiValue}</p>
-            <p className="mt-[3px] truncate text-[0.78rem] text-muted">{dict.home.cardBmiDetail}</p>
+            <p className="mt-[3px] text-[0.78rem] leading-snug text-muted">{dict.home.cardBmiDetail}</p>
           </Link>
           <Link
             href={`/${locale}/percentage-calculator`}
@@ -288,7 +288,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           >
             <p className="text-[0.66rem] font-bold uppercase tracking-[0.13em] text-brand-light">{dict.home.cardPercentLabel} <span className="normal-case text-muted-2">· {dict.home.exampleLabel}</span></p>
             <p className="mt-[7px] font-display text-[1.14rem] font-extrabold leading-[1.15] tracking-[-0.02em] text-lavender">{dict.home.cardPercentValue}</p>
-            <p className="mt-[3px] truncate text-[0.78rem] text-muted">{dict.home.cardPercentDetail}</p>
+            <p className="mt-[3px] text-[0.78rem] leading-snug text-muted">{dict.home.cardPercentDetail}</p>
           </Link>
         </div>
 

@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { CalculatorIcon } from "./CalculatorIcon";
 import { usePathname, useRouter } from "next/navigation";
 import { searchItems } from "@/lib/calculators/registry";
 import type { LocalizedCalculator } from "@/content/calculators/loader";
@@ -59,6 +60,10 @@ export default function HeaderSearch({ dict, locale, items }: HeaderSearchProps)
   // Same live-count placeholder as the hero search box.
   const liveCount = items.filter((c) => c.status === "live").length;
   const placeholder = dict.home.searchPlaceholder.replace("{count}", String(liveCount));
+  // Compact result rows like the preview: icon + title + category.
+  // The long description stays on the calculator page, not in the
+  // dropdown, so rows stay one line and never clip on phones.
+  const categoryTitle = (c: LocalizedCalculator) => dict.categories[c.category]?.title ?? "";
 
   // Homepage-only: the hero already has the big search bar, so the
   // header search hides here and the homepage shows exactly ONE
@@ -107,20 +112,21 @@ export default function HeaderSearch({ dict, locale, items }: HeaderSearchProps)
                 <Link
                   href={`/${locale}/${c.slug}`}
                   onClick={pick}
-                  className="flex items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-white/5"
+                  className="flex items-center gap-3 px-4 py-3 text-left transition hover:bg-white/5"
                 >
-                  <span>
-                    <span className="block text-[15px] font-bold text-ink">{c.title}</span>
-                    <span className="block text-[13px] text-muted">{c.description}</span>
+                  <span aria-hidden="true" className="shrink-0 text-muted">
+                    <CalculatorIcon slug={c.slug} size={20} />
                   </span>
-                  <span aria-hidden="true" className="shrink-0 text-brand-light">&rarr;</span>
+                  <span className="min-w-0 flex-1 truncate text-[15px] font-bold text-ink">{c.title}</span>
+                  <span className="shrink-0 text-[13px] text-muted">{categoryTitle(c)}</span>
                 </Link>
               ) : (
-                <div className="flex items-center justify-between gap-3 px-4 py-3">
-                  <span>
-                    <span className="block text-[15px] font-bold text-ink">{c.title}</span>
-                    <span className="block text-[13px] text-muted">{c.description}</span>
+                <div className="flex items-center gap-3 px-4 py-3">
+                  <span aria-hidden="true" className="shrink-0 text-muted">
+                    <CalculatorIcon slug={c.slug} size={20} />
                   </span>
+                  <span className="min-w-0 flex-1 truncate text-[15px] font-bold text-ink">{c.title}</span>
+                  <span className="shrink-0 text-[13px] text-muted">{categoryTitle(c)}</span>
                   <span className="shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-bold text-muted">
                     {dict.home.comingSoon}
                   </span>

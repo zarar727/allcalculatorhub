@@ -24,13 +24,15 @@ export default function LanguageSwitcher({ dict, locale }: LanguageSwitcherProps
   const rest = pathname.replace(/^\/[a-z]{2}(?=\/|$)/, "") || "/";
 
   return (
-    <details className="relative">
-      <summary
-        aria-label={dict.nav.language}
-        className="hidden cursor-pointer list-none rounded-full border border-brand-light/40 bg-brand/20 px-3 py-1.5 text-xs font-bold text-lavender-soft transition hover:bg-brand/30 md:inline-block [&::-webkit-details-marker]:hidden"
-      >
-        {localeNames[locale] ?? locale} ▾
-      </summary>
+    <div className="ml-auto flex items-center gap-2">
+      <span className="text-sm font-medium text-muted">{dict.nav.language}</span>
+      <details className="relative">
+        <summary
+          aria-label={dict.nav.language}
+          className="inline-block cursor-pointer list-none rounded-full border border-brand-light/40 bg-brand/20 px-3 py-1.5 text-xs font-bold text-lavender-soft transition hover:bg-brand/30 [&::-webkit-details-marker]:hidden"
+        >
+          {localeNames[locale] ?? locale} ▾
+        </summary>
       <div className="absolute right-0 top-full z-50 mt-2 w-40 overflow-hidden rounded-2xl border border-white/15 bg-navy-950 shadow-2xl shadow-black/60">
         {locales.map((l) => (
           <Link
@@ -46,6 +48,7 @@ export default function LanguageSwitcher({ dict, locale }: LanguageSwitcherProps
           </Link>
         ))}
       </div>
-    </details>
+      </details>
+    </div>
   );
 }

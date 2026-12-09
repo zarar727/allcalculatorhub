@@ -58,7 +58,7 @@ export default function Header({ dict, locale }: HeaderProps) {
         <nav aria-label={dict.nav.calculators} className="ml-auto flex items-center gap-1">
           <Link
             href={base}
-            className="rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:bg-white/5 hover:text-ink"
+            className="hidden rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:bg-white/5 hover:text-ink md:inline-block"
           >
             {dict.nav.home}
           </Link>
