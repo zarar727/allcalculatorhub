@@ -56,6 +56,9 @@ export default function HeaderSearch({ dict, locale, items }: HeaderSearchProps)
   const results = useMemo(() => searchItems(items, query), [items, query]);
   const firstLive = results.find((c) => c.status === "live");
   const hasQuery = query.trim().length > 0;
+  // Same live-count placeholder as the hero search box.
+  const liveCount = items.filter((c) => c.status === "live").length;
+  const placeholder = dict.home.searchPlaceholder.replace("{count}", String(liveCount));
 
   // Homepage-only: the hero already has the big search bar, so the
   // header search hides here and the homepage shows exactly ONE
@@ -160,7 +163,7 @@ export default function HeaderSearch({ dict, locale, items }: HeaderSearchProps)
             }}
             onFocus={() => setShowResults(true)}
             onKeyDown={handleKeyDown}
-            placeholder={dict.home.searchPlaceholder}
+            placeholder={placeholder}
             autoComplete="off"
             className={inputClass}
           />
@@ -206,7 +209,7 @@ export default function HeaderSearch({ dict, locale, items }: HeaderSearchProps)
                 setShowResults(true);
               }}
               onKeyDown={handleKeyDown}
-              placeholder={dict.home.searchPlaceholder}
+              placeholder={placeholder}
               autoComplete="off"
               className={inputClass}
             />

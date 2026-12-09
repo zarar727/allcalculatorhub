@@ -21,7 +21,7 @@ interface ResultCardProps {
 export default function ResultCard({ result, display, dict, showZodiac }: ResultCardProps) {
   return (
     <div className="mt-6 animate-rise" aria-live="polite">
-      <div className="rounded-3xl border border-brand-light/40 bg-gradient-to-br from-brand/30 via-indigo-600/15 to-blue-600/10 p-5 sm:p-7">
+      <div className="glass p-5 shadow-[0_18px_42px_rgba(3,6,23,0.5),0_0_42px_rgba(124,92,255,0.45),0_0_80px_rgba(124,92,255,0.25),inset_0_1px_0_rgba(255,255,255,0.14)] sm:p-7">
         <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-lavender">{dict.resultLabel}</p>
         <p className="mt-2 text-[clamp(30px,6vw,48px)] font-extrabold leading-tight tracking-tight">
           <span className="tabular-nums">{display.years ?? result.years}</span> {dict.years},{" "}

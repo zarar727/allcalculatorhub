@@ -14,7 +14,7 @@ export default function StatGrid({ stats }: StatGridProps) {
       {stats.map((s) => (
         <div
           key={s.label}
-          className="rounded-2xl border border-white/10 bg-white/[0.05] p-4 transition hover:-translate-y-0.5 hover:border-brand-light/50"
+          className="glass p-4 transition hover:-translate-y-0.5 hover:border-[rgba(157,123,255,0.65)] hover:shadow-[0_18px_42px_rgba(3,6,23,0.5),0_0_32px_rgba(124,92,255,0.4),inset_0_1px_0_rgba(255,255,255,0.16)]"
         >
           <div className="text-[clamp(19px,2.6vw,25px)] font-extrabold leading-tight tabular-nums tracking-tight">
             {s.value}

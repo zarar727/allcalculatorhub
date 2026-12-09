@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import SiteShell from "@/components/SiteShell";
+import { sora, publicSans } from "@/lib/fonts";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { localeAlternates } from "@/lib/i18n/alternates";
 import { isLocale, isRtlLocale, locales, openGraphLocales } from "@/lib/i18n/locales";
@@ -74,7 +75,7 @@ export default async function LocaleLayout({
   const dict = getDictionary(locale);
 
   return (
-    <html lang={locale} dir={isRtlLocale(locale) ? "rtl" : "ltr"}>
+    <html lang={locale} dir={isRtlLocale(locale) ? "rtl" : "ltr"} className={`${sora.variable} ${publicSans.variable}`}>
       <body className="flex min-h-screen flex-col antialiased">
         <SiteShell dict={dict} locale={locale}>{children}</SiteShell>
       </body>

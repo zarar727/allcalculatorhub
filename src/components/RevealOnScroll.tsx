@@ -26,7 +26,17 @@ export default function RevealOnScroll() {
       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
     );
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    // Fallback: if the observer is slow to fire (slow JS, a long
+    // task, a viewer that delays scripts), reveal everything after
+    // 800ms — below-hero sections must never look blank on first
+    // scroll. The cleanup below clears the timer on unmount.
+    const fallback = window.setTimeout(() => {
+      els.forEach((el) => el.classList.add("is-visible"));
+    }, 800);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(fallback);
+    };
   }, []);
 
   return null;

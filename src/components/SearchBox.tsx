@@ -23,9 +23,13 @@ export default function SearchBox({ dict, locale, items }: SearchBoxProps) {
   const [query, setQuery] = useState("");
   const results = useMemo(() => searchItems(items, query), [items, query]);
   const showResults = query.trim().length > 0;
+  // The placeholder carries the live calculator count ("Search 14
+  // calculators…") — it comes from the registry, never hardcoded.
+  const liveCount = items.filter((c) => c.status === "live").length;
+  const placeholder = dict.home.searchPlaceholder.replace("{count}", String(liveCount));
 
   return (
-    <div className="mx-auto mt-8 w-full max-w-xl">
+    <div className="mx-auto mt-8 w-full max-w-[600px]">
       <label htmlFor="calculator-search" className="sr-only">
         {dict.home.searchLabel}
       </label>
@@ -47,9 +51,9 @@ export default function SearchBox({ dict, locale, items }: SearchBoxProps) {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={dict.home.searchPlaceholder}
+          placeholder={placeholder}
           autoComplete="off"
-          className="w-full rounded-2xl border border-white/20 bg-navy-950/70 py-4 pl-12 pr-4 text-base font-semibold text-ink shadow-[0_0_34px_rgba(124,92,255,0.35)] placeholder:text-muted-2 focus:border-brand-light focus:outline-none focus:ring-4 focus:ring-brand/30 focus:shadow-[0_0_48px_rgba(124,92,255,0.6)]"
+          className="w-full rounded-[18px] border border-white/20 bg-navy-950/70 py-4 pl-12 pr-4 text-[1.05rem] font-semibold text-ink shadow-[0_18px_44px_rgba(3,6,23,0.5),0_0_34px_rgba(124,92,255,0.35),inset_0_1px_0_rgba(255,255,255,0.12)] placeholder:text-muted-2 focus:border-brand-light focus:outline-none focus:ring-4 focus:ring-brand/30 focus:shadow-[0_0_38px_rgba(124,92,255,0.78),0_0_74px_rgba(91,61,240,0.45)]"
         />
       </div>
       {showResults && (

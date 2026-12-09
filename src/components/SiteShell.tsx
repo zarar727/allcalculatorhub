@@ -38,9 +38,16 @@ export default function SiteShell({ dict, locale, children }: SiteShellProps) {
       />
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="grid-overlay absolute inset-0" />
-        <div className="absolute -left-28 -top-20 h-[420px] w-[420px] rounded-full bg-brand-deep opacity-55 blur-[70px] animate-drift" />
-        <div className="absolute -right-24 top-[22%] h-[340px] w-[340px] rounded-full bg-blue-600 opacity-[0.38] blur-[70px] animate-drift" />
-        <div className="absolute bottom-[-140px] left-[38%] h-[300px] w-[300px] rounded-full bg-brand opacity-[0.34] blur-[70px] animate-drift" />
+        <div className="bg-block bg-block--1" />
+        <div className="bg-block bg-block--2" />
+        <div className="bg-block bg-block--3" />
+        <div className="bg-block bg-block--4" />
+        <div className="bg-block bg-block--5" />
+        <div className="bg-block bg-block--6" />
+        <div className="bg-block bg-block--7" />
+        <div className="absolute -left-28 -top-20 h-[420px] w-[420px] rounded-full bg-brand-deep opacity-72 blur-[62px] animate-drift" />
+        <div className="absolute -right-24 top-[22%] h-[340px] w-[340px] rounded-full bg-blue-600 opacity-[0.38] blur-[62px] animate-drift" />
+        <div className="absolute bottom-[-140px] left-[38%] h-[300px] w-[300px] rounded-full bg-brand opacity-[0.34] blur-[62px] animate-drift" />
       </div>
       <Header dict={dict} locale={locale} />
       <main className="relative z-10 flex-1">{children}</main>

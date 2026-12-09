@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "../globals.css";
 import SiteShell from "@/components/SiteShell";
+import { sora, publicSans } from "@/lib/fonts";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { localeAlternates } from "@/lib/i18n/alternates";
 import { defaultLocale } from "@/lib/i18n/locales";
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
 export default function BareLayout({ children }: { children: React.ReactNode }) {
   const dict = getDictionary(defaultLocale);
   return (
-    <html lang="en" dir="ltr">
+    <html lang="en" dir="ltr" className={`${sora.variable} ${publicSans.variable}`}>
       <body className="flex min-h-screen flex-col antialiased">
         <SiteShell dict={dict} locale={defaultLocale}>{children}</SiteShell>
       </body>

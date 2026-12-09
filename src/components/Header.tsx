@@ -14,7 +14,7 @@ function LogoMark() {
   return (
     <span
       aria-hidden="true"
-      className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand via-indigo-600 to-blue-600 shadow-lg shadow-brand/40"
+      className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[11px] bg-gradient-to-br from-brand via-indigo-600 to-blue-600 shadow-[0_8px_26px_rgba(124,92,255,0.65),0_0_22px_rgba(124,92,255,0.45),inset_0_1px_0_rgba(255,255,255,0.35)]"
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" className="h-5 w-5">
         <rect x="4" y="2" width="16" height="20" rx="3" />
@@ -32,14 +32,24 @@ function LogoMark() {
 
 export default function Header({ dict, locale }: HeaderProps) {
   const base = `/${locale}`;
+  // Brand name with "Calc" in glowing violet (preview): split on
+  // "Calc" like the hero heading does; fall back to the plain name
+  // if a locale ever renders the brand without it.
+  const brandParts = dict.site.name.split("Calc");
+  const brandBefore = brandParts[0] ?? dict.site.name;
+  const brandAfter = brandParts[1] ?? "";
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-navy-950/75 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[rgba(7,11,29,0.72)] shadow-[0_10px_34px_rgba(91,61,240,0.20)] backdrop-blur-[16px]">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-5 py-3.5">
-        <Link href={base} className="flex items-center gap-2.5 font-extrabold tracking-tight text-ink" aria-label={dict.site.name}>
+        <Link href={base} className="flex items-center gap-2.5 font-display text-xl font-extrabold leading-none tracking-[-0.02em] text-ink" aria-label={dict.site.name}>
           <LogoMark />
           <span className="leading-tight">
-            {dict.site.name}
-            <small className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+            {brandBefore}
+            {brandParts.length > 1 && (
+              <span className="text-[#9d7bff] [text-shadow:0_0_16px_rgba(157,123,255,0.75)]">Calc</span>
+            )}
+            {brandAfter}
+            <small className="block font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
               {dict.site.tagline}
             </small>
           </span>

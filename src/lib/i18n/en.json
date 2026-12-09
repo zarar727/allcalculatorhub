@@ -424,6 +424,7 @@
     "shared": "Shared!"
   },
   "home": {
+    "allCalculatorsLead": "Tap any calculator to open it, or use the search bar above to jump straight to one.",
     "cardAgeDetail": "9,497 days lived",
     "cardAgeLabel": "Age",
     "cardAgeUnit": "years",
@@ -445,6 +446,7 @@
     "chipDiscount": "Discount",
     "chipEmi": "EMI",
     "chipPercent": "Percent",
+    "chipZakat": "Zakat",
     "comingSoon": "Coming soon",
     "eyebrow": "Answers in seconds",
     "faq1a": "Yes. Every calculator on this site is free to use, with no account and no sign-up.",
@@ -468,7 +470,7 @@
     "openCalculator": "Open calculator",
     "searchLabel": "Search calculators",
     "searchNoResults": "No calculators match that search yet.",
-    "searchPlaceholder": "Try “age”, “BMI”, “loan”…",
+    "searchPlaceholder": "Search {count} calculators…",
     "tagline": "Every calculation you need, all in one place.",
     "trust1Sub": "No cost, ever",
     "trust1Title": "Free Forever",
