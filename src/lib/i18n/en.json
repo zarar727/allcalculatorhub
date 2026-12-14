@@ -435,7 +435,7 @@
     "cardLoanCurrency": "Rs.",
     "cardLoanDetail": "Rs. 100,000 · 10% · 5 years",
     "cardLoanLabel": "Loan / EMI",
-    "cardLoanPer": "/month",
+    "cardLoanPer": "per month",
     "cardPercentDetail": "20% of 250",
     "cardPercentLabel": "Percentage",
     "cardPercentValue": "50",
