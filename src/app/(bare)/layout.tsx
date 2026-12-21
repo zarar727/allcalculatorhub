@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: {
     default: "AllCalcHub — Free Age, Percentage, BMI & Loan Calculators",
-    template: "%s — AllCalcHub",
+    template: "%s | AllCalcHub",
   },
   description:
     "Free everyday calculators — age, percentage, BMI and loans. No sign-up, calculations run in your browser.",
