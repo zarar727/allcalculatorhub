@@ -15,12 +15,10 @@ const infoPages = ["about", "contact", "privacy", "terms", "disclaimer"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl();
-  const now = new Date();
   const entries: MetadataRoute.Sitemap = [];
   for (const locale of locales) {
     entries.push({
       url: `${base}/${locale}`,
-      lastModified: now,
       changeFrequency: "weekly",
       priority: 1,
       alternates: { languages: localeAlternates(base, "") },
@@ -28,7 +26,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const calc of getLiveCalculators()) {
       entries.push({
         url: `${base}/${locale}/${calc.slug}`,
-        lastModified: now,
         changeFrequency: "monthly",
         priority: 0.9,
         alternates: {
@@ -39,7 +36,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const page of infoPages) {
       entries.push({
         url: `${base}/${locale}/${page}`,
-        lastModified: now,
         changeFrequency: "monthly",
         priority: 0.5,
         alternates: {
