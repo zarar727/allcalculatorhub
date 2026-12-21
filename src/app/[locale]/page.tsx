@@ -28,10 +28,10 @@ export async function generateMetadata({
   const dict = getDictionary(locale);
   const base = getSiteUrl();
   return {
-    // Title is the page part only — the layout template appends
-    // " — AllCalcHub" (previously the brand was duplicated in the
-    // served title: "AllCalcHub — … — AllCalcHub").
-    title: dict.home.pageTitle,
+    // Brand suffix is explicit here: the layout title template does
+    // not apply to the page in the same segment as the layout, so
+    // the homepage title previously had no brand name at all.
+    title: `${dict.home.pageTitle} | ${dict.site.name}`,
     description: dict.site.description,
     alternates: {
       canonical: `${base}/${locale}`,

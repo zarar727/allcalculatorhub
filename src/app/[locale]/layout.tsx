@@ -28,7 +28,7 @@ export async function generateMetadata({
     metadataBase: new URL(base),
     title: {
       default: `${dict.site.name} — ${dict.site.description}`,
-      template: `%s — ${dict.site.name}`,
+      template: `%s | ${dict.site.name}`,
     },
     description: dict.site.description,
     alternates: {
