@@ -13,6 +13,7 @@ import {
   type LoanResult,
 } from "@/lib/calculators/loan";
 import { currencyCodes, formatMoney, isCurrencyCode, type CurrencyCode } from "@/lib/currency";
+import { useCurrency } from "./useCurrency";
 import { parseNumber } from "@/lib/numbers";
 import type { Dictionary } from "@/lib/i18n/getDictionary";
 import CalculatorShell from "./CalculatorShell";
@@ -41,7 +42,7 @@ export default function LoanCalculator({ dict }: LoanCalculatorProps) {
   const [rate, setRate] = useState("");
   const [term, setTerm] = useState("");
   const [termUnit, setTermUnit] = useState<"years" | "months">("years");
-  const [currency, setCurrency] = useState<CurrencyCode>("PKR");
+  const [currency, , chooseCurrency] = useCurrency();
   const [rateType, setRateType] = useState<LoanRateType>("reducing");
   const [extraMonthly, setExtraMonthly] = useState("");
   const [extraLumpSum, setExtraLumpSum] = useState("");
@@ -154,7 +155,6 @@ export default function LoanCalculator({ dict }: LoanCalculatorProps) {
     setRate("");
     setTerm("");
     setTermUnit("years");
-    setCurrency("PKR");
     setRateType("reducing");
     setExtraMonthly("");
     setExtraLumpSum("");
@@ -172,7 +172,6 @@ export default function LoanCalculator({ dict }: LoanCalculatorProps) {
     setRate("10");
     setTerm("5");
     setTermUnit("years");
-    setCurrency("PKR");
     setRateType("reducing");
     setExtraMonthly("");
     setExtraLumpSum("");
@@ -180,7 +179,7 @@ export default function LoanCalculator({ dict }: LoanCalculatorProps) {
     setIslamicResult(null);
     setLoanMode("personal");
     setHomeResult(null);
-    runCalculation("100000", "10", "5", "years", "PKR");
+    runCalculation("100000", "10", "5", "years", currency);
   };
 
   const handleTryHomeExample = () => {
@@ -190,9 +189,8 @@ export default function LoanCalculator({ dict }: LoanCalculatorProps) {
     setRate("6");
     setTerm("30");
     setTermUnit("years");
-    setCurrency("PKR");
     setHomeResult(null);
-    runCalculation("", "6", "30", "years", "PKR", "reducing", "", "", false, "home", "300000", "60000");
+    runCalculation("", "6", "30", "years", currency, "reducing", "", "", false, "home", "300000", "60000");
   };
 
   const copyText = ((): string => {
@@ -331,7 +329,7 @@ export default function LoanCalculator({ dict }: LoanCalculatorProps) {
               id="loanCurrency" name="loanCurrency"
               value={currency}
               onChange={(e) => {
-                if (isCurrencyCode(e.target.value)) setCurrency(e.target.value);
+                if (isCurrencyCode(e.target.value)) chooseCurrency(e.target.value);
               }}
               className={inputClass} aria-describedby="loanCurrencyHint"
             >

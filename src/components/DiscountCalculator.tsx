@@ -7,7 +7,8 @@ import {
   type DiscountResult,
   type VatMode,
 } from "@/lib/calculators/discount";
-import { currencyCodes, formatMoney as formatMoneyWithCurrency, isCurrencyCode, type CurrencyCode } from "@/lib/currency";
+import { currencyCodes, formatMoney as formatMoneyWithCurrency, isCurrencyCode } from "@/lib/currency";
+import { useCurrency } from "./useCurrency";
 import type { Dictionary } from "@/lib/i18n/getDictionary";
 import CalculatorShell from "./CalculatorShell";
 import ResultActions from "./ResultActions";
@@ -36,7 +37,7 @@ export default function DiscountCalculator({ dict }: DiscountCalculatorProps) {
   const [secondPercent, setSecondPercent] = useState("");
   const [vatMode, setVatMode] = useState<VatMode>("none");
   const [vatRate, setVatRate] = useState("");
-  const [currency, setCurrency] = useState<CurrencyCode>("PKR");
+  const [currency, , chooseCurrency] = useCurrency();
   const [errorKey, setErrorKey] = useState<keyof Dictionary["discount"]["errors"] | null>(null);
   const [result, setResult] = useState<DiscountResult | null>(null);
 
@@ -78,7 +79,6 @@ export default function DiscountCalculator({ dict }: DiscountCalculatorProps) {
     setSecondPercent("");
     setVatMode("none");
     setVatRate("");
-    setCurrency("PKR");
     setErrorKey(null);
     setResult(null);
   };
@@ -90,7 +90,6 @@ export default function DiscountCalculator({ dict }: DiscountCalculatorProps) {
     setSecondPercent("");
     setVatMode("none");
     setVatRate("");
-    setCurrency("PKR");
     runCalculation("discount", "2000", "25");
   };
 
@@ -194,7 +193,7 @@ export default function DiscountCalculator({ dict }: DiscountCalculatorProps) {
               name="disc-currency"
               value={currency}
               onChange={(e) => {
-                if (isCurrencyCode(e.target.value)) setCurrency(e.target.value);
+                if (isCurrencyCode(e.target.value)) chooseCurrency(e.target.value);
               }}
               className={inputClass}
               aria-describedby="disc-currency-hint"

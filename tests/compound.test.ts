@@ -99,11 +99,11 @@ describe("calculateCompound — invalid inputs", () => {
 });
 
 describe("calculateCompound — currency", () => {
-  it("defaults to PKR and keeps the currency on the result", () => {
+  it("defaults to USD and keeps the currency on the result", () => {
     const r = calculateCompound(1000, 5, 10, "yearly");
     expect(r.ok).toBe(true);
     if (!r.ok) return;
-    expect(r.result.currency).toBe("PKR");
+    expect(r.result.currency).toBe("USD");
     expect(r.result.finalAmount).toBeCloseTo(1628.89, 2);
   });
 

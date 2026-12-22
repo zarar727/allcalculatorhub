@@ -26,7 +26,7 @@ export const vatContent: CalculatorContent = {
     {
       question: "How do I know which rate to enter?",
       answer:
-        "Enter the rate that applies to you. Common rates are 18% in Pakistan, 5% in the UAE, 20% in the UK and 18% in India (with lower rates for some goods). The calculator never assumes a rate — you always enter it yourself, so check your country's current rate.",
+        "Enter the rate that applies to you. Common rates are 5% in the UAE, 20% in the UK, 18% in India and 18% in Pakistan (with lower rates for some goods). The calculator never assumes a rate — you always enter it yourself, so check your country's current rate.",
     },
     {
       question: "What does 'extract VAT' mean?",

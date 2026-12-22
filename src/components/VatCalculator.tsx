@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { calculateVat, type VatDirection, type VatResult } from "@/lib/calculators/vat";
-import { currencyCodes, formatMoney, isCurrencyCode, type CurrencyCode } from "@/lib/currency";
+import { currencyCodes, formatMoney, isCurrencyCode } from "@/lib/currency";
+import { useCurrency } from "./useCurrency";
 import { parseNumber } from "@/lib/numbers";
 import type { Dictionary } from "@/lib/i18n/getDictionary";
 import CalculatorShell from "./CalculatorShell";
@@ -28,7 +29,7 @@ export default function VatCalculator({ dict }: VatCalculatorProps) {
   const [direction, setDirection] = useState<VatDirection>("add");
   const [price, setPrice] = useState("");
   const [rate, setRate] = useState("");
-  const [currency, setCurrency] = useState<CurrencyCode>("PKR");
+  const [currency, , chooseCurrency] = useCurrency();
   const [errorKey, setErrorKey] = useState<keyof Dictionary["vat"]["errors"] | null>(null);
   const [result, setResult] = useState<VatResult | null>(null);
 
@@ -53,7 +54,6 @@ export default function VatCalculator({ dict }: VatCalculatorProps) {
   const handleClear = () => {
     setPrice("");
     setRate("");
-    setCurrency("PKR");
     setErrorKey(null);
     setResult(null);
   };
@@ -62,7 +62,6 @@ export default function VatCalculator({ dict }: VatCalculatorProps) {
     setDirection("add");
     setPrice("1000");
     setRate("18");
-    setCurrency("PKR");
     runCalculation("add", "1000", "18");
   };
 
@@ -129,7 +128,7 @@ export default function VatCalculator({ dict }: VatCalculatorProps) {
             <select
               id="vatCurrency" value={currency}
               onChange={(e) => {
-                if (isCurrencyCode(e.target.value)) setCurrency(e.target.value);
+                if (isCurrencyCode(e.target.value)) chooseCurrency(e.target.value);
               }}
               className={inputClass}
             >

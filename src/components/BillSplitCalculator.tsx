@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { calculateBillSplit, type BillSplitResult } from "@/lib/calculators/bill";
-import { currencyCodes, formatMoney, isCurrencyCode, type CurrencyCode } from "@/lib/currency";
+import { currencyCodes, formatMoney, isCurrencyCode } from "@/lib/currency";
+import { useCurrency } from "./useCurrency";
 import { parseNumber } from "@/lib/numbers";
 import type { Dictionary } from "@/lib/i18n/getDictionary";
 import CalculatorShell from "./CalculatorShell";
@@ -27,7 +28,7 @@ export default function BillSplitCalculator({ dict }: BillSplitCalculatorProps) 
   const [bill, setBill] = useState("");
   const [tip, setTip] = useState("10");
   const [people, setPeople] = useState("2");
-  const [currency, setCurrency] = useState<CurrencyCode>("PKR");
+  const [currency, , chooseCurrency] = useCurrency();
   const [errorKey, setErrorKey] = useState<keyof Dictionary["bill"]["errors"] | null>(null);
   const [result, setResult] = useState<BillSplitResult | null>(null);
 
@@ -54,7 +55,6 @@ export default function BillSplitCalculator({ dict }: BillSplitCalculatorProps) 
     setBill("");
     setTip("10");
     setPeople("2");
-    setCurrency("PKR");
     setErrorKey(null);
     setResult(null);
   };
@@ -63,7 +63,6 @@ export default function BillSplitCalculator({ dict }: BillSplitCalculatorProps) 
     setBill("1000");
     setTip("10");
     setPeople("4");
-    setCurrency("PKR");
     runCalculation("1000", "10", "4");
   };
 
@@ -111,7 +110,7 @@ export default function BillSplitCalculator({ dict }: BillSplitCalculatorProps) 
             <select
               id="billCurrency" value={currency}
               onChange={(e) => {
-                if (isCurrencyCode(e.target.value)) setCurrency(e.target.value);
+                if (isCurrencyCode(e.target.value)) chooseCurrency(e.target.value);
               }}
               className={inputClass}
             >

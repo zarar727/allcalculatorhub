@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import { calculateSalary, hoursPerWeekFromHoursPerDay, validateSalaryInputs, type PayPeriod, type SalaryResult } from "@/lib/calculators/salary";
 import { currencyCodes, formatMoney, isCurrencyCode, type CurrencyCode } from "@/lib/currency";
+import { useCurrency } from "./useCurrency";
 import { parseNumber } from "@/lib/numbers";
 import type { Dictionary } from "@/lib/i18n/getDictionary";
 import CalculatorShell from "./CalculatorShell";
@@ -30,7 +31,7 @@ export default function SalaryCalculator({ dict }: SalaryCalculatorProps) {
   // Monthly is the default: most people in Pakistan, India and
   // Bangladesh — the site's largest audience — are paid monthly.
   const [period, setPeriod] = useState<PayPeriod>("monthly");
-  const [currency, setCurrency] = useState<CurrencyCode>("PKR");
+  const [currency, setCurrency, chooseCurrency] = useCurrency();
   // Hours per day (8 by default) × working days = hours per week.
   // 8 hours × 6 days = 48 hours per week.
   const [hoursPerDay, setHoursPerDay] = useState("8");
@@ -142,7 +143,6 @@ export default function SalaryCalculator({ dict }: SalaryCalculatorProps) {
   const handleClear = () => {
     setSalary("");
     setPeriod("monthly");
-    setCurrency("PKR");
     setHoursPerDay("8");
     setHours("48");
     setHoursEditedManually(false);
@@ -233,7 +233,7 @@ export default function SalaryCalculator({ dict }: SalaryCalculatorProps) {
               name="salaryCurrency"
               value={currency}
               onChange={(e) => {
-                if (isCurrencyCode(e.target.value)) setCurrency(e.target.value);
+                if (isCurrencyCode(e.target.value)) chooseCurrency(e.target.value);
               }}
               className={inputClass}
               aria-describedby="salaryCurrencyHint"

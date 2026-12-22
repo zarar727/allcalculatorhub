@@ -10,7 +10,9 @@
  * - Every other currency uses standard "en-US" grouping.
  * - JPY has no minor unit, so it is shown with 0 decimal places.
  *
- * Default currency everywhere is PKR.
+ * Default: detected from the visitor's country (browser language
+ * region, then timezone); unknown visitors get USD. A currency the
+ * visitor picks themselves is remembered and always wins.
  */
 
 export type CurrencyCode =
@@ -58,7 +60,7 @@ export const currencyCodes: CurrencyCode[] = [
   "QAR",
 ];
 
-export const defaultCurrency: CurrencyCode = "PKR";
+export const defaultCurrency: CurrencyCode = "USD";
 
 export const currencySymbols: Record<CurrencyCode, string> = {
   PKR: "Rs. ",
@@ -107,4 +109,105 @@ export function formatMoney(amount: number, currency: CurrencyCode): string {
     maximumFractionDigits: fractionDigits,
   });
   return currencySymbols[currency] + grouped;
+}
+
+/** localStorage key for the visitor's own currency choice. */
+export const currencyStorageKey = "allcalchub-currency";
+
+/** Country (ISO 3166-1 alpha-2) -> currency we offer for it. */
+const countryCurrency: Record<string, CurrencyCode> = {
+  PK: "PKR", IN: "INR", BD: "BDT", NP: "NPR", LK: "LKR",
+  US: "USD", GB: "GBP", AE: "AED", SA: "SAR", QA: "QAR",
+  CN: "CNY", JP: "JPY", MY: "MYR", ID: "IDR", AU: "AUD",
+  CA: "CAD", CH: "CHF", SG: "SGD", TH: "THB",
+  // Eurozone
+  AT: "EUR", BE: "EUR", HR: "EUR", CY: "EUR", EE: "EUR",
+  FI: "EUR", FR: "EUR", DE: "EUR", GR: "EUR", IE: "EUR",
+  IT: "EUR", LV: "EUR", LT: "EUR", LU: "EUR", MT: "EUR",
+  NL: "EUR", PT: "EUR", SK: "EUR", SI: "EUR", ES: "EUR",
+};
+
+export function currencyForCountry(country: string | null | undefined): CurrencyCode | null {
+  if (!country) return null;
+  return countryCurrency[country.toUpperCase()] ?? null;
+}
+
+/** "en-PK" / "ur_PK" -> PKR; a language with no region gives null. */
+export function currencyForLocale(locale: string | null | undefined): CurrencyCode | null {
+  if (!locale) return null;
+  const parts = locale.replace("_", "-").split("-");
+  // Region is a 2-letter part after the language (skip script codes).
+  for (const part of parts.slice(1)) {
+    if (/^[A-Za-z]{2}$/.test(part)) return currencyForCountry(part);
+  }
+  return null;
+}
+
+/** Common IANA timezones -> currency, as a fallback signal. */
+const timeZoneCurrency: Record<string, CurrencyCode> = {
+  "Asia/Karachi": "PKR", "Asia/Kolkata": "INR", "Asia/Calcutta": "INR",
+  "Asia/Dhaka": "BDT", "Asia/Kathmandu": "NPR", "Asia/Colombo": "LKR",
+  "Asia/Dubai": "AED", "Asia/Riyadh": "SAR", "Asia/Qatar": "QAR",
+  "Asia/Shanghai": "CNY", "Asia/Tokyo": "JPY", "Asia/Kuala_Lumpur": "MYR",
+  "Asia/Jakarta": "IDR", "Asia/Singapore": "SGD", "Asia/Bangkok": "THB",
+  "Europe/London": "GBP", "Europe/Zurich": "CHF",
+  "Australia/Sydney": "AUD", "Australia/Melbourne": "AUD",
+  "Australia/Perth": "AUD", "Australia/Brisbane": "AUD",
+};
+
+export function currencyForTimeZone(timeZone: string | null | undefined): CurrencyCode | null {
+  if (!timeZone) return null;
+  if (timeZoneCurrency[timeZone]) return timeZoneCurrency[timeZone];
+  if (timeZone.startsWith("America/")) {
+    return timeZone.startsWith("America/Toronto") ||
+      timeZone.startsWith("America/Vancouver") ||
+      timeZone.startsWith("America/Winnipeg") ||
+      timeZone.startsWith("America/Halifax")
+      ? "CAD"
+      : "USD";
+  }
+  if (timeZone.startsWith("Europe/")) return "EUR";
+  if (timeZone.startsWith("Australia/")) return "AUD";
+  return null;
+}
+
+export interface CurrencySignals {
+  stored?: string | null;
+  languages?: readonly string[];
+  timeZone?: string | null;
+}
+
+/**
+ * Pick the starting currency: the visitor's own remembered choice
+ * first, then browser language region, then timezone, else USD.
+ */
+export function detectCurrency(signals: CurrencySignals): CurrencyCode {
+  if (signals.stored && isCurrencyCode(signals.stored)) return signals.stored;
+  for (const language of signals.languages ?? []) {
+    const found = currencyForLocale(language);
+    if (found) return found;
+  }
+  return currencyForTimeZone(signals.timeZone) ?? defaultCurrency;
+}
+
+/** Browser-side detection; safe to call only after mount. */
+export function detectBrowserCurrency(): CurrencyCode {
+  try {
+    return detectCurrency({
+      stored: window.localStorage.getItem(currencyStorageKey),
+      languages: navigator.languages?.length ? navigator.languages : [navigator.language],
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    });
+  } catch {
+    return defaultCurrency;
+  }
+}
+
+/** Remember a currency the visitor picked themselves. */
+export function rememberCurrency(currency: CurrencyCode): void {
+  try {
+    window.localStorage.setItem(currencyStorageKey, currency);
+  } catch {
+    // Private mode etc. — the choice simply will not persist.
+  }
 }

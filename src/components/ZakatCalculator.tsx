@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { calculateZakat, type ZakatInputs, type ZakatResult } from "@/lib/calculators/zakat";
-import { currencyCodes, formatMoney, isCurrencyCode, type CurrencyCode } from "@/lib/currency";
+import { currencyCodes, formatMoney, isCurrencyCode } from "@/lib/currency";
+import { useCurrency } from "./useCurrency";
 import { parseNumber } from "@/lib/numbers";
 import type { Dictionary } from "@/lib/i18n/getDictionary";
 import CalculatorShell from "./CalculatorShell";
@@ -35,7 +36,7 @@ export default function ZakatCalculator({ dict }: ZakatCalculatorProps) {
   const [owedToYou, setOwedToYou] = useState("");
   const [debts, setDebts] = useState("");
   const [nisab, setNisab] = useState("");
-  const [currency, setCurrency] = useState<CurrencyCode>("PKR");
+  const [currency, , chooseCurrency] = useCurrency();
   const [errorKey, setErrorKey] = useState<keyof Dictionary["zakat"]["errors"] | null>(null);
   const [result, setResult] = useState<ZakatResult | null>(null);
 
@@ -101,7 +102,6 @@ export default function ZakatCalculator({ dict }: ZakatCalculatorProps) {
     setOwedToYou("");
     setDebts("");
     setNisab("");
-    setCurrency("PKR");
     setErrorKey(null);
     setResult(null);
   };
@@ -116,7 +116,6 @@ export default function ZakatCalculator({ dict }: ZakatCalculatorProps) {
     setOwedToYou("");
     setDebts("");
     setNisab("500000");
-    setCurrency("PKR");
     runCalculation({
       cash: 400000,
       bankSavings: 300000,
@@ -181,7 +180,7 @@ export default function ZakatCalculator({ dict }: ZakatCalculatorProps) {
               id="zakat-currency"
               value={currency}
               onChange={(e) => {
-                if (isCurrencyCode(e.target.value)) setCurrency(e.target.value);
+                if (isCurrencyCode(e.target.value)) chooseCurrency(e.target.value);
               }}
               className={inputClass}
             >

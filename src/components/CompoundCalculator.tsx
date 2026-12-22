@@ -10,6 +10,7 @@ import {
   type CompoundResult,
 } from "@/lib/calculators/compound";
 import { currencyCodes, formatMoney, isCurrencyCode, type CurrencyCode } from "@/lib/currency";
+import { useCurrency } from "./useCurrency";
 import { parseNumber } from "@/lib/numbers";
 import type { Dictionary } from "@/lib/i18n/getDictionary";
 import CalculatorShell from "./CalculatorShell";
@@ -37,7 +38,7 @@ export default function CompoundCalculator({ dict }: CompoundCalculatorProps) {
   const [rate, setRate] = useState("");
   const [years, setYears] = useState("");
   const [frequency, setFrequency] = useState<CompoundingFrequency>("yearly");
-  const [currency, setCurrency] = useState<CurrencyCode>("PKR");
+  const [currency, , chooseCurrency] = useCurrency();
   const [monthlyDeposit, setMonthlyDeposit] = useState("");
   const [errorKey, setErrorKey] = useState<keyof Dictionary["compound"]["errors"] | null>(null);
   const [result, setResult] = useState<CompoundResult | null>(null);
@@ -80,7 +81,6 @@ export default function CompoundCalculator({ dict }: CompoundCalculatorProps) {
     setRate("");
     setYears("");
     setFrequency("yearly");
-    setCurrency("PKR");
     setMonthlyDeposit("");
     setErrorKey(null);
     setResult(null);
@@ -91,9 +91,8 @@ export default function CompoundCalculator({ dict }: CompoundCalculatorProps) {
     setRate("5");
     setYears("10");
     setFrequency("yearly");
-    setCurrency("PKR");
     setMonthlyDeposit("");
-    runCalculation("1000", "5", "10", "yearly", "PKR");
+    runCalculation("1000", "5", "10", "yearly", currency);
   };
 
   const copyText = ((): string => {
@@ -164,7 +163,7 @@ export default function CompoundCalculator({ dict }: CompoundCalculatorProps) {
               id="compoundCurrency" name="compoundCurrency"
               value={currency}
               onChange={(e) => {
-                if (isCurrencyCode(e.target.value)) setCurrency(e.target.value);
+                if (isCurrencyCode(e.target.value)) chooseCurrency(e.target.value);
               }}
               className={inputClass} aria-describedby="compoundCurrencyHint"
             >

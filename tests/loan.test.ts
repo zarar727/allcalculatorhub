@@ -310,11 +310,11 @@ describe("calculateHomeLoan — invalid inputs", () => {
 });
 
 describe("calculateHomeLoan — currency", () => {
-  it("defaults to PKR and keeps the currency on the result", () => {
+  it("defaults to USD and keeps the currency on the result", () => {
     const r = calculateHomeLoan(300000, 60000, 6, 30);
     expect(r.ok).toBe(true);
     if (!r.ok) return;
-    expect(r.result.currency).toBe("PKR");
+    expect(r.result.currency).toBe("USD");
     expect(r.result.monthlyPayment).toBeCloseTo(1438.92, 2);
   });
 

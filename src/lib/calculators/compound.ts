@@ -13,7 +13,7 @@
  * m = 12 * t (ordinary annuity — deposit at the end of the month).
  * Total interest = final amount - principal - total deposits.
  */
-import { formatMoney, type CurrencyCode } from "@/lib/currency";
+import { defaultCurrency, formatMoney, type CurrencyCode } from "@/lib/currency";
 
 export type { CurrencyCode };
 export { formatMoney };
@@ -96,7 +96,7 @@ export function calculateCompound(
   annualRate: number,
   years: number,
   frequency: CompoundingFrequency,
-  currency: CurrencyCode = "PKR",
+  currency: CurrencyCode = defaultCurrency,
   monthlyDeposit: number = 0,
 ): CompoundCalculation {
   const error = validateCompoundInputs(principal, annualRate, years, frequency, monthlyDeposit);

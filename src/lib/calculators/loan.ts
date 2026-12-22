@@ -30,7 +30,7 @@
  * and the term must be at least 1 month.
  */
 
-import { formatMoney, type CurrencyCode } from "@/lib/currency";
+import { defaultCurrency, formatMoney, type CurrencyCode } from "@/lib/currency";
 
 export type { CurrencyCode };
 export { formatMoney };
@@ -294,7 +294,7 @@ export function calculateHomeLoan(
   downPayment: number,
   annualRate: number,
   years: number,
-  currency: CurrencyCode = "PKR",
+  currency: CurrencyCode = defaultCurrency,
 ): HomeLoanCalculation {
   const error = validateHomeLoanInputs(homePrice, downPayment, annualRate, years);
   if (error) return { ok: false, error };
