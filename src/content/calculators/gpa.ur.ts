@@ -47,5 +47,5 @@ export const gpaContent: CalculatorContent = {
         "نہیں۔ حساب صرف آپ کے براؤزر میں ہوتا ہے۔ آپ کے گریڈ اور کریڈٹ کبھی کسی سرور کو نہیں بھیجے جاتے، محفوظ نہیں کیے جاتے، اور شیئر نہیں کیے جاتے۔",
     },
   ],
-  related: ["percentage-calculator", "age-calculator", "salary-calculator", "date-calculator"],
+  related: ["marks-percentage-calculator", "percentage-calculator", "age-calculator", "date-calculator"],
 };

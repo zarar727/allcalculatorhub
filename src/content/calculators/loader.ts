@@ -57,6 +57,10 @@ import { billContent as billEn } from "./bill.en";
 import { billContent as billUr } from "./bill.ur";
 import { billContent as billHi } from "./bill.hi";
 import { billContent as billAr } from "./bill.ar";
+import { marksContent as marksEn } from "./marks.en";
+import { marksContent as marksUr } from "./marks.ur";
+import { marksContent as marksHi } from "./marks.hi";
+import { marksContent as marksAr } from "./marks.ar";
 
 /**
  * Per-locale calculator page content (title, description, formula,
@@ -81,6 +85,7 @@ const bySlug: Record<string, Record<Locale, CalculatorContent>> = {
   "vat-gst-calculator": { en: vatEn, ur: vatUr, hi: vatHi, ar: vatAr },
   "zakat-calculator": { en: zakatEn, ur: zakatUr, hi: zakatHi, ar: zakatAr },
   "bill-split-calculator": { en: billEn, ur: billUr, hi: billHi, ar: billAr },
+  "marks-percentage-calculator": { en: marksEn, ur: marksUr, hi: marksHi, ar: marksAr },
 };
 
 export function getCalculatorContent(slug: string, locale: Locale): CalculatorContent {

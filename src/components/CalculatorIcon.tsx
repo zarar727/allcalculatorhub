@@ -33,6 +33,8 @@ const CALCULATOR_ICONS: Record<string, string> = {
     '<path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5L10 21l-2-1.5L6 21Z"/><path d="M9.5 8h5M9.5 12h5"/>',
   "zakat-calculator":
     '<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5Z"/>',
+  "marks-percentage-calculator":
+    '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/><path d="m15.5 15.5 2 2 3.5-3.5"/>',
   "bill-split-calculator":
     '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16.5 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M17.5 14.6a6.5 6.5 0 0 1 4 5.4"/>',
 };

@@ -45,5 +45,5 @@ export const percentageContent: CalculatorContent = {
         "لا. يعمل الحساب في متصفحك فقط. لا تُرسل أرقامك إلى خادم أبدًا، ولا تُخزَّن، ولا تُشارَك.",
     },
   ],
-  related: ["discount-calculator", "bmi-calculator", "age-calculator", "loan-calculator"],
+  related: ["marks-percentage-calculator", "discount-calculator", "age-calculator", "loan-calculator"],
 };

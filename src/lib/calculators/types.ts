@@ -33,6 +33,11 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface GuideSection {
+  heading: string;
+  paragraphs: string[];
+}
+
 export interface CalculatorContent {
   slug: string;
   title: string;
@@ -46,6 +51,8 @@ export interface CalculatorContent {
     result: string;
   };
   faqs: FaqItem[];
+  /** Optional long guide sections (800–1200 words with FAQs). */
+  guide?: GuideSection[];
   /** Slugs of related calculators (must exist in the registry) */
   related: string[];
 }

@@ -6,7 +6,7 @@ import type { CalculatorMeta, Category, CategoryId } from "./types";
  * page). The homepage, search box, sitemap and related-links all
  * read from this registry — nothing is hardcoded in two places.
  *
- * All 14 calculators are live since the final round (Phase 4).
+ * All 15 calculators are live (Marks Percentage added 2026-12-22).
  * The Mortgage Calculator was merged into the Loan Calculator
  * as its "Home loan" mode; /en/mortgage-calculator redirects there. Any future entry
  * labelled "coming soon" has no page yet; the UI must never
@@ -141,6 +141,15 @@ export const calculators: CalculatorMeta[] = [
     title: "Bill Split Calculator",
     description: "Split a bill with tip between friends — each person's share, tip included.",
     keywords: ["bill split", "split bill", "tip calculator", "share", "restaurant bill"],
+  },
+  {
+    slug: "marks-percentage-calculator",
+    category: "everyday-maths",
+    status: "live",
+    title: "Marks Percentage Calculator",
+    description:
+      "Your marks as a percentage with grade — obtained marks out of total marks, subject-wise or all subjects together.",
+    keywords: ["marks percentage", "marks", "percentage of marks", "board result", "matric", "inter", "grade", "subject wise", "result percentage"],
   },
   {
     slug: "salary-calculator",

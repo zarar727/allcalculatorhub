@@ -47,5 +47,5 @@ export const gpaContent: CalculatorContent = {
         "No. The calculation runs in your browser only. Your grades and credits are never sent to a server, stored, or shared.",
     },
   ],
-  related: ["percentage-calculator", "age-calculator", "salary-calculator", "date-calculator"],
+  related: ["marks-percentage-calculator", "percentage-calculator", "age-calculator", "date-calculator"],
 };

@@ -47,5 +47,5 @@ export const gpaContent: CalculatorContent = {
         "لا. يعمل الحساب في متصفحك فقط. لا تُرسل درجاتك وساعاتك إلى خادم أبدًا، ولا تُخزَّنان، ولا تُشارَكان.",
     },
   ],
-  related: ["percentage-calculator", "age-calculator", "salary-calculator", "date-calculator"],
+  related: ["marks-percentage-calculator", "percentage-calculator", "age-calculator", "date-calculator"],
 };

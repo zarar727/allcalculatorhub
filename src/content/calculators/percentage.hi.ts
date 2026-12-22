@@ -45,5 +45,5 @@ export const percentageContent: CalculatorContent = {
         "नहीं। गणना सिर्फ़ आपके ब्राउज़र में होती है। आपकी संख्याएँ कभी किसी सर्वर को नहीं भेजी जातीं, न स्टोर की जाती हैं, न साझा की जाती हैं।",
     },
   ],
-  related: ["discount-calculator", "bmi-calculator", "age-calculator", "loan-calculator"],
+  related: ["marks-percentage-calculator", "discount-calculator", "age-calculator", "loan-calculator"],
 };
