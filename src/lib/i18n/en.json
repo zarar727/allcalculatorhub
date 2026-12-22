@@ -1214,6 +1214,36 @@
   "marks": {
     "title": "Marks Percentage Calculator",
     "description": "Type the marks you got and the total marks. Your percentage, grade and division appear at once — all subjects together or subject by subject.",
+    "systemLabel": "Your country / grading system",
+    "systemHint": "Pick your country and the grade will follow its common scale. Percentage is calculated the same way everywhere.",
+    "systems": {
+      "international": "International / Common scale",
+      "pakistan": "Pakistan",
+      "india": "India",
+      "usa": "USA",
+      "china": "China",
+      "uk": "UK (GCSE style)",
+      "gulf": "Gulf / Arab countries"
+    },
+    "systemNotes": {
+      "international": "Grade and division on the common scale used in many countries (A1 from 80%, pass from 33%). Pick your country above for its scale. Your school or exam board's rule is final.",
+      "pakistan": "Pakistan common scale: A1 from 80%, pass from 33%, First Division from 60%. Boards differ — your board's rule is final.",
+      "india": "India common scale: A1 from 80%, pass from 33%, First Division from 60%. Many boards use plain percentage or CGPA — your board's rule is final.",
+      "usa": "USA common scale: A from 90%, B from 80%, C from 70%, D from 60%, F below. Schools differ — your school's rule is final.",
+      "china": "China common scale: 优秀 from 90%, 良好 from 80%, 中等 from 70%, 及格 (pass) from 60%. Schools differ — your school's rule is final.",
+      "uk": "UK GCSE-style grades 9–1, approximate from percentage (grade 4 is about a standard pass). Real GCSE grades are set by exam boards, not percentage alone.",
+      "gulf": "Gulf/Arab common scale: ممتاز from 90%, جيد جداً from 80%, جيد from 70%, مقبول (pass) from 60%. Schools differ — your school's rule is final."
+    },
+    "gradeWords": {
+      "excellent": "Excellent",
+      "veryGood": "Very good",
+      "good": "Good",
+      "fair": "Fair",
+      "acceptable": "Acceptable",
+      "passWord": "Pass",
+      "failWord": "Fail"
+    },
+    "usaGpa": "About {gpa} GPA points on the common 4.0 scale.",
     "heading": "What is your marks percentage?",
     "lead": "Result card in hand? Type your marks below and see your percentage, grade and division in one second. Free, no sign-up.",
     "modeAll": "All marks together",
@@ -1221,7 +1251,7 @@
     "obtainedLabel": "Marks you got",
     "obtainedHint": "The marks written on your result card. For example, 850.",
     "totalLabel": "Total marks",
-    "totalHint": "The full marks of the exam. Matric and Inter boards are usually 1100.",
+    "totalHint": "The full marks of the exam. For example, 1100, 1000, 600, 500 or 100.",
     "presetsLabel": "Quick examples — tap one:",
     "subjectsLabel": "Your subjects",
     "subjectNameLabel": "Subject name (optional)",
@@ -1246,7 +1276,7 @@
     "sentence": "You got {obtained} out of {total} marks. That is {percentage}%.",
     "nextGrade": "For Grade {grade} you needed {marks} more marks.",
     "topGrade": "This is the top grade. Well done!",
-    "gradeScaleNote": "Grade and division are on the Pakistan board scale (A1 from 80%, pass from 33%). Some boards use a different scale — your board's rule is final.",
+    "gradeScaleNote": "Grade and division are shown on a common scale used in many countries (A1 from 80%, pass from 33%). Grade rules differ by country and school — your school or exam board's rule is final. See the note in the guide below.",
     "subjectColumn": "Subject",
     "marksColumn": "Marks",
     "percentColumn": "Percentage",
@@ -1264,7 +1294,7 @@
     "faqTitle": "Frequently asked questions",
     "relatedTitle": "More free calculators",
     "relatedLead": "For students and everyday maths: free, instant and private.",
-    "gradeTableTitle": "Grade and division table (Pakistan board scale)",
+    "gradeTableTitle": "Grade and division table (common scale)",
     "errors": {
       "notNumbers": "Please type numbers only — for example 850 and 1100.",
       "totalTooSmall": "Total marks must be more than 0. For example, 1100.",

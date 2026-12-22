@@ -138,3 +138,81 @@ describe("marks percentage — subject by subject", () => {
     expect(calculateSubjectMarks([])).toEqual({ ok: false, error: "noSubjects" });
   });
 });
+
+describe("marks percentage — country grading systems", () => {
+  it("USA: 92% = A with 4.0 GPA, 89.99% = B, 59% = F fail", () => {
+    const a = calculateMarksPercentage(92, 100, "usa");
+    expect(a.ok && a.result.grade).toBe("A");
+    expect(a.ok && a.result.gpaPoints).toBe(4);
+    expect(a.ok && a.result.passed).toBe(true);
+    const b = calculateMarksPercentage(8999, 10000, "usa");
+    expect(b.ok && b.result.grade).toBe("B");
+    expect(b.ok && b.result.nextGrade).toBe("A");
+    const f = calculateMarksPercentage(59, 100, "usa");
+    expect(f.ok && f.result.grade).toBe("F");
+    expect(f.ok && f.result.passed).toBe(false);
+  });
+
+  it("China: 90% = 优秀, 60% = 及格 pass, 59% = 不及格 fail", () => {
+    expect(calculateMarksPercentage(90, 100, "china").ok).toBe(true);
+    const top = calculateMarksPercentage(90, 100, "china");
+    expect(top.ok && top.result.grade).toBe("优秀");
+    expect(top.ok && top.result.nextGrade).toBeNull();
+    const pass = calculateMarksPercentage(60, 100, "china");
+    expect(pass.ok && pass.result.grade).toBe("及格");
+    expect(pass.ok && pass.result.passed).toBe(true);
+    const fail = calculateMarksPercentage(59, 100, "china");
+    expect(fail.ok && fail.result.grade).toBe("不及格");
+    expect(fail.ok && fail.result.passed).toBe(false);
+  });
+
+  it("UK: 90% = grade 9, 40% = grade 4 pass, 9% = U fail", () => {
+    const nine = calculateMarksPercentage(90, 100, "uk");
+    expect(nine.ok && nine.result.grade).toBe("9");
+    const four = calculateMarksPercentage(40, 100, "uk");
+    expect(four.ok && four.result.grade).toBe("4");
+    expect(four.ok && four.result.passed).toBe(true);
+    const u = calculateMarksPercentage(9, 100, "uk");
+    expect(u.ok && u.result.grade).toBe("U");
+    expect(u.ok && u.result.passed).toBe(false);
+  });
+
+  it("Gulf: 90% = ممتاز, 60% = مقبول pass, 59% = راسب fail", () => {
+    const top = calculateMarksPercentage(90, 100, "gulf");
+    expect(top.ok && top.result.grade).toBe("ممتاز");
+    const pass = calculateMarksPercentage(60, 100, "gulf");
+    expect(pass.ok && pass.result.grade).toBe("مقبول");
+    expect(pass.ok && pass.result.passed).toBe(true);
+    const fail = calculateMarksPercentage(59, 100, "gulf");
+    expect(fail.ok && fail.result.grade).toBe("راسب");
+    expect(fail.ok && fail.result.passed).toBe(false);
+  });
+
+  it("Pakistan/India keep A1 + division; percentage same in all systems", () => {
+    for (const system of ["international", "pakistan", "india"] as const) {
+      const r = calculateMarksPercentage(850, 1100, system);
+      expect(r.ok && r.result.percentage).toBe(77.27);
+      expect(r.ok && r.result.grade).toBe("A");
+      expect(r.ok && r.result.division).toBe("first");
+    }
+    const usa = calculateMarksPercentage(850, 1100, "usa");
+    expect(usa.ok && usa.result.percentage).toBe(77.27);
+    expect(usa.ok && usa.result.grade).toBe("C");
+  });
+
+  it("subject-wise grades follow the chosen system", () => {
+    const r = calculateSubjectMarks(
+      [
+        { name: "Maths", obtained: 95, total: 100 },
+        { name: "English", obtained: 65, total: 100 },
+      ],
+      "usa",
+    );
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.subjects[0].grade).toBe("A");
+    expect(r.subjects[1].grade).toBe("D");
+    expect(r.result.percentage).toBe(80);
+    expect(r.result.grade).toBe("B");
+  });
+});

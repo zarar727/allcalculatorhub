@@ -2,9 +2,13 @@
 
 import { useState } from "react";
 import {
+  GRADING_SYSTEMS,
   MAX_SUBJECTS,
   calculateMarksPercentage,
   calculateSubjectMarks,
+  systemHasDivision,
+  type GradeWordKey,
+  type GradingSystem,
   type MarksResult,
   type SubjectResult,
 } from "@/lib/calculators/marks";
@@ -30,7 +34,7 @@ function emptyRow(): SubjectRow {
   return { id: nextId++, name: "", obtained: "", total: "" };
 }
 
-/** Board totals students recognise — one tap fills both boxes. */
+/** Common exam totals — one tap fills both boxes. */
 const PRESETS: { obtained: string; total: string; label: string }[] = [
   { obtained: "850", total: "1100", label: "850 / 1100" },
   { obtained: "720", total: "1000", label: "720 / 1000" },
@@ -43,15 +47,28 @@ const PRESETS: { obtained: string; total: string; label: string }[] = [
  * Marks Percentage tool. Plain words only: "Marks you got" and
  * "Total marks", a hint in every blank box, live result as the
  * student types, grade + division + pass/fail, and how many more
- * marks the next grade needed. All maths in lib/calculators/marks.ts.
+ * marks the next grade needed. A country/grading-system selector
+ * (default International) changes only the grade scale shown; the
+ * percentage maths is the same everywhere. All maths in
+ * lib/calculators/marks.ts.
  */
 export default function MarksPercentageCalculator({ dict }: Props) {
   const [mode, setMode] = useState<"all" | "subjects">("all");
+  const [system, setSystem] = useState<GradingSystem>("international");
   const [obtained, setObtained] = useState("");
   const [total, setTotal] = useState("");
   const [rows, setRows] = useState<SubjectRow[]>(() =>
     Array.from({ length: 5 }, emptyRow),
   );
+
+  /** Grade label with its translated meaning, e.g. "优秀 (Excellent)". */
+  const gradeName = (label: string, wordKey: GradeWordKey | null): string => {
+    if (!wordKey) return label;
+    const word = dict.gradeWords[wordKey];
+    if (!word || word === label) return label;
+    if (label === "Fail") return word;
+    return `${label} (${word})`;
+  };
 
   const divisionName = (r: MarksResult): string =>
     r.division === "first"
@@ -80,7 +97,7 @@ export default function MarksPercentageCalculator({ dict }: Props) {
         }
         return { result: null, subjects: [], errorKey: "notNumbers", started };
       }
-      const calc = calculateMarksPercentage(o, t);
+      const calc = calculateMarksPercentage(o, t, system);
       if (!calc.ok) {
         return {
           result: null,
@@ -109,7 +126,7 @@ export default function MarksPercentageCalculator({ dict }: Props) {
       }
       inputs.push({ name: r.name.trim(), obtained: o, total: t });
     }
-    const calc = calculateSubjectMarks(inputs);
+    const calc = calculateSubjectMarks(inputs, system);
     if (!calc.ok) {
       return {
         result: null,
@@ -131,7 +148,11 @@ export default function MarksPercentageCalculator({ dict }: Props) {
     : "";
 
   const copyText = result
-    ? `${sentence} ${dict.gradeLabel}: ${result.grade}. ${dict.divisionLabel}: ${divisionName(result)}.`
+    ? `${sentence} ${dict.gradeLabel}: ${gradeName(result.grade, result.gradeWordKey)}.${
+        systemHasDivision(system)
+          ? ` ${dict.divisionLabel}: ${divisionName(result)}.`
+          : ""
+      }`
     : "";
 
   const inputClass =
@@ -156,6 +177,26 @@ export default function MarksPercentageCalculator({ dict }: Props) {
 
   return (
     <CalculatorShell title={dict.title} description={dict.description} badge="Free · No sign-up">
+      {/* Country / grading system */}
+      <div className="mb-5">
+        <label htmlFor="marks-system" className={labelClass}>
+          {dict.systemLabel}
+        </label>
+        <select
+          id="marks-system"
+          value={system}
+          onChange={(e) => setSystem(e.target.value as GradingSystem)}
+          className={inputClass}
+        >
+          {GRADING_SYSTEMS.map((s) => (
+            <option key={s} value={s}>
+              {dict.systems[s]}
+            </option>
+          ))}
+        </select>
+        <p className="mt-1.5 text-[13px] text-muted-2">{dict.systemHint}</p>
+      </div>
+
       {/* Mode toggle */}
       <div className="mb-5 grid grid-cols-2 gap-2" role="tablist" aria-label={dict.title}>
         {(
@@ -358,18 +399,29 @@ export default function MarksPercentageCalculator({ dict }: Props) {
                 {result.percentage.toFixed(2)}%
               </p>
               <p className="mt-1 text-[16px] font-semibold text-ink">
-                {dict.gradeLabel}: {result.grade} · {divisionName(result)} ·{" "}
+                {dict.gradeLabel}: {gradeName(result.grade, result.gradeWordKey)}
+                {systemHasDivision(system) && <> · {divisionName(result)}</>} ·{" "}
                 {result.passed ? dict.passLabel : dict.failLabel}
               </p>
+              {result.gpaPoints !== null && (
+                <p className="mt-1 text-[15px] font-semibold text-lavender-soft">
+                  {dict.usaGpa.replace("{gpa}", result.gpaPoints.toFixed(1))}
+                </p>
+              )}
               <p className="mt-2 text-[15px] text-muted">{sentence}</p>
               <p className="mt-2 text-[15px] font-semibold text-lavender-soft">
                 {result.nextGrade
                   ? dict.nextGrade
-                      .replace("{grade}", result.nextGrade)
+                      .replace(
+                        "{grade}",
+                        gradeName(result.nextGrade, result.nextGradeWordKey),
+                      )
                       .replace("{marks}", formatPlainNumber(result.marksNeededForNextGrade))
                   : dict.topGrade}
               </p>
-              <p className="mt-3 text-[13px] text-muted-2">{dict.gradeScaleNote}</p>
+              <p className="mt-3 text-[13px] text-muted-2">
+                {dict.systemNotes[system]}
+              </p>
             </div>
 
             <StatGrid
@@ -403,7 +455,9 @@ export default function MarksPercentageCalculator({ dict }: Props) {
                         <td className="px-4 py-3 font-bold tabular-nums">
                           {s.percentage.toFixed(2)}%
                         </td>
-                        <td className="px-4 py-3 font-bold">{s.grade}</td>
+                        <td className="px-4 py-3 font-bold">
+                          {gradeName(s.grade, s.gradeWordKey)}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
