@@ -1426,6 +1426,7 @@
     "tryExample": "Try it: CGPA 8.5 is 85% by the common rule, 80.75% by the CBSE rule.",
     "tryButton": "Try this example",
     "exampleButton": "Fill example data",
+    "exampleResultLabel": "Example result — type your own numbers above",
     "clear": "Clear",
     "promptEmpty": "Fill in the boxes above and your result will appear here.",
     "copy": "Copy result",

@@ -103,6 +103,12 @@ export default function CgpaCalculator({ dict }: { dict: Dictionary["cgpa"] }) {
   const [oldPoints, setOldPoints] = useState("2.0");
   const [newPoints, setNewPoints] = useState("4.0");
   const [policy, setPolicy] = useState<RepeatPolicy>("replace");
+  // Pre-filled numbers are a demonstration. Until the visitor
+  // changes anything in a mode, its result is labelled as an
+  // example so it is never mistaken for their own result.
+  const [editedModes, setEditedModes] = useState<Record<string, boolean>>({});
+  const markEdited = () =>
+    setEditedModes((p) => (p[mode] ? p : { ...p, [mode]: true }));
 
   const max = scaleMax(scale, parseNumber(customMax) ?? 0);
   const convMax = scaleMax(convScale, parseNumber(customMax) ?? 0);
@@ -535,6 +541,7 @@ export default function CgpaCalculator({ dict }: { dict: Dictionary["cgpa"] }) {
 
   return (
     <CalculatorShell title={dict.title} description={dict.description} badge="Free · No sign-up">
+      <div onChangeCapture={markEdited}>
       {/* Seven tools as clear cards — one at a time */}
       <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-4" role="tablist" aria-label={dict.title}>
         {MODES.map((m) => (
@@ -861,11 +868,11 @@ export default function CgpaCalculator({ dict }: { dict: Dictionary["cgpa"] }) {
       )}
 
       <div className="mt-5 flex flex-wrap gap-3">
-        <button type="button" onClick={exampleMode}
+        <button type="button" onClick={() => { exampleMode(); setEditedModes((p) => ({ ...p, [mode]: false })); }}
           className="rounded-2xl border border-brand-light/40 bg-brand/15 px-6 py-3.5 text-base font-bold text-lavender-soft transition hover:-translate-y-0.5 hover:bg-brand/25">
           {dict.exampleButton}
         </button>
-        <button type="button" onClick={clearMode}
+        <button type="button" onClick={() => { clearMode(); markEdited(); }}
           className="rounded-2xl border border-white/20 bg-white/5 px-6 py-3.5 text-base font-bold text-lavender-soft transition hover:-translate-y-0.5 hover:bg-white/10">
           {dict.clear}
         </button>
@@ -887,6 +894,11 @@ export default function CgpaCalculator({ dict }: { dict: Dictionary["cgpa"] }) {
         {outcome.big && (
           <div className="animate-rise">
             <div className="rounded-3xl border border-brand-light/40 bg-gradient-to-br from-brand/30 via-indigo-600/15 to-blue-600/10 p-5 text-center sm:p-7">
+              {!editedModes[mode] && (
+                <p className="mx-auto mb-3 w-fit rounded-full border border-amber-300/40 bg-amber-400/10 px-3.5 py-1.5 text-[12.5px] font-extrabold text-amber-100">
+                  {dict.exampleResultLabel}
+                </p>
+              )}
               <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-lavender">{outcome.label}</p>
               <p className="mt-2 text-[clamp(44px,9vw,68px)] font-extrabold leading-tight tracking-tight tabular-nums">
                 {outcome.big}
@@ -955,6 +967,7 @@ export default function CgpaCalculator({ dict }: { dict: Dictionary["cgpa"] }) {
             </div>
           </div>
         )}
+      </div>
       </div>
     </CalculatorShell>
   );
