@@ -53,6 +53,13 @@ export const cgpaContent: CalculatorContent = {
         "A few last points students mix up. Percentage to GPA is just the conversion rule run backwards, so use the same rule in both directions. A grade from marks, such as 850 out of 1100 being 77.27% and Grade A on the common scale, is covered by our Marks Percentage Calculator. And no result on this page is an official transcript or certified equivalency. For admission, scholarships and jobs, your university's own conversion, certificate or transcript is the document that counts.",
       ],
     },
+    {
+      heading: "Grading scales around the world, and planning ahead",
+      paragraphs: [
+        "Students in different countries meet different scales: 4.0 in much of the USA, Pakistan and the Gulf, 4.3 or 4.33 where an A+ earns extra points, 5.0 in Nigeria and many Bangladeshi schools, 7.0 in much of Australia, and 10.0 in India. The United Kingdom mostly uses percentages and degree classifications instead of GPA. This page lets you pick your scale — the country menu is only a shortcut to the common scale there — and if your university uses something else, choose the custom scale and type your own maximum, passing points and letter grades. What this page will never do is invent your university's rule: if you do not know your conversion formula, choose that option and the tool explains where to find it instead of guessing a percentage.",
+        "Planning works the same honest way. The target tool now spreads your goal over every remaining semester: it shows the GPA you need each term, whether the target is achievable at all, the highest CGPA you can reach, and a semester-by-semester plan from your own numbers. The grade tool handles weighted parts — an assignment worth 20%, a quiz 10%, a midterm 30% and a final 40% must add up to 100% — and the semester chart is drawn only from the semesters you typed. Nothing is stored: every calculation runs in your browser.",
+      ],
+    },
   ],
   faqs: [
     {
