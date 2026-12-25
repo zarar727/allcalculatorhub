@@ -17,7 +17,7 @@ import { getSiteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: {
-    default: "AllCalcHub — Free Age, Percentage, BMI & Loan Calculators",
+    default: "AllCalcHub — Free Percentage, CGPA, BMI & Loan Calculators",
     template: "%s | AllCalcHub",
   },
   description:

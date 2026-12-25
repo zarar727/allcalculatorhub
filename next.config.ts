@@ -46,13 +46,57 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   async redirects() {
+    // Legacy URL pattern: Google indexed /calculators/<slug>/ (and
+    // /<locale>/calculators/<slug>/) from an early build; those URLs
+    // 404 today while Search Console still shows them as top pages
+    // (SEO audit 2026-12-25). Permanent-redirect ONLY real calculator
+    // slugs to their current pages — unknown slugs still 404, so no
+    // catch-all masks genuine not-found URLs.
+    const legacySlug =
+      "age-calculator|percentage-calculator|bmi-calculator|loan-calculator|compound-interest-calculator|discount-calculator|gpa-calculator|date-calculator|scientific-calculator|unit-converter|vat-gst-calculator|zakat-calculator|bill-split-calculator|marks-percentage-calculator|cgpa-calculator|salary-calculator";
     return [
       {
         // The standalone Mortgage Calculator was merged into the Loan
         // Calculator as its "Home loan" mode (final round, Section E).
         // Old links and search results keep working.
-        source: "/:locale/mortgage-calculator",
+        source: "/:locale(en|ur|hi|ar)/mortgage-calculator",
         destination: "/:locale/loan-calculator",
+        permanent: true,
+      },
+      {
+        source: "/mortgage-calculator",
+        destination: "/en/loan-calculator",
+        permanent: true,
+      },
+      {
+        source: "/calculators/mortgage-calculator",
+        destination: "/en/loan-calculator",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|ur|hi|ar)/calculators/mortgage-calculator",
+        destination: "/:locale/loan-calculator",
+        permanent: true,
+      },
+      {
+        source: `/calculators/:slug(${legacySlug})`,
+        destination: "/en/:slug",
+        permanent: true,
+      },
+      {
+        source: `/:locale(en|ur|hi|ar)/calculators/:slug(${legacySlug})`,
+        destination: "/:locale/:slug",
+        permanent: true,
+      },
+      {
+        // Legacy calculators index.
+        source: "/calculators",
+        destination: "/en",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|ur|hi|ar)/calculators",
+        destination: "/:locale",
         permanent: true,
       },
     ];

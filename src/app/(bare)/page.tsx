@@ -16,7 +16,7 @@ import { getSiteUrl } from "@/lib/site";
 export async function generateMetadata(): Promise<Metadata> {
   const base = getSiteUrl();
   return {
-    title: "Free Age, Percentage, BMI & Loan Calculators | AllCalcHub",
+    title: "Free Percentage, CGPA, BMI & Loan Calculators | AllCalcHub",
     alternates: {
       // hreflang for the bare homepage (localeAlternates builds it from `locales`).
       canonical: `${base}/${defaultLocale}`,

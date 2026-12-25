@@ -9,7 +9,7 @@ import type { CalculatorContent } from "@/lib/calculators/types";
 export const loanContent: CalculatorContent = {
   slug: "loan-calculator",
   title: "Loan / EMI Calculator",
-  description: "Free loan / EMI calculator: enter the amount, rate and term to get your monthly EMI, total interest and total payment. Includes a Home loan mode for mortgages. No sign-up.",
+  description: "Free loan / EMI calculator: enter amount, rate and term for your monthly EMI, total interest and total payment. Home loan mode included.",
   formula:
     "EMI is worked out from the monthly interest rate r = annual rate ÷ 100 ÷ 12 and the number of monthly payments n = years × 12. With a rate above zero, EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1). If the rate is 0%, the EMI is simply the loan amount divided by the number of months. The yearly schedule below the result applies each monthly payment to interest first, then to the remaining balance. You can also choose a flat rate (interest on the full amount for the whole term, which costs more than the same reducing rate), add extra payments to finish early and save interest, or switch to an Islamic financing estimate (no interest — an agreed profit instead). Switch to Home loan mode for a mortgage: enter the home price and down payment, and the loan is the price minus the down payment, with a 15-year vs 30-year comparison.",
   formulaCode: "EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1),  r = annual rate ÷ 100 ÷ 12,  n = years × 12",

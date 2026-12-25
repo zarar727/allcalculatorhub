@@ -13,12 +13,37 @@ import { getSiteUrl } from "@/lib/site";
  */
 const infoPages = ["about", "contact", "privacy", "terms", "disclaimer"];
 
+/**
+ * Honest lastmod dates: when each page's content last really changed.
+ * Never fake-fresh — update the date here only when that page changes.
+ * Default: 2026-12-21 ("| AllCalcHub" titles went live site-wide).
+ * Money calculators: 2026-12-22 currency auto-detect. Marks: added
+ * 2026-12-22. CGPA + homepage listing + GPA/Percentage internal links
+ * + trimmed meta descriptions: 2026-12-25.
+ */
+const DEFAULT_LAST_MOD = "2026-12-21";
+const lastModBySlug: Record<string, string> = {
+  "cgpa-calculator": "2026-12-25",
+  "gpa-calculator": "2026-12-25",
+  "percentage-calculator": "2026-12-25",
+  "loan-calculator": "2026-12-25",
+  "salary-calculator": "2026-12-22",
+  "discount-calculator": "2026-12-22",
+  "vat-gst-calculator": "2026-12-25",
+  "bill-split-calculator": "2026-12-22",
+  "compound-interest-calculator": "2026-12-22",
+  "zakat-calculator": "2026-12-22",
+  "marks-percentage-calculator": "2026-12-25",
+  "unit-converter": "2026-12-25",
+};
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl();
   const entries: MetadataRoute.Sitemap = [];
   for (const locale of locales) {
     entries.push({
       url: `${base}/${locale}`,
+      lastModified: "2026-12-25",
       changeFrequency: "weekly",
       priority: 1,
       alternates: { languages: localeAlternates(base, "") },
@@ -26,6 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const calc of getLiveCalculators()) {
       entries.push({
         url: `${base}/${locale}/${calc.slug}`,
+        lastModified: lastModBySlug[calc.slug] ?? DEFAULT_LAST_MOD,
         changeFrequency: "monthly",
         priority: 0.9,
         alternates: {
@@ -36,6 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const page of infoPages) {
       entries.push({
         url: `${base}/${locale}/${page}`,
+        lastModified: "2026-12-25",
         changeFrequency: "monthly",
         priority: 0.5,
         alternates: {

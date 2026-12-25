@@ -9,7 +9,7 @@ import type { CalculatorContent } from "@/lib/calculators/types";
 export const percentageContent: CalculatorContent = {
   slug: "percentage-calculator",
   title: "Percentage Calculator",
-  description: "Free percentage calculator: find a percentage of a number, what percentage one number is of another, and percentage increase or decrease — with the working shown. No sign-up.",
+  description: "Free percentage calculator: percentage of a number, one number as a percentage of another, and percentage increase or decrease. No sign-up.",
   formula:
     "A percentage is a part out of 100. To find X% of Y, divide X by 100 and multiply by Y. To find what percentage X is of Y, divide X by Y and multiply by 100. For a change, subtract the old number from the new number, divide by the old number and multiply by 100 — a positive answer is an increase, a negative answer is a decrease.",
   formulaCode: "X% of Y = (X ÷ 100) × Y  ·  X as % of Y = (X ÷ Y) × 100  ·  Change % = ((New − Old) ÷ Old) × 100",

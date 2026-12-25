@@ -10,8 +10,7 @@ import type { CalculatorContent } from "@/lib/calculators/types";
 export const gpaContent: CalculatorContent = {
   slug: "gpa-calculator",
   title: "GPA Calculator",
-  description:
-    "Free GPA calculator: enter your courses, grades and credit hours for your weighted GPA — 4.0 (US), 5.0 (Bangladesh, school level), 10.0 (India CGPA), percentage, or percentage (Pakistan). No sign-up.",
+  description: "Free GPA calculator: enter courses, grades and credit hours for your weighted GPA on 4.0, 5.0, 10.0 or percentage scales. No sign-up.",
   formula:
     "Each grade is worth a number of grade points on the scale you pick — for example, on the 4.0 scale A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0. Multiply each grade's points by that course's credit hours, add all the results together, then divide by the total credit hours. On the Percentage scale your marks are averaged the same way. Courses with 0 credits do not count. Always check your own school's rules if your GPA is official.",
   formulaCode: "GPA = Σ(grade points × credits) ÷ Σ(credits)",

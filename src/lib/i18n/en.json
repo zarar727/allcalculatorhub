@@ -488,7 +488,7 @@
     "why3Title": "Built for your phone",
     "whyTitle": "Why use AllCalcHub?",
     "calculatorsCount": "{count} Calculators",
-    "pageTitle": "Free Age, Percentage, BMI & Loan Calculators",
+    "pageTitle": "Free Percentage, CGPA, BMI & Loan Calculators",
     "liveLabel": "live",
     "exampleLabel": "Example"
   },
@@ -741,7 +741,7 @@
     "shared": "Shared!"
   },
   "site": {
-    "description": "Free everyday calculators — age, percentage, BMI and loans. No sign-up, calculations run in your browser.",
+    "description": "Free everyday calculators — percentage, CGPA, marks, BMI, salary and loans. No sign-up, calculations run in your browser.",
     "name": "AllCalcHub",
     "tagline": "Free tools, done right"
   },
@@ -1143,7 +1143,7 @@
   },
   "disclaimer": {
     "title": "Disclaimer",
-    "description": "AllCalcHub disclaimer: the calculators give general information only, not financial, medical, legal or religious advice. Check important decisions with a qualified professional.",
+    "description": "AllCalcHub disclaimer: calculators give general information only, not financial, medical, legal or religious advice. Ask a qualified professional.",
     "lead": "AllCalcHub's calculators give general information. They are not a substitute for professional advice — and they do not claim to be.",
     "sections": [
       {
