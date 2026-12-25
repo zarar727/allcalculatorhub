@@ -294,7 +294,8 @@ export function targetCgpa(
   return {
     ok: true,
     result: {
-      requiredGpa: round2(required),
+      // Already above target: never show a negative required GPA.
+      requiredGpa: round2(Math.max(0, required)),
       possible: required <= maxGpa,
       maxAchievableCgpa: round2(maxAchievable),
       projectedAtCurrent: round2(currentCgpa),
@@ -671,8 +672,9 @@ export function targetPlan(
   return {
     ok: true,
     result: {
-      requiredNextAloneGpa: round2(requiredNextAlone),
-      requiredAverageGpa: round2(requiredAverage),
+      // Already above target: required GPA floors at 0, never negative.
+      requiredNextAloneGpa: round2(Math.max(0, requiredNextAlone)),
+      requiredAverageGpa: round2(Math.max(0, requiredAverage)),
       // Decided on the unrounded figure: never mark an
       // impossible target as possible through rounding.
       possible: requiredAverage <= maxGpa,

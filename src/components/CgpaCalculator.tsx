@@ -4,6 +4,7 @@ import { useState } from "react";
 import {
   COMMON_GRADE_TABLE_4,
   COUNTRY_PRESETS,
+  GRADE_SCALES,
   LETTER_POINTS,
   MAX_ROWS,
   REPEAT_POLICIES,
@@ -105,8 +106,11 @@ export default function CgpaCalculator({ dict }: { dict: Dictionary["cgpa"] }) {
 
   const max = scaleMax(scale, parseNumber(customMax) ?? 0);
   const convMax = scaleMax(convScale, parseNumber(customMax) ?? 0);
-  const preset = COUNTRY_PRESETS.find((p) => p.id === country) ?? COUNTRY_PRESETS[0];
-  const scaleOptions: GradeScaleId[] = preset.scales.includes("custom") ? preset.scales : [...preset.scales, "custom"];
+  // Country only sets the starting scale. Every scale stays
+  // selectable for every country, because universities within a
+  // country differ (e.g. a 7.0 or 4.3 student must not be locked
+  // out by picking their country first).
+  const scaleOptions: GradeScaleId[] = GRADE_SCALES;
   const needsScale = mode === "semester" || mode === "cgpa" || mode === "target" || mode === "repeat";
   const needsConvScale = mode === "convert" || (mode === "percentToGpa" && tableMethod === "formula");
 

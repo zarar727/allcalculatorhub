@@ -545,3 +545,43 @@ describe("tooLarge caps", () => {
     expect(targetCgpa(3, 10000, 1000, 3.2, 4)).toMatchObject({ ok: true });
   });
 });
+
+describe("second audit 2026-12-25", () => {
+  it("8.5 is rejected on a 4.0 scale in every CGPA entry point", () => {
+    expect(convertCgpaToPercentage(8.5, 4, "proportion")).toEqual({ ok: false, error: "cgpaOutOfRange" });
+    expect(semesterGpa([{ name: "A", credits: 3, points: 8.5 }], 4)).toEqual({ ok: false, error: "pointsOutOfRange" });
+    expect(cgpaFromSemesters([{ name: "S", gpa: 8.5, credits: 15 }], 4)).toEqual({ ok: false, error: "pointsOutOfRange" });
+    expect(previousPlusCurrent(8.5, 60, 3.6, 15, 4)).toEqual({ ok: false, error: "cgpaOutOfRange" });
+    expect(previousPlusCurrent(3, 60, 8.5, 15, 4)).toEqual({ ok: false, error: "pointsOutOfRange" });
+    expect(targetPlan(8.5, 60, 3.2, 4, 15, 4)).toEqual({ ok: false, error: "cgpaOutOfRange" });
+    expect(targetPlan(3, 60, 8.5, 4, 15, 4)).toEqual({ ok: false, error: "targetOutOfRange" });
+    expect(repeatedCourseCgpa(8.5, 60, 3, 2, 4, "replace", 4)).toEqual({ ok: false, error: "cgpaOutOfRange" });
+    expect(repeatedCourseCgpa(3, 60, 3, 8.5, 4, "replace", 4)).toEqual({ ok: false, error: "pointsOutOfRange" });
+    expect(repeatedCourseCgpa(3, 60, 3, 2, 8.5, "replace", 4)).toEqual({ ok: false, error: "pointsOutOfRange" });
+  });
+  it("required GPA never goes negative when already far above target", () => {
+    expect(targetPlan(3.9, 120, 3.0, 1, 15, 4)).toMatchObject({
+      ok: true,
+      result: { requiredAverageGpa: 0, requiredNextAloneGpa: 0, possible: true },
+    });
+    expect(targetCgpa(3.9, 120, 15, 3.0, 4)).toMatchObject({
+      ok: true,
+      result: { requiredGpa: 0, possible: true },
+    });
+  });
+  it("every scale is offered regardless of country preset", () => {
+    // UI uses GRADE_SCALES directly; presets only set the default.
+    expect(GRADE_SCALES).toEqual(["four", "fourThree", "four33", "five", "seven", "ten", "custom"]);
+    for (const p of COUNTRY_PRESETS) expect(GRADE_SCALES).toContain(p.defaultScale);
+  });
+  it("negative and zero-credit inputs are rejected in every mode", () => {
+    expect(convertCgpaToPercentage(-1, 10, "times10")).toEqual({ ok: false, error: "cgpaOutOfRange" });
+    expect(convertPercentageToCgpa(-5, 10, "times10")).toEqual({ ok: false, error: "percentageOutOfRange" });
+    expect(semesterGpa([{ name: "A", credits: 0, points: 4 }], 4)).toEqual({ ok: false, error: "creditsMustBePositive" });
+    expect(semesterGpa([{ name: "A", credits: -3, points: 4 }], 4)).toEqual({ ok: false, error: "creditsMustBePositive" });
+    expect(cgpaFromSemesters([{ name: "S", gpa: 3, credits: 0 }], 4)).toEqual({ ok: false, error: "creditsMustBePositive" });
+    expect(targetPlan(3, 60, 3.2, 4, 0, 4)).toEqual({ ok: false, error: "creditsMustBePositive" });
+    expect(gradeFromMarks(-1, 100)).toEqual({ ok: false, error: "marksOutOfRange" });
+    expect(weightedGrade([{ name: "A", scorePercent: 80, weight: 0 }])).toEqual({ ok: false, error: "weightsMustSum100" });
+  });
+});
