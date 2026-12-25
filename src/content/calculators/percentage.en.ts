@@ -45,5 +45,5 @@ export const percentageContent: CalculatorContent = {
         "No. The calculation runs in your browser only. Your numbers are never sent to a server, stored, or shared.",
     },
   ],
-  related: ["marks-percentage-calculator", "discount-calculator", "age-calculator", "loan-calculator"],
+  related: ["marks-percentage-calculator", "discount-calculator", "cgpa-calculator", "age-calculator"],
 };

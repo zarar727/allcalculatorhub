@@ -98,7 +98,7 @@ export const marksContent: CalculatorContent = {
   related: [
     "percentage-calculator",
     "gpa-calculator",
+    "cgpa-calculator",
     "age-calculator",
-    "date-calculator",
   ],
 };

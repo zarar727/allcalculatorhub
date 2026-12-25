@@ -35,6 +35,8 @@ const CALCULATOR_ICONS: Record<string, string> = {
     '<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5Z"/>',
   "marks-percentage-calculator":
     '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/><path d="m15.5 15.5 2 2 3.5-3.5"/>',
+  "cgpa-calculator":
+    '<path d="M3 9.5 12 5l9 4.5-9 4.5Z"/><path d="M6.5 11.5V16c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.5"/><path d="m16.5 18.5 1.8 1.8 3.2-3.3"/>',
   "bill-split-calculator":
     '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16.5 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M17.5 14.6a6.5 6.5 0 0 1 4 5.4"/>',
 };

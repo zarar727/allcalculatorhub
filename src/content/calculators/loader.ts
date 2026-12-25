@@ -61,6 +61,10 @@ import { marksContent as marksEn } from "./marks.en";
 import { marksContent as marksUr } from "./marks.ur";
 import { marksContent as marksHi } from "./marks.hi";
 import { marksContent as marksAr } from "./marks.ar";
+import { cgpaContent as cgpaEn } from "./cgpa.en";
+import { cgpaContent as cgpaUr } from "./cgpa.ur";
+import { cgpaContent as cgpaHi } from "./cgpa.hi";
+import { cgpaContent as cgpaAr } from "./cgpa.ar";
 
 /**
  * Per-locale calculator page content (title, description, formula,
@@ -86,6 +90,7 @@ const bySlug: Record<string, Record<Locale, CalculatorContent>> = {
   "zakat-calculator": { en: zakatEn, ur: zakatUr, hi: zakatHi, ar: zakatAr },
   "bill-split-calculator": { en: billEn, ur: billUr, hi: billHi, ar: billAr },
   "marks-percentage-calculator": { en: marksEn, ur: marksUr, hi: marksHi, ar: marksAr },
+  "cgpa-calculator": { en: cgpaEn, ur: cgpaUr, hi: cgpaHi, ar: cgpaAr },
 };
 
 export function getCalculatorContent(slug: string, locale: Locale): CalculatorContent {

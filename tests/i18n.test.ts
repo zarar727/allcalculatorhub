@@ -85,10 +85,10 @@ describe("translated calculator content", () => {
     expect(() => getCalculatorContent("nope-calculator", "en")).toThrow("Unknown calculator slug");
   });
 
-  it("localises all 15 calculators, with titles that differ from English", () => {
+  it("localises all 16 calculators, with titles that differ from English", () => {
     for (const locale of ["ur", "hi", "ar"] as const) {
       const items = getLocalizedCalculators(locale);
-      expect(items).toHaveLength(15);
+      expect(items).toHaveLength(16);
       expect(items.every((c) => c.status === "live")).toBe(true);
       for (const item of items) {
         expect(item.title.length).toBeGreaterThan(0);
@@ -117,6 +117,6 @@ describe("localised search", () => {
   });
 
   it("empty query returns the whole localised list", () => {
-    expect(searchItems(getLocalizedCalculators("ar"), "").length).toBe(15);
+    expect(searchItems(getLocalizedCalculators("ar"), "").length).toBe(16);
   });
 });

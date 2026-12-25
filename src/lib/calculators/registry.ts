@@ -6,7 +6,8 @@ import type { CalculatorMeta, Category, CategoryId } from "./types";
  * page). The homepage, search box, sitemap and related-links all
  * read from this registry — nothing is hardcoded in two places.
  *
- * All 15 calculators are live (Marks Percentage added 2026-12-22).
+ * All 16 calculators are live (CGPA added 2026-12-25, pending
+ * owner approval before deploy).
  * The Mortgage Calculator was merged into the Loan Calculator
  * as its "Home loan" mode; /en/mortgage-calculator redirects there. Any future entry
  * labelled "coming soon" has no page yet; the UI must never
@@ -150,6 +151,15 @@ export const calculators: CalculatorMeta[] = [
     description:
       "Your marks as a percentage with grade — obtained marks out of total marks, subject-wise or all subjects together.",
     keywords: ["marks percentage", "marks", "percentage of marks", "board result", "matric", "inter", "grade", "subject wise", "result percentage"],
+  },
+  {
+    slug: "cgpa-calculator",
+    category: "everyday-maths",
+    status: "live",
+    title: "CGPA Calculator",
+    description:
+      "CGPA to percentage, semester GPA, CGPA from semesters, percentage to GPA, target CGPA and repeat-course improvement.",
+    keywords: ["cgpa", "cgpa to percentage", "gpa to percentage", "semester gpa", "target cgpa", "grade", "university", "student"],
   },
   {
     slug: "salary-calculator",
