@@ -176,7 +176,8 @@
       "BHD": "Bahraini Dinar (BD)",
       "NGN": "Nigerian Naira (₦)",
       "EGP": "Egyptian Pound (E£)",
-      "TRY": "Turkish Lira (₺)"
+      "TRY": "Turkish Lira (₺)",
+      "ZAR": "South African Rand (R)"
     },
     "monthlyDepositLabel": "Monthly deposit (optional)",
     "monthlyDepositHint": "A fixed amount added at the end of every month, on top of the starting amount. Leave it empty for no monthly deposit.",
@@ -325,7 +326,8 @@
       "BHD": "Bahraini Dinar (BD)",
       "NGN": "Nigerian Naira (₦)",
       "EGP": "Egyptian Pound (E£)",
-      "TRY": "Turkish Lira (₺)"
+      "TRY": "Turkish Lira (₺)",
+      "ZAR": "South African Rand (R)"
     },
     "secondPercentLabel": "Second discount % (optional)",
     "secondPercentHint": "An extra discount applied after the first — e.g. 20% then 10% off. The second discount applies to the already-discounted price, not the original.",
@@ -540,7 +542,8 @@
       "BHD": "Bahraini Dinar (BD)",
       "NGN": "Nigerian Naira (₦)",
       "EGP": "Egyptian Pound (E£)",
-      "TRY": "Turkish Lira (₺)"
+      "TRY": "Turkish Lira (₺)",
+      "ZAR": "South African Rand (R)"
     },
     "description": "Work out your monthly EMI, total interest and total payment — with a year-by-year repayment schedule.",
     "errors": {
@@ -745,7 +748,8 @@
       "BHD": "Bahraini Dinar (BD)",
       "NGN": "Nigerian Naira (₦)",
       "EGP": "Egyptian Pound (E£)",
-      "TRY": "Turkish Lira (₺)"
+      "TRY": "Turkish Lira (₺)",
+      "ZAR": "South African Rand (R)"
     },
     "presetLabel": "Quick setup",
     "presetMonthly": "Monthly · 6-day week · Rs.",
@@ -909,7 +913,8 @@
       "BHD": "Bahraini Dinar (BD)",
       "NGN": "Nigerian Naira (₦)",
       "EGP": "Egyptian Pound (E£)",
-      "TRY": "Turkish Lira (₺)"
+      "TRY": "Turkish Lira (₺)",
+      "ZAR": "South African Rand (R)"
     },
     "share": "Share result",
     "shared": "Shared!"
@@ -940,7 +945,8 @@
       "invalidField": "{field}: not a valid number. Check it — nothing was calculated.",
       "goldPriceRequired": "You entered gold weight, so today's price of 1 gram pure (24K) gold is required. Your gold was NOT counted as zero — enter the price and calculate again.",
       "hawlDateInvalid": "That hawl start date is not a real calendar date. Fix it — nothing was calculated.",
-      "foreignRateRequired": "You entered money in another currency, so the exchange rate is required. Nothing was calculated."
+      "foreignRateRequired": "You entered money in another currency, so the exchange rate is required. Nothing was calculated.",
+      "amountTooLarge": "That amount is too large to calculate safely. Check the numbers — nothing was calculated."
     },
     "cashLabel": "Cash in hand",
     "bankLabel": "Money in the bank",
@@ -987,7 +993,8 @@
       "BHD": "Bahraini Dinar (BD)",
       "NGN": "Nigerian Naira (₦)",
       "EGP": "Egyptian Pound (E£)",
-      "TRY": "Turkish Lira (₺)"
+      "TRY": "Turkish Lira (₺)",
+      "ZAR": "South African Rand (R)"
     },
     "share": "Share result",
     "shared": "Shared!",
@@ -1181,7 +1188,8 @@
       "BHD": "Bahraini Dinar (BD)",
       "NGN": "Nigerian Naira (₦)",
       "EGP": "Egyptian Pound (E£)",
-      "TRY": "Turkish Lira (₺)"
+      "TRY": "Turkish Lira (₺)",
+      "ZAR": "South African Rand (R)"
     },
     "share": "Share result",
     "shared": "Shared!"

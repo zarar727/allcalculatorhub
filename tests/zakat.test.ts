@@ -186,3 +186,30 @@ describe("QA fixes: hawl date validation and eligibility", () => {
     expect(r.ok && r.result.zakatPayable).toBe(0);
   });
 });
+describe("overflow regression: non-finite results are rejected, never shown", () => {
+  const simple = { cash: 0, bankSavings: 0, goldValue: 0, silverValue: 0, investments: 0, businessGoods: 0, moneyOwedToYou: 0, debtsYouOwe: 0, nisab: 10_000 };
+  it("simple cash 1e308 + bank 1e308 -> amountTooLarge, not Infinity", () => {
+    const r = calculateZakat({ ...simple, cash: 1e308, bankSavings: 1e308 });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.error).toBe("amountTooLarge");
+  });
+  it("simple single huge-but-finite wealth still calculates", () => {
+    const r = calculateZakat({ ...simple, cash: 1e15 });
+    expect(r.ok).toBe(true);
+    if (r.ok) { expect(Number.isFinite(r.result.wealth)).toBe(true); expect(Number.isFinite(r.result.zakat)).toBe(true); }
+  });
+  it("simple overflow with debts is rejected", () => {
+    const r = calculateZakat({ ...simple, cash: 1.7e308, bankSavings: 1.7e308, debtsYouOwe: 1 });
+    expect(r.ok).toBe(false);
+  });
+  it("global overflow -> amountTooLarge (consistent with simple)", () => {
+    const r = calculateGlobalZakat({ assets: { cash: 1e308, bank: 1e308 }, wornJewelleryValue: 0, liabilities: {}, nisab: 10_000, rules: MADHHAB_RULES.hanafi, hawlComplete: true, prepaidZakat: 0 });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.error).toBe("amountTooLarge");
+  });
+  it("global liabilities overflow -> amountTooLarge", () => {
+    const r = calculateGlobalZakat({ assets: { cash: 100_000 }, wornJewelleryValue: 0, liabilities: { a: 1e308, b: 1e308 }, nisab: 10_000, rules: MADHHAB_RULES.hanafi, hawlComplete: true, prepaidZakat: 0 });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.error).toBe("amountTooLarge");
+  });
+});

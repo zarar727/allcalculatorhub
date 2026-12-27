@@ -5,6 +5,8 @@ import {
   currencyForTimeZone,
   defaultCurrency,
   detectCurrency,
+  formatMoney,
+  isCurrencyCode,
 } from "@/lib/currency";
 
 describe("currency detection", () => {
@@ -75,5 +77,17 @@ describe("currency detection", () => {
     expect(defaultCurrency).toBe("USD");
     expect(detectCurrency({})).toBe("USD");
     expect(detectCurrency({ stored: "bogus", languages: ["xx-YY"], timeZone: null })).toBe("USD");
+  });
+  it("South Africa maps to ZAR and formats with 2 decimals", () => {
+    expect(currencyForCountry("ZA")).toBe("ZAR");
+    expect(currencyForCountry("za")).toBe("ZAR");
+    expect(currencyForLocale("en-ZA")).toBe("ZAR");
+    expect(currencyForTimeZone("Africa/Johannesburg")).toBe("ZAR");
+    expect(isCurrencyCode("ZAR")).toBe(true);
+    expect(formatMoney(1234.5, "ZAR")).toBe("R 1,234.50");
+    // Existing mappings unaffected.
+    expect(currencyForCountry("PK")).toBe("PKR");
+    expect(currencyForCountry("NG")).toBe("NGN");
+    expect(currencyForCountry("OTHER")).toBeNull();
   });
 });

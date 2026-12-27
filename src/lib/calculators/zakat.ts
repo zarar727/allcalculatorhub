@@ -96,6 +96,12 @@ export function calculateZakat(inputs: ZakatInputs): ZakatCalculation {
   );
   const reachedNisab = wealth >= inputs.nisab;
   const zakat = reachedNisab ? roundMoney((wealth * ZAKAT_RATE) / 100) : 0;
+  // Extreme inputs (e.g. 1e308 + 1e308) can overflow to Infinity even
+  // though every field is finite. Never return a non-finite result —
+  // the UI would render it as a misleading 0.00.
+  if (!Number.isFinite(wealth) || !Number.isFinite(zakat)) {
+    return { ok: false, error: "amountTooLarge" };
+  }
   return {
     ok: true,
     result: { wealth, nisab: roundMoney(inputs.nisab), reachedNisab, zakat, rate: ZAKAT_RATE },
@@ -182,7 +188,7 @@ export function calculateGlobalZakat(i: GlobalZakatInputs): { ok: true; result: 
     ...Object.entries(i.assets).filter(([, v]) => v > 0).map(([category, amount]) => ({ category, amount: roundMoney(amount) })),
     ...(jewelleryIncluded > 0 ? [{ category: "wornJewellery", amount: jewelleryIncluded }] : []),
   ];
-  if (![totalAssets, netWealth, zakatBeforePrepaid].every(Number.isFinite)) return { ok: false, error: "amountInvalid" };
+  if (![totalAssets, netWealth, zakatBeforePrepaid, zakatPayable, liabilitiesEntered, deductions, jewelleryIncluded, jewelleryExcluded, ...breakdown.map((b) => b.amount)].every(Number.isFinite)) return { ok: false, error: "amountTooLarge" };
   return { ok: true, result: { totalAssets, jewelleryIncluded, jewelleryExcluded, liabilitiesEntered, deductions, netWealth, nisab: roundMoney(i.nisab), reachedNisab, hawlComplete: i.hawlComplete, zakatBeforePrepaid, prepaidZakat: roundMoney(i.prepaidZakat), zakatPayable, rate: ZAKAT_RATE, breakdown } };
 }
 /** Strict YYYY-MM-DD validation — 2026-02-31 is invalid, never rolled over. */

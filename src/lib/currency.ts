@@ -41,7 +41,8 @@ export type CurrencyCode =
   | "BHD"
   | "NGN"
   | "EGP"
-  | "TRY";
+  | "TRY"
+  | "ZAR";
 
 export const currencyCodes: CurrencyCode[] = [
   "PKR",
@@ -70,6 +71,7 @@ export const currencyCodes: CurrencyCode[] = [
   "NGN",
   "EGP",
   "TRY",
+  "ZAR",
 ];
 
 export const defaultCurrency: CurrencyCode = "USD";
@@ -101,6 +103,7 @@ export const currencySymbols: Record<CurrencyCode, string> = {
   NGN: "\u20a6",
   EGP: "E\u00a3 ",
   TRY: "\u20ba",
+  ZAR: "R ",
 };
 
 /** Currencies that group digits lakh/crore style (South Asia). */
@@ -141,7 +144,7 @@ const countryCurrency: Record<string, CurrencyCode> = {
   US: "USD", GB: "GBP", AE: "AED", SA: "SAR", QA: "QAR",
   CN: "CNY", JP: "JPY", MY: "MYR", ID: "IDR", AU: "AUD",
   KW: "KWD", OM: "OMR", BH: "BHD", NG: "NGN", EG: "EGP", TR: "TRY",
-  CA: "CAD", CH: "CHF", SG: "SGD", TH: "THB",
+  CA: "CAD", CH: "CHF", SG: "SGD", TH: "THB", ZA: "ZAR",
   // Eurozone
   AT: "EUR", BE: "EUR", HR: "EUR", CY: "EUR", EE: "EUR",
   FI: "EUR", FR: "EUR", DE: "EUR", GR: "EUR", IE: "EUR",
@@ -171,7 +174,7 @@ const timeZoneCurrency: Record<string, CurrencyCode> = {
   "Asia/Dhaka": "BDT", "Asia/Kathmandu": "NPR", "Asia/Colombo": "LKR",
   "Asia/Dubai": "AED", "Asia/Riyadh": "SAR", "Asia/Qatar": "QAR",
   "Asia/Kuwait": "KWD", "Asia/Muscat": "OMR", "Asia/Bahrain": "BHD",
-  "Africa/Lagos": "NGN", "Africa/Cairo": "EGP", "Europe/Istanbul": "TRY",
+  "Africa/Lagos": "NGN", "Africa/Cairo": "EGP", "Africa/Johannesburg": "ZAR", "Europe/Istanbul": "TRY",
   "Asia/Shanghai": "CNY", "Asia/Tokyo": "JPY", "Asia/Kuala_Lumpur": "MYR",
   "Asia/Jakarta": "IDR", "Asia/Singapore": "SGD", "Asia/Bangkok": "THB",
   "Europe/London": "GBP", "Europe/Zurich": "CHF",
