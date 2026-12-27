@@ -25,7 +25,7 @@ const emptySubscribe = () => () => {};
  */
 export function useCurrency(): [
   CurrencyCode,
-  (currency: CurrencyCode) => void,
+  (currency: CurrencyCode | null) => void,
   (currency: CurrencyCode) => void,
 ] {
   const detected = useSyncExternalStore(

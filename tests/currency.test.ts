@@ -20,6 +20,12 @@ describe("currency detection", () => {
     expect(currencyForCountry("BD")).toBe("BDT");
     expect(currencyForCountry("CN")).toBe("CNY");
     expect(currencyForCountry("QA")).toBe("QAR");
+    expect(currencyForCountry("KW")).toBe("KWD");
+    expect(currencyForCountry("OM")).toBe("OMR");
+    expect(currencyForCountry("BH")).toBe("BHD");
+    expect(currencyForCountry("NG")).toBe("NGN");
+    expect(currencyForCountry("EG")).toBe("EGP");
+    expect(currencyForCountry("TR")).toBe("TRY");
     expect(currencyForCountry("pk")).toBe("PKR");
     expect(currencyForCountry("XX")).toBeNull();
     expect(currencyForCountry(null)).toBeNull();

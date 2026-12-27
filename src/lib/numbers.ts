@@ -14,15 +14,47 @@
  *   so the UI can never show NaN, Infinity or undefined.
  */
 
-/** Parse a raw input string into a finite number, or null. Accepts commas. */
+/**
+ * Parse a raw input string into a finite number, or null.
+ * Accepts: thousands commas ("1,00,000", "1,000,000"), decimal
+ * comma ("1,5" = 1.5, "1.234,56" = 1234.56), Arabic-Indic digits
+ * (٠١٢٣ and ۰۱۲۳), Arabic decimal/thousands separators (٫ ٬),
+ * spaces and underscores. Anything else (letters, exponents,
+ * malformed separators) is null — callers must treat a non-empty
+ * null as an error, never silently as 0.
+ */
 export function parseNumber(value: string): number | null {
   if (typeof value !== "string") return null;
-  const cleaned = value.replace(/[,\s_]/g, "").trim();
-  if (cleaned === "") return null;
-  // Reject anything that is not a plain decimal number (no hex, no
-  // exponents typed by accident, no letters slipped in).
-  if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(cleaned)) return null;
-  const n = Number(cleaned);
+  let s = value
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/٫/g, ".")
+    .replace(/٬/g, ",")
+    .replace(/−/g, "-")
+    .replace(/[\s_']/g, "")
+    .trim();
+  if (s === "") return null;
+  const hasDot = s.includes("."), hasComma = s.includes(",");
+  if (hasDot && hasComma) {
+    // The last separator is the decimal point.
+    if (s.lastIndexOf(",") > s.lastIndexOf(".")) {
+      s = s.replace(/\./g, "").replace(",", ".");
+      if (s.includes(",")) return null;
+    } else {
+      s = s.replace(/,/g, "");
+    }
+  } else if (hasComma) {
+    const thousands = /^[+-]?\d{1,3}(,\d{3})+$/.test(s) || /^[+-]?\d{1,2}(,\d{2})*,\d{3}$/.test(s);
+    if (thousands) s = s.replace(/,/g, "");
+    else if (/^[+-]?\d+,\d+$/.test(s)) s = s.replace(",", "."); // decimal comma
+    else return null;
+  } else if (hasDot && s.indexOf(".") !== s.lastIndexOf(".")) {
+    // European thousands dots only when grouping is exact.
+    if (/^[+-]?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+    else return null;
+  }
+  if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+  const n = Number(s);
   return Number.isFinite(n) ? n : null;
 }
 

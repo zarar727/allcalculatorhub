@@ -35,7 +35,13 @@ export type CurrencyCode =
   | "NPR"
   | "LKR"
   | "THB"
-  | "QAR";
+  | "QAR"
+  | "KWD"
+  | "OMR"
+  | "BHD"
+  | "NGN"
+  | "EGP"
+  | "TRY";
 
 export const currencyCodes: CurrencyCode[] = [
   "PKR",
@@ -58,6 +64,12 @@ export const currencyCodes: CurrencyCode[] = [
   "LKR",
   "THB",
   "QAR",
+  "KWD",
+  "OMR",
+  "BHD",
+  "NGN",
+  "EGP",
+  "TRY",
 ];
 
 export const defaultCurrency: CurrencyCode = "USD";
@@ -83,6 +95,12 @@ export const currencySymbols: Record<CurrencyCode, string> = {
   LKR: "Rs. ",
   THB: "฿",
   QAR: "QR ",
+  KWD: "KD ",
+  OMR: "OMR ",
+  BHD: "BD ",
+  NGN: "\u20a6",
+  EGP: "E\u00a3 ",
+  TRY: "\u20ba",
 };
 
 /** Currencies that group digits lakh/crore style (South Asia). */
@@ -90,6 +108,9 @@ const lakhGrouping: CurrencyCode[] = ["PKR", "INR", "BDT", "NPR", "LKR"];
 
 /** Currencies with no minor unit (shown without decimals). */
 const zeroDecimal: CurrencyCode[] = ["JPY"];
+
+/** Currencies with 3 minor units (shown with 3 decimal places). */
+const threeDecimal: CurrencyCode[] = ["KWD", "OMR", "BHD"];
 
 export function isCurrencyCode(value: string): value is CurrencyCode {
   return (currencyCodes as string[]).includes(value);
@@ -102,7 +123,7 @@ export function isCurrencyCode(value: string): value is CurrencyCode {
  */
 export function formatMoney(amount: number, currency: CurrencyCode): string {
   const safe = Number.isFinite(amount) ? amount : 0;
-  const fractionDigits = zeroDecimal.includes(currency) ? 0 : 2;
+  const fractionDigits = zeroDecimal.includes(currency) ? 0 : threeDecimal.includes(currency) ? 3 : 2;
   const locale = lakhGrouping.includes(currency) ? "en-IN" : "en-US";
   const grouped = safe.toLocaleString(locale, {
     minimumFractionDigits: fractionDigits,
@@ -119,6 +140,7 @@ const countryCurrency: Record<string, CurrencyCode> = {
   PK: "PKR", IN: "INR", BD: "BDT", NP: "NPR", LK: "LKR",
   US: "USD", GB: "GBP", AE: "AED", SA: "SAR", QA: "QAR",
   CN: "CNY", JP: "JPY", MY: "MYR", ID: "IDR", AU: "AUD",
+  KW: "KWD", OM: "OMR", BH: "BHD", NG: "NGN", EG: "EGP", TR: "TRY",
   CA: "CAD", CH: "CHF", SG: "SGD", TH: "THB",
   // Eurozone
   AT: "EUR", BE: "EUR", HR: "EUR", CY: "EUR", EE: "EUR",
@@ -148,6 +170,8 @@ const timeZoneCurrency: Record<string, CurrencyCode> = {
   "Asia/Karachi": "PKR", "Asia/Kolkata": "INR", "Asia/Calcutta": "INR",
   "Asia/Dhaka": "BDT", "Asia/Kathmandu": "NPR", "Asia/Colombo": "LKR",
   "Asia/Dubai": "AED", "Asia/Riyadh": "SAR", "Asia/Qatar": "QAR",
+  "Asia/Kuwait": "KWD", "Asia/Muscat": "OMR", "Asia/Bahrain": "BHD",
+  "Africa/Lagos": "NGN", "Africa/Cairo": "EGP", "Europe/Istanbul": "TRY",
   "Asia/Shanghai": "CNY", "Asia/Tokyo": "JPY", "Asia/Kuala_Lumpur": "MYR",
   "Asia/Jakarta": "IDR", "Asia/Singapore": "SGD", "Asia/Bangkok": "THB",
   "Europe/London": "GBP", "Europe/Zurich": "CHF",

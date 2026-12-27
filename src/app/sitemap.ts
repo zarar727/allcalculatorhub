@@ -32,7 +32,7 @@ const lastModBySlug: Record<string, string> = {
   "vat-gst-calculator": "2026-12-25",
   "bill-split-calculator": "2026-12-22",
   "compound-interest-calculator": "2026-12-22",
-  "zakat-calculator": "2026-12-22",
+  "zakat-calculator": "2026-12-27",
   "marks-percentage-calculator": "2026-12-25",
   "unit-converter": "2026-12-25",
 };

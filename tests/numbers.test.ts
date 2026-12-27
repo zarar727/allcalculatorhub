@@ -73,3 +73,16 @@ describe("round1 / round2", () => {
     expect(round2(-0)).toBe(0);
   });
 });
+
+describe("parseNumber — international formats (zakat QA)", () => {
+  it("Arabic-Indic digits, decimal comma, European grouping", () => {
+    expect(parseNumber("١٠٠٠٠")).toBe(10000);
+    expect(parseNumber("۱٬۰۰۰٫۵")).toBe(1000.5);
+    expect(parseNumber("1,5")).toBe(1.5);
+    expect(parseNumber("12,50")).toBe(12.5);
+    expect(parseNumber("1.234,56")).toBe(1234.56);
+    expect(parseNumber("1.000.000")).toBe(1000000);
+    expect(parseNumber("1o0000")).toBeNull();
+    expect(parseNumber("12,34,56")).toBeNull();
+  });
+});

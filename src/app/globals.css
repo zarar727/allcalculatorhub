@@ -378,3 +378,20 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .calculator-view {
   padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
 }
+
+/* Print: only the zakat calculation report prints (nav, form and
+   guide are hidden). Scoped by :has so other pages print normally. */
+@media print {
+  body:has(.zakat-print-area) * { visibility: hidden; }
+  body:has(.zakat-print-area) .zakat-print-area,
+  body:has(.zakat-print-area) .zakat-print-area * { visibility: visible; }
+  body:has(.zakat-print-area) .zakat-print-area {
+    position: absolute; inset: 0 auto auto 0; width: 100%;
+    background: #fff; color: #111;
+  }
+  body:has(.zakat-print-area) .zakat-print-area * {
+    color: #111 !important; background: transparent !important;
+    border-color: #999 !important; box-shadow: none !important;
+  }
+  body:has(.zakat-print-area) .zakat-no-print { display: none !important; }
+}
