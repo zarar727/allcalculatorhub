@@ -679,7 +679,13 @@
     "modeIsExample": "مثلاً 50، 250 کا کتنا % ہے؟",
     "modeChangeExample": "مثلاً 100 سے 120 = +20%",
     "share": "نتیجہ شیئر کریں",
-    "shared": "شیئر ہو گیا!"
+    "shared": "شیئر ہو گیا!",
+    "modeOriginal": "اصل عدد معلوم کریں",
+    "modeOriginalExample": "800، کس کا 80% ہے؟",
+    "originalAmountLabel": "موجودہ رقم",
+    "originalAmountHint": "تبدیلی کے بعد کی رقم، مثلاً رعایت کے بعد 800۔",
+    "originalPercentLabel": "یہ کتنے فیصد ہے",
+    "originalPercentHint": "20% رعایت کے بعد آپ 80% دیتے ہیں، اس لیے 80 لکھیں۔"
   },
   "salary": {
     "annualLabel": "سالانہ مجموعی تنخواہ",
@@ -1130,7 +1136,8 @@
       "EG": "مصر",
       "TR": "ترکی",
       "OTHER": "دیگر"
-    }
+    },
+    "guideTitle": "زکوٰۃ کیلکولیٹر — آسان الفاظ میں مکمل رہنمائی"
   },
   "bill": {
     "guideTitle": "بل تقسیم کیلکولیٹر — سادہ الفاظ میں مکمل رہنمائی",

@@ -4,6 +4,7 @@
  *  (a) "of"     — X% of Y
  *  (b) "is"     — X is what % of Y
  *  (c) "change" — percentage increase/decrease from one number to another
+ *  (d) "original" — reverse percentage: amount is P% of what original?
  *
  * Conventions:
  * - Inputs arrive as raw strings (as typed) and are parsed here, so
@@ -14,7 +15,7 @@
  *   artefacts such as 33.333333333333336.
  */
 
-export type PercentageMode = "of" | "is" | "change";
+export type PercentageMode = "of" | "is" | "change" | "original";
 
 export type PercentageDirection = "increase" | "decrease" | "no change";
 
@@ -56,6 +57,7 @@ export function validatePercentageInputs(
   if (mode === "of" && (a < 0 || a > 1000)) return "percentOutOfRange";
   if (mode === "is" && b === 0) return "divideByZero";
   if (mode === "change" && a === 0) return "divideByZero";
+  if (mode === "original" && (b <= 0 || b > 1000)) return "percentOutOfRange";
   return null;
 }
 
@@ -74,6 +76,10 @@ export function calculatePercentage(
   }
   if (mode === "is") {
     return { ok: true, result: { mode, answer: round2((a / b) * 100), first: a, second: b } };
+  }
+  if (mode === "original") {
+    // 800 is 80% of 1,000 — divide, never add the percent back.
+    return { ok: true, result: { mode, answer: round2(a / (b / 100)), first: a, second: b } };
   }
   const difference = round2(b - a);
   // Divide by the ABSOLUTE starting value: a fall from −100 to −50

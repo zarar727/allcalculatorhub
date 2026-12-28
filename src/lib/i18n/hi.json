@@ -679,7 +679,13 @@
     "modeIsExample": "जैसे 50, 250 का कितने % है?",
     "modeChangeExample": "जैसे 100 से 120 = +20%",
     "share": "परिणाम साझा करें",
-    "shared": "साझा किया गया!"
+    "shared": "साझा किया गया!",
+    "modeOriginal": "मूल संख्या निकालें",
+    "modeOriginalExample": "800, किसका 80% है?",
+    "originalAmountLabel": "अभी की राशि",
+    "originalAmountHint": "बदलाव के बाद की राशि, जैसे छूट के बाद 800।",
+    "originalPercentLabel": "यह कितने प्रतिशत है",
+    "originalPercentHint": "20% छूट के बाद आप 80% देते हैं, इसलिए 80 लिखें।"
   },
   "salary": {
     "annualLabel": "कुल सालाना वेतन",
@@ -1130,7 +1136,8 @@
       "EG": "मिस्र",
       "TR": "तुर्की",
       "OTHER": "अन्य"
-    }
+    },
+    "guideTitle": "ज़कात कैलकुलेटर — आसान शब्दों में पूरी गाइड"
   },
   "bill": {
     "guideTitle": "बिल बांटने का कैलकुलेटर — आसान शब्दों में पूरी गाइड",

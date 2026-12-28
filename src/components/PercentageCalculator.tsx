@@ -43,7 +43,9 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
       ? { first: dict.percentLabel, firstHint: dict.percentHint, second: dict.valueLabel, secondHint: dict.valueHint, firstPlaceholder: "20", secondPlaceholder: "250" }
       : mode === "is"
         ? { first: dict.partLabel, firstHint: dict.partHint, second: dict.wholeLabel, secondHint: dict.wholeHint, firstPlaceholder: "50", secondPlaceholder: "250" }
-        : { first: dict.fromLabel, firstHint: dict.fromHint, second: dict.toLabel, secondHint: dict.toHint, firstPlaceholder: "100", secondPlaceholder: "120" };
+        : mode === "original"
+          ? { first: dict.originalAmountLabel, firstHint: dict.originalAmountHint, second: dict.originalPercentLabel, secondHint: dict.originalPercentHint, firstPlaceholder: "800", secondPlaceholder: "80" }
+          : { first: dict.fromLabel, firstHint: dict.fromHint, second: dict.toLabel, secondHint: dict.toHint, firstPlaceholder: "100", secondPlaceholder: "120" };
 
   const runCalculation = (m: PercentageMode, a: string, b: string) => {
     const calc = calculatePercentage(m, a, b);
@@ -86,6 +88,7 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
   const working = (r: PercentageResult): string => {
     if (r.mode === "of") return `${formatNumber(r.first)}% of ${formatNumber(r.second)} = ${formatNumber(r.answer)}`;
     if (r.mode === "is") return `${formatNumber(r.first)} is ${formatNumber(r.answer)}% of ${formatNumber(r.second)}`;
+    if (r.mode === "original") return `${formatNumber(r.first)} is ${formatNumber(r.second)}% of ${formatNumber(r.answer)}`;
     const sign = r.answer > 0 ? "+" : "";
     const direction =
       r.direction === "increase" ? dict.increase : r.direction === "decrease" ? dict.decrease : dict.noChange;
@@ -102,6 +105,7 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
     { id: "of", label: dict.modeOf, example: dict.modeOfExample },
     { id: "is", label: dict.modeIs, example: dict.modeIsExample },
     { id: "change", label: dict.modeChange, example: dict.modeChangeExample },
+    { id: "original", label: dict.modeOriginal, example: dict.modeOriginalExample },
   ];
 
   const stats = result
@@ -117,7 +121,13 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
             { value: formatNumber(result.first), label: dict.partLabel },
             { value: formatNumber(result.second), label: dict.wholeLabel },
           ]
-        : [
+        : result.mode === "original"
+          ? [
+              { value: formatNumber(result.answer), label: dict.modeOriginal },
+              { value: formatNumber(result.first), label: dict.originalAmountLabel },
+              { value: `${formatNumber(result.second)}%`, label: dict.originalPercentLabel },
+            ]
+          : [
             { value: `${result.answer > 0 ? "+" : ""}${formatNumber(result.answer)}%`, label: dict.modeChange },
             { value: `${result.difference !== undefined && result.difference > 0 ? "+" : ""}${formatNumber(result.difference ?? 0)}`, label: dict.differenceLabel },
             { value: formatNumber(result.first), label: dict.fromLabel },
@@ -129,7 +139,7 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
     <CalculatorShell title={dict.title} description={dict.description} badge="Free · No sign-up">
       <form onSubmit={handleSubmit} noValidate>
         <p className="mb-3 text-[13.5px] font-bold tracking-wide text-lavender-soft">{dict.modeLabel}</p>
-        <div role="group" aria-label={dict.modeLabel} className="grid gap-2 sm:grid-cols-3">
+        <div role="group" aria-label={dict.modeLabel} className="grid gap-2 sm:grid-cols-2">
           {modes.map((m) => (
             <button
               key={m.id}
@@ -241,6 +251,14 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
                 />
               </>
             )}
+            {mode === "original" && (
+              <>
+                <input type="text" inputMode="decimal" id="pct-first" name="pct-first" autoComplete="off" aria-label={labels.first} placeholder={labels.firstPlaceholder} value={first} onChange={(e) => setFirst(e.target.value)} className={blankClass} />
+                {" "}is{" "}
+                <input type="text" inputMode="decimal" id="pct-second" name="pct-second" autoComplete="off" aria-label={labels.second} placeholder={labels.secondPlaceholder} value={second} onChange={(e) => setSecond(e.target.value)} className={blankClass} />
+                % of what number?
+              </>
+            )}
           </p>
           <p className="mt-3 text-[13px] text-muted-2">
             {labels.firstHint} {labels.secondHint}
@@ -286,7 +304,7 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
             <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-lavender">{dict.resultLabel}</p>
             <p className="mt-2 text-[clamp(30px,6vw,48px)] font-extrabold leading-tight tracking-tight">
               <span className="tabular-nums">
-                {result.mode === "of" ? formatNumber(result.answer) : `${result.answer > 0 && result.mode === "change" ? "+" : ""}${formatNumber(result.answer)}%`}
+                {result.mode === "of" || result.mode === "original" ? formatNumber(result.answer) : `${result.answer > 0 && result.mode === "change" ? "+" : ""}${formatNumber(result.answer)}%`}
               </span>
             </p>
             <p className="mt-1 text-[15px] text-muted">

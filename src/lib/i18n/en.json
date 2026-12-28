@@ -679,7 +679,13 @@
     "modeIsExample": "e.g. 50 is what % of 250?",
     "modeChangeExample": "e.g. 100 to 120 = +20%",
     "share": "Share result",
-    "shared": "Shared!"
+    "shared": "Shared!",
+    "modeOriginal": "Find the original number",
+    "modeOriginalExample": "800 is 80% of what?",
+    "originalAmountLabel": "Amount you have now",
+    "originalAmountHint": "The amount after the change, for example 800 after a discount.",
+    "originalPercentLabel": "What percent it is",
+    "originalPercentHint": "After a 20% discount you pay 80%, so type 80."
   },
   "salary": {
     "annualLabel": "Gross annual salary",
@@ -1130,7 +1136,8 @@
       "EG": "Egypt",
       "TR": "Turkey",
       "OTHER": "Other"
-    }
+    },
+    "guideTitle": "Zakat calculator — full guide in simple words"
   },
   "bill": {
     "guideTitle": "Bill split calculator — full guide in simple words",

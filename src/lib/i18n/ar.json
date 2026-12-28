@@ -679,7 +679,13 @@
     "modeIsExample": "مثال: 50 هي كم % من 250؟",
     "modeChangeExample": "مثال: من 100 إلى 120 = +20%",
     "share": "مشاركة النتيجة",
-    "shared": "تمت المشاركة!"
+    "shared": "تمت المشاركة!",
+    "modeOriginal": "إيجاد العدد الأصلي",
+    "modeOriginalExample": "800 هو 80% من ماذا؟",
+    "originalAmountLabel": "المبلغ الحالي",
+    "originalAmountHint": "المبلغ بعد التغيير، مثل 800 بعد الخصم.",
+    "originalPercentLabel": "ما هي نسبته المئوية",
+    "originalPercentHint": "بعد خصم 20% تدفع 80%، لذا اكتب 80."
   },
   "salary": {
     "annualLabel": "الراتب السنوي الإجمالي",
@@ -1130,7 +1136,8 @@
       "EG": "مصر",
       "TR": "تركيا",
       "OTHER": "أخرى"
-    }
+    },
+    "guideTitle": "حاسبة الزكاة — دليل كامل بكلمات بسيطة"
   },
   "bill": {
     "guideTitle": "حاسبة تقسيم الفاتورة — دليل كامل بكلمات بسيطة",
