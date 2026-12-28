@@ -26,14 +26,14 @@ export async function generateMetadata({
   const dict = getDictionary(locale);
   const content = getCalculatorContent("scientific-calculator", locale);
   return {
-    title: content.title,
+    title: content.seoTitle ?? content.title,
     description: content.description,
     alternates: {
       canonical: `${base}/${locale}/scientific-calculator`,
       languages: localeAlternates(base, "/scientific-calculator"),
     },
     openGraph: {
-      title: content.title,
+      title: content.seoTitle ?? content.title,
       description: content.description,
       url: `${base}/${locale}/scientific-calculator`,
       images: [

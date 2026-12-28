@@ -69,7 +69,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const page of infoPages) {
       entries.push({
         url: `${base}/${locale}/${page}`,
-        lastModified: "2026-12-25",
+        lastModified: page === "about" ? "2026-12-28" : "2026-12-25",
         changeFrequency: "monthly",
         priority: 0.5,
         alternates: {

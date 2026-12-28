@@ -26,14 +26,14 @@ export async function generateMetadata({
   const dict = getDictionary(locale);
   const content = getCalculatorContent("unit-converter", locale);
   return {
-    title: content.title,
+    title: content.seoTitle ?? content.title,
     description: content.description,
     alternates: {
       canonical: `${base}/${locale}/unit-converter`,
       languages: localeAlternates(base, "/unit-converter"),
     },
     openGraph: {
-      title: content.title,
+      title: content.seoTitle ?? content.title,
       description: content.description,
       url: `${base}/${locale}/unit-converter`,
       images: [

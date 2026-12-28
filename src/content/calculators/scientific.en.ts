@@ -9,6 +9,7 @@ import type { CalculatorContent } from "@/lib/calculators/types";
 export const scientificContent: CalculatorContent = {
   slug: "scientific-calculator",
   title: "Scientific Calculator",
+  seoTitle: "Scientific Calculator Online – Free, No Sign-Up",
   description: "Free scientific calculator: basic arithmetic, sin/cos/tan, inverse trig, powers, roots, logarithms, π, e, factorial and memory. No sign-up.",
   formula:
     "Type or tap a calculation and press =. Basic mode has digits and + − × ÷. Scientific mode adds sin, cos and tan (in degrees or radians), their inverses, powers (x², x³, x^y), square and cube roots, ln and log, 1/x, % and n! (factorial). The calculator works out the answer with the usual order of operations: brackets first, then powers, then × and ÷, then + and −. For example, sin(30°) = 0.5 and 7 × 8 = 56.",

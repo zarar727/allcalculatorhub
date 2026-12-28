@@ -5,6 +5,7 @@ import { getDictionary } from "@/lib/i18n/getDictionary";
 import { localeAlternates } from "@/lib/i18n/alternates";
 import { isLocale, locales, openGraphLocales } from "@/lib/i18n/locales";
 import { getSiteUrl } from "@/lib/site";
+import { getLocalizedCalculators } from "@/content/calculators/loader";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -42,6 +43,16 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
   const page = dict.about;
+  // Calculator count/names come from the central registry (via the
+  // localized loader), never hardcoded — About said "Fourteen" while
+  // 16 were live because this paragraph was static text.
+  const live = getLocalizedCalculators(locale).filter((c) => c.status === "live");
+  const sections = page.sections.map((section) => ({
+    ...section,
+    paragraphs: section.paragraphs.map((para) =>
+      para.replace("{count}", String(live.length)).replace("{names}", live.map((c) => c.title).join(", ")),
+    ),
+  }));
   // Privacy, Terms and Disclaimer carry a "last updated" line;
   // About does not — the cast keeps the shared template type-safe.
   const dated = page as { updatedLabel?: string; updatedDate?: string };
@@ -49,7 +60,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     <InfoPage
       title={page.title}
       lead={page.lead}
-      sections={page.sections}
+      sections={sections}
       updatedLabel={dated.updatedLabel}
       updatedDate={dated.updatedDate}
     />

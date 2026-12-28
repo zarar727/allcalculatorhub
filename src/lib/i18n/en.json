@@ -1215,7 +1215,7 @@
       {
         "heading": "What you will find here",
         "paragraphs": [
-          "Fourteen calculators: Age, Percentage, BMI, Loan/EMI (including a Home loan mode), Compound Interest, Discount, GPA, Date, Salary, Scientific Calculator, Unit Converter, VAT/GST, Zakat and Bill Split. Each one has its formula, a worked example and answers to common questions on its own page.",
+          "{count} calculators: {names}. Each one has its formula, a worked example and answers to common questions on its own page.",
           "New calculators are added when people ask for them. If a calculator you need is missing, use the Contact page to tell us."
         ]
       },

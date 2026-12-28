@@ -9,6 +9,7 @@ import type { CalculatorContent } from "@/lib/calculators/types";
 export const percentageContent: CalculatorContent = {
   slug: "percentage-calculator",
   title: "Percentage Calculator",
+  seoTitle: "Percentage Calculator – % of a Number, Increase",
   description: "Free percentage calculator: percentage of a number, one number as a percentage of another, and percentage increase or decrease. No sign-up.",
   formula:
     "A percentage is a part out of 100. Think of 100 rupees: 20% of it is 20 rupees. To find a percentage of a number, divide the percentage by 100 and multiply by the number — 20% of 250 is 50. Everyday examples: a shirt costs 2,000 with 25% off, so you save 500 and pay 1,500. Marks of 45 out of 50 are 90%. If a price rises from 100 to 120, that is a 20% increase; if it falls from 120 to 96, that is a 20% decrease.",

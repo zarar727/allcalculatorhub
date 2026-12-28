@@ -10,6 +10,7 @@ import type { CalculatorContent } from "@/lib/calculators/types";
 export const zakatContent: CalculatorContent = {
   slug: "zakat-calculator",
   title: "Zakat Calculator",
+  seoTitle: "Zakat Calculator – Nisab & 2.5% Zakat Due",
   description: "Free Zakat calculator: find your nisab from today's gold or silver price, then check if Zakat (2.5%) is due. No sign-up.",
   formula:
     "Step 1, find your nisab: the nisab is the value of 612.36 grams of silver, or 87.48 grams of gold. Multiply those grams by today's price of one gram in your country — for example, if silver is 800 per gram, the silver nisab is 612.36 × 800 = 489,888. That 800 is only an example rate, not today's price; check today's rate with a local jeweller or a price website. Step 2, add your wealth: cash + bank + gold + silver + investments + business goods + money owed to you, minus debts you owe (Simple mode deducts debts and counts gold and silver including worn jewellery; schools differ — Advanced mode lets you choose). If your wealth reaches the nisab and a lunar year (hawl) has passed, Zakat is 2.5% of the whole wealth — wealth of 1,000,000 means Zakat of 25,000. Below the nisab, no Zakat is due.",

@@ -41,6 +41,9 @@ export interface GuideSection {
 export interface CalculatorContent {
   slug: string;
   title: string;
+  /** Optional search-result title (metadata only; cards/footer keep
+   * the short title). Keep <= 48 chars: layout adds " | AllCalcHub". */
+  seoTitle?: string;
   description: string;
   /** Plain-language explanation of the method */
   formula: string;

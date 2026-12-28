@@ -13,6 +13,7 @@ import type { CalculatorContent } from "@/lib/calculators/types";
 export const cgpaContent: CalculatorContent = {
   slug: "cgpa-calculator",
   title: "CGPA Calculator",
+  seoTitle: "CGPA Calculator – CGPA to Percentage & GPA",
   description:
     "Free CGPA calculator: CGPA to percentage, semester GPA, CGPA from semesters, percentage to GPA, target CGPA and repeat-course improvement. No sign-up.",
   formula:

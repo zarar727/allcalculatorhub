@@ -14,6 +14,7 @@ import type { CalculatorContent } from "@/lib/calculators/types";
 export const cgpaContent: CalculatorContent = {
   slug: "cgpa-calculator",
   title: "CGPA کیلکولیٹر",
+  seoTitle: "CGPA کیلکولیٹر – CGPA سے فیصد اور GPA",
   description:
     "مفت CGPA کیلکولیٹر: CGPA سے فیصد، سمسٹر GPA، سمسٹروں سے CGPA، فیصد سے GPA، ہدف CGPA اور مضمون دوبارہ پڑھ کر گریڈ کی بہتری۔ کوئی سائن اپ نہیں۔",
   formula:

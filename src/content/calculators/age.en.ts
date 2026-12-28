@@ -9,6 +9,7 @@ import type { CalculatorContent } from "@/lib/calculators/types";
 export const ageContent: CalculatorContent = {
   slug: "age-calculator",
   title: "Age Calculator",
+  seoTitle: "Age Calculator – Exact Age from Date of Birth",
   description: "Free age calculator: enter your date of birth for your exact age in years, months and days, total days lived and next birthday. No sign-up.",
   formula:
     "Age is the difference between two calendar dates — counted in full years first, then full months, then the remaining days. Leap years are handled with real calendar dates, so 29 February birthdays are counted correctly. A person born on 29 February is observed on 28 February in non-leap years.",

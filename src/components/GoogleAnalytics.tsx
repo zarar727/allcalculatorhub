@@ -21,7 +21,18 @@ export default function GoogleAnalytics() {
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', '${gaId}');
+          // Owner testing must not distort reports: visit any page once
+          // with ?internal=1 on each device/browser to mark it internal
+          // (stored locally); GA4 Admin > Data filters can then exclude
+          // traffic_type=internal. ?internal=0 clears the mark.
+          try {
+            var q = new URLSearchParams(window.location.search).get('internal');
+            if (q === '1') localStorage.setItem('allcalchub_internal', '1');
+            if (q === '0') localStorage.removeItem('allcalchub_internal');
+          } catch (e) {}
+          var internal = false;
+          try { internal = localStorage.getItem('allcalchub_internal') === '1'; } catch (e) {}
+          gtag('config', '${gaId}', internal ? { traffic_type: 'internal' } : {});
         `}
       </Script>
     </>

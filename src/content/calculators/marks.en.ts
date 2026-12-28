@@ -12,6 +12,7 @@ import type { CalculatorContent } from "@/lib/calculators/types";
 export const marksContent: CalculatorContent = {
   slug: "marks-percentage-calculator",
   title: "Marks Percentage Calculator",
+  seoTitle: "Marks Percentage Calculator – Marks to %",
   description:
     "Free marks percentage calculator: enter obtained marks and total marks for your percentage and grade — school, college, university and subject-wise. No sign-up.",
   formula:

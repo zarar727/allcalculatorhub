@@ -9,6 +9,7 @@ import type { CalculatorContent } from "@/lib/calculators/types";
 export const marksContent: CalculatorContent = {
   slug: "marks-percentage-calculator",
   title: "मार्क्स प्रतिशत कैलकुलेटर",
+  seoTitle: "मार्क्स प्रतिशत कैलकुलेटर – प्रतिशत और ग्रेड",
   description:
     "मुफ़्त मार्क्स प्रतिशत कैलकुलेटर: प्राप्त अंक और कुल अंक दर्ज करें और अपना प्रतिशत और ग्रेड जानें — स्कूल, कॉलेज, यूनिवर्सिटी और विषय-दर-विषय। कोई साइन अप नहीं।",
   formula:
