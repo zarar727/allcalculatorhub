@@ -65,5 +65,12 @@ export const loanContent: CalculatorContent = {
         "नहीं। गणना सिर्फ़ आपके ब्राउज़र में होती है। आपकी लोन राशि, दर और अवधि कभी किसी सर्वर को नहीं भेजी जाती, न स्टोर की जाती है, न साझा की जाती है।",
     },
   ],
-  related: ["compound-interest-calculator", "percentage-calculator", "salary-calculator", "vat-gst-calculator"],
+  related: [
+    "compound-interest-calculator",
+    "percentage-calculator",
+    "salary-calculator",
+    "vat-gst-calculator",
+    "discount-calculator",
+    "zakat-calculator",
+  ],
 };

@@ -47,5 +47,12 @@ export const discountContent: CalculatorContent = {
         "नहीं। गणना सिर्फ़ आपके ब्राउज़र में होती है। आपकी कीमतें कभी किसी सर्वर को नहीं भेजी जातीं, न स्टोर की जाती हैं, न साझा की जाती हैं।",
     },
   ],
-  related: ["percentage-calculator", "bmi-calculator", "loan-calculator", "age-calculator"],
+  related: [
+    "percentage-calculator",
+    "bill-split-calculator",
+    "vat-gst-calculator",
+    "salary-calculator",
+    "loan-calculator",
+    "age-calculator",
+  ],
 };

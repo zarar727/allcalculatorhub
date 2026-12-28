@@ -57,5 +57,12 @@ export const bmiContent: CalculatorContent = {
         "نہیں۔ حساب صرف آپ کے براؤزر میں ہوتا ہے۔ آپ کا وزن اور قد کبھی کسی سرور کو نہیں بھیجا جاتا، محفوظ نہیں کیا جاتا، اور شیئر نہیں کیا جاتا۔",
     },
   ],
-  related: ["age-calculator", "percentage-calculator", "discount-calculator", "salary-calculator"],
+  related: [
+    "age-calculator",
+    "percentage-calculator",
+    "unit-converter",
+    "discount-calculator",
+    "salary-calculator",
+    "date-calculator",
+  ],
 };

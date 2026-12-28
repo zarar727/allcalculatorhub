@@ -44,5 +44,12 @@ export const vatContent: CalculatorContent = {
         "نہیں۔ حساب صرف آپ کے براؤزر میں ہوتا ہے۔ آپ کی قیمتیں کبھی کسی سرور کو نہیں بھیجی جاتیں، محفوظ نہیں کی جاتیں، اور شیئر نہیں کی جاتیں۔",
     },
   ],
-  related: ["discount-calculator", "bill-split-calculator", "percentage-calculator", "salary-calculator"],
+  related: [
+    "discount-calculator",
+    "bill-split-calculator",
+    "percentage-calculator",
+    "salary-calculator",
+    "loan-calculator",
+    "zakat-calculator",
+  ],
 };

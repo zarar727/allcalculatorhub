@@ -45,5 +45,12 @@ export const compoundContent: CalculatorContent = {
         "नहीं। गणना सिर्फ़ आपके ब्राउज़र में होती है। आपकी राशियाँ और दरें कभी किसी सर्वर को नहीं भेजी जातीं, न स्टोर की जाती हैं, न साझा की जाती हैं।",
     },
   ],
-  related: ["loan-calculator", "percentage-calculator", "salary-calculator", "zakat-calculator"],
+  related: [
+    "loan-calculator",
+    "percentage-calculator",
+    "salary-calculator",
+    "zakat-calculator",
+    "discount-calculator",
+    "vat-gst-calculator",
+  ],
 };

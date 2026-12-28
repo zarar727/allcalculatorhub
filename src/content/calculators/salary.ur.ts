@@ -45,5 +45,12 @@ export const salaryContent: CalculatorContent = {
         "نہیں۔ حساب صرف آپ کے براؤزر میں ہوتا ہے۔ آپ کی تنخواہ کبھی کسی سرور کو نہیں بھیجی جاتی، محفوظ نہیں کی جاتی، اور شیئر نہیں کی جاتی۔",
     },
   ],
-  related: ["loan-calculator", "compound-interest-calculator", "gpa-calculator", "age-calculator"],
+  related: [
+    "loan-calculator",
+    "compound-interest-calculator",
+    "zakat-calculator",
+    "percentage-calculator",
+    "vat-gst-calculator",
+    "discount-calculator",
+  ],
 };

@@ -99,5 +99,7 @@ export const marksContent: CalculatorContent = {
     "gpa-calculator",
     "cgpa-calculator",
     "age-calculator",
+    "scientific-calculator",
+    "date-calculator",
   ],
 };

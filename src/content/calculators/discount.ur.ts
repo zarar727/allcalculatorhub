@@ -47,5 +47,12 @@ export const discountContent: CalculatorContent = {
         "نہیں۔ حساب صرف آپ کے براؤزر میں ہوتا ہے۔ آپ کی قیمتیں کبھی کسی سرور کو نہیں بھیجی جاتیں، محفوظ نہیں کی جاتیں، اور شیئر نہیں کی جاتیں۔",
     },
   ],
-  related: ["percentage-calculator", "bmi-calculator", "loan-calculator", "age-calculator"],
+  related: [
+    "percentage-calculator",
+    "bill-split-calculator",
+    "vat-gst-calculator",
+    "salary-calculator",
+    "loan-calculator",
+    "age-calculator",
+  ],
 };

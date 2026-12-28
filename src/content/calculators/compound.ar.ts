@@ -45,5 +45,12 @@ export const compoundContent: CalculatorContent = {
         "لا. يعمل الحساب في متصفحك فقط. لا تُرسل مبالغك ومعدلاتك إلى خادم أبدًا، ولا تُخزَّن، ولا تُشارَك.",
     },
   ],
-  related: ["loan-calculator", "percentage-calculator", "salary-calculator", "zakat-calculator"],
+  related: [
+    "loan-calculator",
+    "percentage-calculator",
+    "salary-calculator",
+    "zakat-calculator",
+    "discount-calculator",
+    "vat-gst-calculator",
+  ],
 };

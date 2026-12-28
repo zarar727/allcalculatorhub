@@ -47,5 +47,12 @@ export const discountContent: CalculatorContent = {
         "لا. يعمل الحساب في متصفحك فقط. لا تُرسل أسعارك إلى خادم أبدًا، ولا تُخزَّن، ولا تُشارَك.",
     },
   ],
-  related: ["percentage-calculator", "bmi-calculator", "loan-calculator", "age-calculator"],
+  related: [
+    "percentage-calculator",
+    "bill-split-calculator",
+    "vat-gst-calculator",
+    "salary-calculator",
+    "loan-calculator",
+    "age-calculator",
+  ],
 };

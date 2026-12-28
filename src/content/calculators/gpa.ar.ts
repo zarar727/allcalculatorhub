@@ -46,5 +46,12 @@ export const gpaContent: CalculatorContent = {
         "لا. يعمل الحساب في متصفحك فقط. لا تُرسل درجاتك وساعاتك إلى خادم أبدًا، ولا تُخزَّنان، ولا تُشارَكان.",
     },
   ],
-  related: ["marks-percentage-calculator", "percentage-calculator", "cgpa-calculator", "age-calculator"],
+  related: [
+    "cgpa-calculator",
+    "marks-percentage-calculator",
+    "percentage-calculator",
+    "age-calculator",
+    "scientific-calculator",
+    "date-calculator",
+  ],
 };

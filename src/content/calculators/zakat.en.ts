@@ -51,5 +51,12 @@ export const zakatContent: CalculatorContent = {
         "Yes, in a few verified places. Worn gold and silver jewellery: the Hanafi school counts it, while the Maliki, Shafi'i and Hanbali main views exempt permissible worn jewellery. Debt deduction: Hanafi, Maliki and Hanbali deduct debts; the Shafi'i relied-upon view does not. Advanced mode lets you pick your school or set these yourself. Nisab weights also have two common sets, 87.48g/612.36g and 85g/595g. This is general information, not a fatwa — confirm with a scholar you trust, and qualified scholarly review is still pending for these settings. Important: in this calculator the worn-jewellery setting applies to GOLD items only. Silver you enter as a value is always counted — a worn-silver exemption is NOT applied automatically, so do not assume it is. If your scholar exempts your worn silver jewellery, leave that part out yourself and confirm your ruling with a qualified scholar.",
     },
   ],
-  related: ["vat-gst-calculator", "salary-calculator", "compound-interest-calculator", "bill-split-calculator"],
+  related: [
+    "salary-calculator",
+    "vat-gst-calculator",
+    "compound-interest-calculator",
+    "percentage-calculator",
+    "loan-calculator",
+    "bill-split-calculator",
+  ],
 };

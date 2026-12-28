@@ -57,5 +57,12 @@ export const bmiContent: CalculatorContent = {
         "لا. يعمل الحساب في متصفحك فقط. لا يُرسل وزنك وطولك إلى خادم أبدًا، ولا يُخزَّنان، ولا يُشارَكان.",
     },
   ],
-  related: ["age-calculator", "percentage-calculator", "discount-calculator", "salary-calculator"],
+  related: [
+    "age-calculator",
+    "percentage-calculator",
+    "unit-converter",
+    "discount-calculator",
+    "salary-calculator",
+    "date-calculator",
+  ],
 };

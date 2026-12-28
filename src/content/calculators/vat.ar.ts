@@ -44,5 +44,12 @@ export const vatContent: CalculatorContent = {
         "لا. يعمل الحساب في متصفحك فقط. لا تُرسل أسعارك إلى خادم أبدًا، ولا تُخزَّن، ولا تُشارَك.",
     },
   ],
-  related: ["discount-calculator", "bill-split-calculator", "percentage-calculator", "salary-calculator"],
+  related: [
+    "discount-calculator",
+    "bill-split-calculator",
+    "percentage-calculator",
+    "salary-calculator",
+    "loan-calculator",
+    "zakat-calculator",
+  ],
 };

@@ -100,9 +100,11 @@ export const cgpaContent: CalculatorContent = {
     },
   ],
   related: [
-    "marks-percentage-calculator",
     "gpa-calculator",
+    "marks-percentage-calculator",
     "percentage-calculator",
     "age-calculator",
+    "scientific-calculator",
+    "date-calculator",
   ],
 };

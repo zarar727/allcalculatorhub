@@ -163,6 +163,28 @@ export default async function BillSplitCalculatorPage({ params }: { params: Prom
         </div>
       </section>
 
+      {/* Guide */}
+      {content.guide && content.guide.length > 0 && (
+        <section className="reveal mt-16" aria-labelledby="guide-title">
+          <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-brand-light">Guide</p>
+          <h2 id="guide-title" className="mt-2 text-[clamp(26px,3.6vw,34px)] font-extrabold tracking-tight">
+            {dict.bill.guideTitle}
+          </h2>
+          <div className="mt-6 space-y-4">
+            {content.guide.map((section) => (
+              <article key={section.heading} className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-7">
+                <h3 className="text-lg font-extrabold">{section.heading}</h3>
+                {section.paragraphs.map((para, i) => (
+                  <p key={i} className="mt-3 text-[15.5px] leading-relaxed text-muted">
+                    {para}
+                  </p>
+                ))}
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* FAQ */}
       <section id="faq" className="reveal mt-16 scroll-mt-24" aria-labelledby="faq-title">
         <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-brand-light">FAQ</p>

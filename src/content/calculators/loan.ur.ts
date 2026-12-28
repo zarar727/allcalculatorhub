@@ -65,5 +65,12 @@ export const loanContent: CalculatorContent = {
         "نہیں۔ حساب صرف آپ کے براؤزر میں ہوتا ہے۔ آپ کے قرض کی رقم، شرح اور مدت کبھی کسی سرور کو نہیں بھیجی جاتی، محفوظ نہیں کی جاتی، اور شیئر نہیں کی جاتی۔",
     },
   ],
-  related: ["compound-interest-calculator", "percentage-calculator", "salary-calculator", "vat-gst-calculator"],
+  related: [
+    "compound-interest-calculator",
+    "percentage-calculator",
+    "salary-calculator",
+    "vat-gst-calculator",
+    "discount-calculator",
+    "zakat-calculator",
+  ],
 };

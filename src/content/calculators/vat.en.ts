@@ -44,5 +44,12 @@ export const vatContent: CalculatorContent = {
         "No. The calculation runs in your browser only. Your prices are never sent to a server, stored, or shared.",
     },
   ],
-  related: ["discount-calculator", "bill-split-calculator", "percentage-calculator", "salary-calculator"],
+  related: [
+    "discount-calculator",
+    "bill-split-calculator",
+    "percentage-calculator",
+    "salary-calculator",
+    "loan-calculator",
+    "zakat-calculator",
+  ],
 };

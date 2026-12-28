@@ -43,5 +43,42 @@ export const unitsContent: CalculatorContent = {
         "No. The conversion runs in your browser only. Your numbers are never sent to a server, stored, or shared.",
     },
   ],
-  related: ["percentage-calculator", "scientific-calculator", "bmi-calculator", "loan-calculator"],
+  guide: [
+    {
+      heading: "Length: centimetres, inches, feet and miles",
+      paragraphs: [
+        "Length is where metric and imperial units meet most often: height in feet and inches, roads in miles or kilometres. These conversions rest on exact definitions, not guesses. One inch is exactly 2.54 centimetres. One foot is exactly 12 inches, so exactly 30.48 centimetres. One mile is exactly 1,609.344 metres, or 1.609344 kilometres.",
+        "Height shows how the exact numbers work. A person 5 feet 6 inches tall is 66 inches in total, because 5 × 12 + 6 = 66. Multiply by 2.54 and you get 167.64 centimetres, which is 1.6764 metres. Going the other way, 100 centimetres divided by 2.54 is about 39.37 inches. For roads, 2 miles is 2 × 1,609.344 = 3,218.688 metres, and a 10-kilometre run is 10 ÷ 1.609344, about 6.21 miles. Metric length steps by tens: 100 centimetres make a metre, 1,000 metres a kilometre, so 250 centimetres is 2.5 metres.",
+      ],
+    },
+    {
+      heading: "Weight: kilograms, grams, pounds and ounces",
+      paragraphs: [
+        "Weight conversions matter for luggage, parcels, recipes and body weight. Metric weight steps by thousands: 1,000 grams make a kilogram and 1,000 kilograms make a tonne. The imperial side rests on one exact definition: one pound is exactly 453.59237 grams. That means one kilogram is about 2.20462 pounds, and every kilogram-to-pound answer here comes from that exact figure.",
+        "A person weighing 70 kilograms weighs 70 × 2.20462, about 154.32 pounds. A 5-kilogram bag, the common hand-luggage limit, is about 11.02 pounds. In a recipe, 500 grams of flour is half a kilogram, about 1.10 pounds. An ounce is one sixteenth of a pound — 16 ounces make exactly one pound — and one ounce is about 28.35 grams, so a 100-gram chocolate bar is roughly 3.53 ounces. Beware: an ounce of weight is not a fluid ounce, which measures volume. Fluid ounces belong in the volume section; ounces of flour or meat belong in weight.",
+      ],
+    },
+    {
+      heading: "Temperature: why it cannot just be multiplied",
+      paragraphs: [
+        "Temperature is the one conversion that is not a simple multiplication, because the scales do not start at the same zero: water freezes at 0 degrees Celsius but at 32 degrees Fahrenheit. Converting therefore takes two steps — scale the number, then shift it. In plain words, to turn Celsius into Fahrenheit, multiply by 9, divide by 5, then add 32. To go back, subtract 32 first, then multiply by 5 and divide by 9.",
+        "Everyday numbers show the pattern. A mild day of 25°C is 25 × 9 ÷ 5 + 32 = 77°F. A hot day of 40°C is 104°F. Normal body temperature, 37°C, is 98.6°F, and boiling water at 100°C is 212°F. Checking backwards, 98.6 − 32 = 66.6 and 66.6 × 5 ÷ 9 = 37, body temperature exactly. At −40 the two scales even agree. Kelvin starts at absolute zero, −273.15°C, the coldest possible temperature; add 273.15 to convert, so 25°C is 298.15 kelvin. Nothing is colder than 0 kelvin, so this converter refuses lower temperatures.",
+      ],
+    },
+    {
+      heading: "Volume, and the mistakes that catch people out",
+      paragraphs: [
+        "Volume covers drinks, fuel and cooking. Metric volume steps by thousands: 1,000 millilitres make a litre, so a 750-millilitre bottle holds 0.75 litres. The US gallon used here is exactly 3.785411784 litres, so 2 US gallons are about 7.57 litres. A US cup is about 236.59 millilitres, so 500 millilitres of milk is a little over two cups — about 2.11 cups.",
+        "The biggest volume trap is that there are two gallons. The imperial gallon used in the United Kingdom is 4.546 litres, noticeably bigger than the US gallon of 3.785 litres, so using the wrong one puts a recipe or a fuel figure out by about a fifth. This converter uses US gallons and cups; with a British source, check which gallon it means. Two checks catch most other mistakes. Direction: converting into a bigger unit must give a smaller number, so 70 kilograms becoming 154.32 pounds is right because a pound is smaller than a kilogram. And rounding: keep the full answer for any next step, and never trust the shortcut “a kilogram is about two pounds” for luggage or medicine — it would turn 70 kilograms into 140 pounds, more than 14 pounds short.",
+      ],
+    },
+  ],
+  related: [
+    "scientific-calculator",
+    "percentage-calculator",
+    "bmi-calculator",
+    "age-calculator",
+    "discount-calculator",
+    "loan-calculator",
+  ],
 };

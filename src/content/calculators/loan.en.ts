@@ -65,5 +65,12 @@ export const loanContent: CalculatorContent = {
         "No. The calculation runs in your browser only. Your loan amount, rate and term are never sent to a server, stored, or shared.",
     },
   ],
-  related: ["compound-interest-calculator", "percentage-calculator", "salary-calculator", "vat-gst-calculator"],
+  related: [
+    "compound-interest-calculator",
+    "percentage-calculator",
+    "salary-calculator",
+    "vat-gst-calculator",
+    "discount-calculator",
+    "zakat-calculator",
+  ],
 };

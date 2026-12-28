@@ -45,5 +45,12 @@ export const salaryContent: CalculatorContent = {
         "नहीं। गणना सिर्फ़ आपके ब्राउज़र में होती है। आपका वेतन कभी किसी सर्वर को नहीं भेजा जाता, न स्टोर किया जाता है, न साझा किया जाता है।",
     },
   ],
-  related: ["loan-calculator", "compound-interest-calculator", "gpa-calculator", "age-calculator"],
+  related: [
+    "loan-calculator",
+    "compound-interest-calculator",
+    "zakat-calculator",
+    "percentage-calculator",
+    "vat-gst-calculator",
+    "discount-calculator",
+  ],
 };

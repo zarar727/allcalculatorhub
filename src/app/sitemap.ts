@@ -19,22 +19,29 @@ const infoPages = ["about", "contact", "privacy", "terms", "disclaimer"];
  * Default: 2026-12-21 ("| AllCalcHub" titles went live site-wide).
  * Money calculators: 2026-12-22 currency auto-detect. Marks: added
  * 2026-12-22. CGPA + homepage listing + GPA/Percentage internal links
- * + trimmed meta descriptions: 2026-12-25.
+ * + trimmed meta descriptions: 2026-12-25. Percentage fix +
+ * Global Zakat: 2026-12-27. Deep guides (Age/Date/Scientific/
+ * Unit/Bill/Percentage) + expanded related links on every
+ * calculator page: 2026-12-28.
  */
 const DEFAULT_LAST_MOD = "2026-12-21";
 const lastModBySlug: Record<string, string> = {
-  "cgpa-calculator": "2026-12-25",
-  "gpa-calculator": "2026-12-25",
-  "percentage-calculator": "2026-12-25",
-  "loan-calculator": "2026-12-25",
-  "salary-calculator": "2026-12-22",
-  "discount-calculator": "2026-12-22",
-  "vat-gst-calculator": "2026-12-25",
-  "bill-split-calculator": "2026-12-22",
-  "compound-interest-calculator": "2026-12-22",
-  "zakat-calculator": "2026-12-27",
-  "marks-percentage-calculator": "2026-12-25",
-  "unit-converter": "2026-12-25",
+  "age-calculator": "2026-12-28",
+  "percentage-calculator": "2026-12-28",
+  "bmi-calculator": "2026-12-28",
+  "loan-calculator": "2026-12-28",
+  "compound-interest-calculator": "2026-12-28",
+  "discount-calculator": "2026-12-28",
+  "gpa-calculator": "2026-12-28",
+  "date-calculator": "2026-12-28",
+  "salary-calculator": "2026-12-28",
+  "scientific-calculator": "2026-12-28",
+  "unit-converter": "2026-12-28",
+  "vat-gst-calculator": "2026-12-28",
+  "zakat-calculator": "2026-12-28",
+  "bill-split-calculator": "2026-12-28",
+  "marks-percentage-calculator": "2026-12-28",
+  "cgpa-calculator": "2026-12-28",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

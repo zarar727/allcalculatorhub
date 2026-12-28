@@ -46,5 +46,12 @@ export const gpaContent: CalculatorContent = {
         "नहीं। गणना सिर्फ़ आपके ब्राउज़र में होती है। आपके ग्रेड और क्रेडिट कभी किसी सर्वर को नहीं भेजे जाते, न स्टोर किए जाते हैं, न साझा किए जाते हैं।",
     },
   ],
-  related: ["marks-percentage-calculator", "percentage-calculator", "cgpa-calculator", "age-calculator"],
+  related: [
+    "cgpa-calculator",
+    "marks-percentage-calculator",
+    "percentage-calculator",
+    "age-calculator",
+    "scientific-calculator",
+    "date-calculator",
+  ],
 };

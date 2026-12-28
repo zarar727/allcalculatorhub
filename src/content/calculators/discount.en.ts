@@ -47,5 +47,12 @@ export const discountContent: CalculatorContent = {
         "No. The calculation runs in your browser only. Your prices are never sent to a server, stored, or shared.",
     },
   ],
-  related: ["percentage-calculator", "bmi-calculator", "loan-calculator", "age-calculator"],
+  related: [
+    "percentage-calculator",
+    "bill-split-calculator",
+    "vat-gst-calculator",
+    "salary-calculator",
+    "loan-calculator",
+    "age-calculator",
+  ],
 };

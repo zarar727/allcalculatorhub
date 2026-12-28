@@ -1,5 +1,6 @@
 {
   "age": {
+    "guideTitle": "Age calculator — full guide in simple words",
     "asOf": "As of",
     "atHint": "Pick any date to see your age on that day — or leave it as today.",
     "atLabel": "Age on this date",
@@ -187,6 +188,7 @@
     "shared": "Shared!"
   },
   "date": {
+    "guideTitle": "Date calculator — full guide in simple words",
     "calculate": "Calculate",
     "clear": "Clear",
     "copied": "Copied to clipboard.",
@@ -628,6 +630,7 @@
     "language": "Language"
   },
   "percentage": {
+    "guideTitle": "Percentage calculator — full guide in simple words",
     "calculate": "Calculate percentage",
     "clear": "Clear",
     "copied": "Copied to clipboard.",
@@ -774,6 +777,7 @@
     "tagline": "Free tools, done right"
   },
   "scientific": {
+    "guideTitle": "Scientific calculator — full guide in simple words",
     "title": "Scientific Calculator",
     "description": "Basic and scientific calculator in one — arithmetic, sin, cos, tan, powers, roots, logarithms and memory. Free, no sign-up.",
     "heading": "Scientific Calculator",
@@ -818,6 +822,7 @@
     "shared": "Shared!"
   },
   "units": {
+    "guideTitle": "Unit converter — full guide in simple words",
     "title": "Unit Converter",
     "description": "Convert length, weight, temperature and volume between metric and imperial units. Free, no sign-up.",
     "heading": "Unit Converter",
@@ -1128,6 +1133,7 @@
     }
   },
   "bill": {
+    "guideTitle": "Bill split calculator — full guide in simple words",
     "title": "Bill Split Calculator",
     "description": "Split a bill with tip between friends — each person's share, tip included. Free, no sign-up.",
     "heading": "Bill Split Calculator",

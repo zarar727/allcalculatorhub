@@ -57,5 +57,12 @@ export const bmiContent: CalculatorContent = {
         "No. The calculation runs in your browser only. Your weight and height are never sent to a server, stored, or shared.",
     },
   ],
-  related: ["age-calculator", "percentage-calculator", "discount-calculator", "salary-calculator"],
+  related: [
+    "age-calculator",
+    "percentage-calculator",
+    "unit-converter",
+    "discount-calculator",
+    "salary-calculator",
+    "date-calculator",
+  ],
 };

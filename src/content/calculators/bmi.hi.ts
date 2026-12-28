@@ -57,5 +57,12 @@ export const bmiContent: CalculatorContent = {
         "नहीं। गणना सिर्फ़ आपके ब्राउज़र में होती है। आपका वज़न और ऊँचाई कभी किसी सर्वर को नहीं भेजी जाती, न स्टोर की जाती है, न साझा की जाती है।",
     },
   ],
-  related: ["age-calculator", "percentage-calculator", "discount-calculator", "salary-calculator"],
+  related: [
+    "age-calculator",
+    "percentage-calculator",
+    "unit-converter",
+    "discount-calculator",
+    "salary-calculator",
+    "date-calculator",
+  ],
 };

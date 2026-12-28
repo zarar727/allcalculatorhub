@@ -45,5 +45,12 @@ export const salaryContent: CalculatorContent = {
         "No. The calculation runs in your browser only. Your salary is never sent to a server, stored, or shared.",
     },
   ],
-  related: ["loan-calculator", "compound-interest-calculator", "gpa-calculator", "age-calculator"],
+  related: [
+    "loan-calculator",
+    "compound-interest-calculator",
+    "zakat-calculator",
+    "percentage-calculator",
+    "vat-gst-calculator",
+    "discount-calculator",
+  ],
 };

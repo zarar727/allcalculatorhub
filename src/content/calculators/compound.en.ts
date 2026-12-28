@@ -45,5 +45,12 @@ export const compoundContent: CalculatorContent = {
         "No. The calculation runs in your browser only. Your amounts and rates are never sent to a server, stored, or shared.",
     },
   ],
-  related: ["loan-calculator", "percentage-calculator", "salary-calculator", "zakat-calculator"],
+  related: [
+    "loan-calculator",
+    "percentage-calculator",
+    "salary-calculator",
+    "zakat-calculator",
+    "discount-calculator",
+    "vat-gst-calculator",
+  ],
 };
