@@ -127,9 +127,9 @@ export default function ScientificCalculator({ dict }: ScientificCalculatorProps
   const display = result !== null ? formatScientificResult(result) : "";
 
   return (
-    <CalculatorShell title={dict.title} description={dict.description} badge="Free · No sign-up">
+    <CalculatorShell title={dict.title} description={dict.description} badge={dict.badge}>
       {/* Tabs */}
-      <div role="group" aria-label="Calculator mode" className="flex gap-2">
+      <div role="group" aria-label={dict.modeLabel} className="flex gap-2">
         {(["basic", "scientific"] as const).map((t) => (
           <button
             key={t}

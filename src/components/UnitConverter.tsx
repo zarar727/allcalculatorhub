@@ -71,7 +71,7 @@ export default function UnitConverter({ dict }: UnitConverterProps) {
           : dict.categoryVolume;
 
   return (
-    <CalculatorShell title={dict.title} description={dict.description} badge="Free · No sign-up">
+    <CalculatorShell title={dict.title} description={dict.description} badge={dict.badge}>
       <div className="mb-4">
         <label htmlFor="unitCategory" className={labelClass}>{dict.categoryLabel}</label>
         <select

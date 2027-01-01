@@ -47,7 +47,8 @@
     "zodiacNote": "Your zodiac sign comes from your birth date — just for fun.",
     "share": "Share result",
     "shared": "Shared!",
-    "zodiacToggle": "Show zodiac sign"
+    "zodiacToggle": "Show zodiac sign",
+    "badge": "Free · No sign-up"
   },
   "bmi": {
     "guideTitle": "BMI calculator — full guide in simple words",
@@ -101,7 +102,8 @@
     "asianNote": "For Asian populations, health risk rises earlier: 23 is the action point for increased risk and 27.5 for high risk. Both the international and Asian categories are shown.",
     "adultsOnly": "BMI is for adults only (age 18 and over). It does not apply to children or teenagers — their healthy range is different.",
     "share": "Share result",
-    "shared": "Shared!"
+    "shared": "Shared!",
+    "badge": "Free · No sign-up"
   },
   "compound": {
     "guideTitle": "Compound interest — full guide in simple words",
@@ -187,7 +189,8 @@
     "totalDepositsLabel": "Total deposits",
     "depositsHeader": "Deposits",
     "share": "Share result",
-    "shared": "Shared!"
+    "shared": "Shared!",
+    "badge": "Free · No sign-up"
   },
   "date": {
     "guideTitle": "Date calculator — full guide in simple words",
@@ -260,7 +263,8 @@
     "weekendDaysLabel": "Weekend days",
     "holidayDaysLabel": "Holidays",
     "share": "Share result",
-    "shared": "Shared!"
+    "shared": "Shared!",
+    "badge": "Free · No sign-up"
   },
   "discount": {
     "guideTitle": "Discount calculator — full guide in simple words",
@@ -347,7 +351,8 @@
     "priceWithVatLabel": "Price with VAT / GST",
     "priceWithoutVatLabel": "Price without VAT / GST",
     "share": "Share result",
-    "shared": "Shared!"
+    "shared": "Shared!",
+    "badge": "Free · No sign-up"
   },
   "footer": {
     "about": "Free tools for everyday maths — age, percentage, BMI and loans. No sign-up, calculations run in your browser.",
@@ -441,7 +446,8 @@
     "editPointsReset": "Reset to standard points",
     "pointsLabel": "Points",
     "share": "Share result",
-    "shared": "Shared!"
+    "shared": "Shared!",
+    "badge": "Free · No sign-up"
   },
   "home": {
     "allCalculatorsLead": "Tap any calculator to open it, or use the search bar above to jump straight to one.",
@@ -623,7 +629,8 @@
     "termYearsHint": "How long you take to repay the home loan — between 1 and 40 years.",
     "tryHomeButton": "Try a home loan example",
     "share": "Share result",
-    "shared": "Shared!"
+    "shared": "Shared!",
+    "badge": "Free · No sign-up"
   },
   "nav": {
     "ageCalculator": "Age Calculator",
@@ -705,7 +712,8 @@
     "frameOriginalAfter": "% of what number?",
     "workOf": "{first}% of {second} = {answer}",
     "workIs": "{first} is {answer}% of {second}",
-    "workOriginal": "{first} is {second}% of {answer}"
+    "workOriginal": "{first} is {second}% of {answer}",
+    "badge": "Free · No sign-up"
   },
   "salary": {
     "guideTitle": "Salary calculator — full guide in simple words",
@@ -796,7 +804,8 @@
     "totalMonthlyLabel": "Total pay / month (with overtime)",
     "totalAnnualLabel": "Total pay / year (with overtime)",
     "share": "Share result",
-    "shared": "Shared!"
+    "shared": "Shared!",
+    "badge": "Free · No sign-up"
   },
   "site": {
     "description": "Free everyday calculators — percentage, CGPA, marks, BMI, salary and loans. No sign-up, calculations run in your browser.",
@@ -852,7 +861,9 @@
     "expressionLabel": "Expression",
     "expressionHint": "Tap the buttons or type. Press = to calculate.",
     "share": "Share result",
-    "shared": "Shared!"
+    "shared": "Shared!",
+    "badge": "Free · No sign-up",
+    "modeLabel": "Calculator mode"
   },
   "units": {
     "guideTitle": "Unit converter — full guide in simple words",
@@ -889,7 +900,8 @@
     "toLabel": "To",
     "swapLabel": "Swap units",
     "share": "Share result",
-    "shared": "Shared!"
+    "shared": "Shared!",
+    "badge": "Free · No sign-up"
   },
   "vat": {
     "guideTitle": "VAT / GST calculator — full guide in simple words",
@@ -956,7 +968,8 @@
       "ZAR": "South African Rand (R)"
     },
     "share": "Share result",
-    "shared": "Shared!"
+    "shared": "Shared!",
+    "badge": "Free · No sign-up"
   },
   "zakat": {
     "title": "Zakat Calculator",
@@ -1165,7 +1178,8 @@
       "TR": "Turkey",
       "OTHER": "Other"
     },
-    "guideTitle": "Zakat calculator — full guide in simple words"
+    "guideTitle": "Zakat calculator — full guide in simple words",
+    "badge": "Free · No sign-up"
   },
   "bill": {
     "guideTitle": "Bill split calculator — full guide in simple words",
@@ -1233,7 +1247,8 @@
       "ZAR": "South African Rand (R)"
     },
     "share": "Share result",
-    "shared": "Shared!"
+    "shared": "Shared!",
+    "badge": "Free · No sign-up"
   },
   "about": {
     "title": "About AllCalcHub",
@@ -1527,7 +1542,8 @@
       "obtainedMoreThanTotal": "Marks you got cannot be more than total marks. Please check the numbers.",
       "noSubjects": "Please fill in at least one subject.",
       "tooManySubjects": "You can add up to 12 subjects."
-    }
+    },
+    "badge": "Free · No sign-up"
   },
   "cgpa": {
     "title": "CGPA Calculator",
@@ -1816,6 +1832,7 @@
     "minPercentLabel": "From %",
     "addTableRow": "Add a table row",
     "tableEstimateNote": "Grade tables differ by university, so this is an estimate unless the table is your own university's.",
-    "pointsResultLabel": "Grade points"
+    "pointsResultLabel": "Grade points",
+    "badge": "Free · No sign-up"
   }
 }

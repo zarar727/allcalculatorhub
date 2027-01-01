@@ -221,7 +221,7 @@ export default function LoanCalculator({ dict }: LoanCalculatorProps) {
   })();
 
   return (
-    <CalculatorShell title={dict.title} description={dict.description} badge="Free · No sign-up">
+    <CalculatorShell title={dict.title} description={dict.description} badge={dict.badge}>
       <form onSubmit={handleSubmit} noValidate>
         <p className="mb-4 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-muted">{dict.emiNote}</p>
         <div role="group" aria-label={dict.modeLabel} className="mb-4 flex flex-wrap gap-2">

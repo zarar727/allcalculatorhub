@@ -540,7 +540,7 @@ export default function CgpaCalculator({ dict }: { dict: Dictionary["cgpa"] }) {
       : LETTER_POINTS[scale];
 
   return (
-    <CalculatorShell title={dict.title} description={dict.description} badge="Free · No sign-up">
+    <CalculatorShell title={dict.title} description={dict.description} badge={dict.badge}>
       <div onChangeCapture={markEdited}>
       {/* Seven tools as clear cards — one at a time */}
       <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-4" role="tablist" aria-label={dict.title}>

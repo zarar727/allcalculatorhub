@@ -317,7 +317,7 @@ export default function ZakatCalculator({ dict }: { dict: Dictionary["zakat"] })
   );
 
   return (
-    <CalculatorShell title={dict.title} description={dict.description} badge="Free · No sign-up">
+    <CalculatorShell title={dict.title} description={dict.description} badge={dict.badge}>
       <div className="mb-5 grid grid-cols-2 gap-3" role="radiogroup" aria-label={dict.modeSimple}
         onKeyDown={radioKeys(["simple", "advanced"], mode, (v) => { setMode(v as "simple" | "advanced"); invalidate(); })}>
         {(["simple", "advanced"] as const).map((m) => (

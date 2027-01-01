@@ -192,7 +192,7 @@ export default function SalaryCalculator({ dict }: SalaryCalculatorProps) {
       : "flex-1 rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-base font-bold text-lavender-soft transition hover:-translate-y-0.5 hover:bg-white/10";
 
   return (
-    <CalculatorShell title={dict.title} description={dict.description} badge="Free · No sign-up">
+    <CalculatorShell title={dict.title} description={dict.description} badge={dict.badge}>
       <form onSubmit={handleSubmit} noValidate>
         <div className="mb-4">
           <span id="salary-presets-label" className="mb-2 block text-[13.5px] font-bold tracking-wide text-lavender-soft">

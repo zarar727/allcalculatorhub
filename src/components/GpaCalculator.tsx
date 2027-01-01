@@ -167,7 +167,7 @@ export default function GpaCalculator({ dict }: GpaCalculatorProps) {
     "w-full rounded-xl border border-white/20 bg-navy-950/60 px-4 py-3.5 text-base font-semibold text-ink transition hover:border-lavender/50 focus:border-brand-light focus:outline-none focus:ring-4 focus:ring-brand/30";
 
   return (
-    <CalculatorShell title={dict.title} description={dict.description} badge="Free · No sign-up">
+    <CalculatorShell title={dict.title} description={dict.description} badge={dict.badge}>
       <form onSubmit={handleSubmit} noValidate>
         <div className="mb-4">
           <label htmlFor="gpaScale" className="mb-2 block text-[13.5px] font-bold tracking-wide text-lavender-soft">

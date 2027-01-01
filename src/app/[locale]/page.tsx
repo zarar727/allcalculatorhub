@@ -184,7 +184,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </span>
           <span aria-hidden="true" className="gold-ring gold-ring--dashed" />
           <span aria-hidden="true" className="gold-ring gold-ring--inner" />
-          <span className="gold-core" role="img" aria-label="Calculator">
+          <span className="gold-core" role="img" aria-label={dict.site.name}>
             <svg
               aria-hidden="true"
               viewBox="0 0 96 120"

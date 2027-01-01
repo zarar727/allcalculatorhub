@@ -121,7 +121,7 @@ export default function BmiCalculator({ dict }: BmiCalculatorProps) {
     unit === "feetInches" ? `${dict.heightFeetLabel} & ${dict.heightInchesLabel}` : heightLabel;
 
   return (
-    <CalculatorShell title={dict.title} description={dict.description} badge="Free · No sign-up">
+    <CalculatorShell title={dict.title} description={dict.description} badge={dict.badge}>
       <form onSubmit={handleSubmit} noValidate>
         <div role="group" aria-label={dict.unitLabel} className="flex flex-wrap gap-2">
           {(

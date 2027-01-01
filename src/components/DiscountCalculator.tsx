@@ -126,7 +126,7 @@ export default function DiscountCalculator({ dict }: DiscountCalculatorProps) {
     : 0;
 
   return (
-    <CalculatorShell title={dict.title} description={dict.description} badge="Free · No sign-up">
+    <CalculatorShell title={dict.title} description={dict.description} badge={dict.badge}>
       <form onSubmit={handleSubmit} noValidate>
         <div role="group" aria-label={dict.modeLabel} className="flex flex-wrap gap-2">
           {(

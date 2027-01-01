@@ -75,7 +75,7 @@ export default function BillSplitCalculator({ dict }: BillSplitCalculatorProps) 
   })();
 
   return (
-    <CalculatorShell title={dict.title} description={dict.description} badge="Free · No sign-up">
+    <CalculatorShell title={dict.title} description={dict.description} badge={dict.badge}>
       <form onSubmit={handleSubmit} noValidate>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>

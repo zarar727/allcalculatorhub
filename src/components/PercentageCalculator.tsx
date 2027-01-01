@@ -141,7 +141,7 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
     : [];
 
   return (
-    <CalculatorShell title={dict.title} description={dict.description} badge="Free · No sign-up">
+    <CalculatorShell title={dict.title} description={dict.description} badge={dict.badge}>
       <form onSubmit={handleSubmit} noValidate>
         <p className="mb-3 text-[13.5px] font-bold tracking-wide text-lavender-soft">{dict.modeLabel}</p>
         <div role="group" aria-label={dict.modeLabel} className="grid gap-2 sm:grid-cols-2">

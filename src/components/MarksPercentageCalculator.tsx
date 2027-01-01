@@ -176,7 +176,7 @@ export default function MarksPercentageCalculator({ dict }: Props) {
   };
 
   return (
-    <CalculatorShell title={dict.title} description={dict.description} badge="Free · No sign-up">
+    <CalculatorShell title={dict.title} description={dict.description} badge={dict.badge}>
       {/* Country / grading system */}
       <div className="mb-5">
         <label htmlFor="marks-system" className={labelClass}>

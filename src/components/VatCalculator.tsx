@@ -75,7 +75,7 @@ export default function VatCalculator({ dict }: VatCalculatorProps) {
   })();
 
   return (
-    <CalculatorShell title={dict.title} description={dict.description} badge="Free · No sign-up">
+    <CalculatorShell title={dict.title} description={dict.description} badge={dict.badge}>
       <form onSubmit={handleSubmit} noValidate>
         <div role="group" aria-label={dict.directionLabel} className="flex flex-wrap gap-2">
           {(

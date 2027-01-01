@@ -35,6 +35,12 @@ export async function generateMetadata({
       canonical: `${base}/${locale}`,
       languages: localeAlternates(base, ""),
     },
+    twitter: {
+      card: "summary_large_image",
+      title: dict.site.name,
+      description: dict.site.description,
+      images: [`${base}/og-image.png`],
+    },
     openGraph: {
       title: dict.site.name,
       description: dict.site.description,
