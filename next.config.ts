@@ -89,6 +89,12 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: `/ru/:slug(${legacySlug})`,
+        destination: "/en/:slug",
+        permanent: true,
+      },
+      { source: "/ru", destination: "/en", permanent: true },
+      {
         // Legacy calculators index.
         source: "/calculators",
         destination: "/en",
