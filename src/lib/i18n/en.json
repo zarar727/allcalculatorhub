@@ -50,6 +50,7 @@
     "zodiacToggle": "Show zodiac sign"
   },
   "bmi": {
+    "guideTitle": "BMI calculator — full guide in simple words",
     "calculate": "Calculate my BMI",
     "categoryLabel": "Category",
     "clear": "Clear",
@@ -103,6 +104,7 @@
     "shared": "Shared!"
   },
   "compound": {
+    "guideTitle": "Compound interest — full guide in simple words",
     "balanceHeader": "Balance at year end",
     "calculate": "Calculate growth",
     "clear": "Clear",
@@ -261,6 +263,7 @@
     "shared": "Shared!"
   },
   "discount": {
+    "guideTitle": "Discount calculator — full guide in simple words",
     "calculate": "Calculate discount",
     "clear": "Clear",
     "copied": "Copied to clipboard.",
@@ -360,6 +363,7 @@
     "disclaimerLink": "Disclaimer"
   },
   "gpa": {
+    "guideTitle": "GPA calculator — full guide in simple words",
     "addCourse": "Add a course",
     "calculate": "Calculate my GPA",
     "clear": "Clear",
@@ -509,6 +513,7 @@
     "exampleLabel": "Example"
   },
   "loan": {
+    "guideTitle": "Loan / EMI calculator — full guide in simple words",
     "amountHint": "The total amount you borrow.",
     "amountLabel": "Loan amount",
     "balanceHeader": "Balance left",
@@ -685,9 +690,25 @@
     "originalAmountLabel": "Amount you have now",
     "originalAmountHint": "The amount after the change, for example 800 after a discount.",
     "originalPercentLabel": "What percent it is",
-    "originalPercentHint": "After a 20% discount you pay 80%, so type 80."
+    "originalPercentHint": "After a 20% discount you pay 80%, so type 80.",
+    "frameOfBefore": "What is ",
+    "frameOfMiddle": "% of ",
+    "frameOfAfter": "?",
+    "frameIsBefore": "",
+    "frameIsMiddle": " is what % of ",
+    "frameIsAfter": "?",
+    "frameChangeBefore": "From ",
+    "frameChangeMiddle": " to ",
+    "frameChangeAfter": "",
+    "frameOriginalBefore": "",
+    "frameOriginalMiddle": " is ",
+    "frameOriginalAfter": "% of what number?",
+    "workOf": "{first}% of {second} = {answer}",
+    "workIs": "{first} is {answer}% of {second}",
+    "workOriginal": "{first} is {second}% of {answer}"
   },
   "salary": {
+    "guideTitle": "Salary calculator — full guide in simple words",
     "annualLabel": "Gross annual salary",
     "calculate": "Calculate my pay",
     "clear": "Clear",
@@ -780,7 +801,13 @@
   "site": {
     "description": "Free everyday calculators — percentage, CGPA, marks, BMI, salary and loans. No sign-up, calculations run in your browser.",
     "name": "AllCalcHub",
-    "tagline": "Free tools, done right"
+    "tagline": "Free tools, done right",
+    "howItWorks": "How it works",
+    "theMaths": "The maths",
+    "theFormula": "The formula",
+    "guide": "Guide",
+    "faq": "FAQ",
+    "keepGoing": "Keep going"
   },
   "scientific": {
     "guideTitle": "Scientific calculator — full guide in simple words",
@@ -865,6 +892,7 @@
     "shared": "Shared!"
   },
   "vat": {
+    "guideTitle": "VAT / GST calculator — full guide in simple words",
     "title": "VAT / GST Calculator",
     "description": "Add VAT or GST to a price, or take the tax out of a price that already includes it — at any rate you enter. Free, no sign-up.",
     "heading": "VAT / GST Calculator",
@@ -1238,7 +1266,7 @@
   "contact": {
     "title": "Contact AllCalcHub",
     "description": "Get in touch with AllCalcHub — report a wrong answer, ask for a new calculator, or tell us about a problem with the site.",
-    "lead": "Found a wrong answer, want a calculator we do not have, or spotted a problem with the site? Tell us — every message is read.",
+    "lead": "Found a wrong answer, want a calculator we do not have, or spotted a problem with the site? Use the form below — it opens your own mail app with the message ready.",
     "noEmailTitle": "No public email address yet",
     "noEmailText": "AllCalcHub is a one-person project and does not publish an email address yet. The form below opens your own mail app with your message already written — you can send it to the address where you found AllCalcHub, or keep it as a note for yourself. Your message is never sent to us automatically; nothing leaves your device until you press send in your own mail app.",
     "nameLabel": "Your name (optional)",
@@ -1263,7 +1291,7 @@
       {
         "heading": "Analytics",
         "paragraphs": [
-          "AllCalcHub uses Google Analytics (Google Analytics 4) to count visits and see which pages people use. Google Analytics sets cookies in your browser and records anonymous information such as the pages you visit, the country you visit from, and the device you use. It does not receive your calculator inputs.",
+          "AllCalcHub uses Google Analytics (Google Analytics 4) to count visits and see which pages people use. Google Analytics sets cookies in your browser and records anonymous information such as the pages you visit, the country you visit from, and the device you use. It also counts button actions in aggregate — for example that a calculation succeeded, a result was copied or shared, or the language was switched — with only the calculator name and language attached. It never receives your calculator inputs or results.",
           "You can block this with a browser setting or an ad blocker — the calculators still work exactly the same."
         ]
       },
@@ -1294,7 +1322,7 @@
       }
     ],
     "updatedLabel": "Last updated",
-    "updatedDate": "8 December 2026"
+    "updatedDate": "1 January 2027"
   },
   "terms": {
     "title": "Terms of Use",

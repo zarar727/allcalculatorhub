@@ -191,7 +191,7 @@ export default function HeaderSearch({ dict, locale, items }: HeaderSearchProps)
         }}
         aria-label={dict.home.searchLabel}
         aria-expanded={mobileOpen}
-        className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/20 bg-white/5 text-lavender-soft transition hover:bg-white/10 md:hidden"
+        className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/20 bg-white/5 text-lavender-soft transition hover:bg-white/10 md:hidden"
       >
         <SearchIcon />
       </button>

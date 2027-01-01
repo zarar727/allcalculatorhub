@@ -7,6 +7,7 @@ import type { CalculatorContent } from "@/lib/calculators/types";
 export const dateContent: CalculatorContent = {
   slug: "date-calculator",
   title: "Date Calculator",
+  seoTitle: "Date Calculator – Days Between Dates",
   description: "Free date calculator: count the days between two dates, or add or subtract days to find the resulting date. No sign-up.",
   formula:
     "Days between two dates is the number of days from the first date to the second — 1 January to 2 January is 1 day, and the same date twice is 0 days. The count is inclusive of the start date and exclusive of the end date, in the usual calendar sense. Adding days moves forward on the real calendar, so month lengths and leap years are handled correctly: 28 February 2024 plus 2 days is 1 March 2024, because 2024 is a leap year.",

@@ -58,25 +58,25 @@ export default function Header({ dict, locale }: HeaderProps) {
         <nav aria-label={dict.nav.calculators} className="ml-auto flex items-center gap-1">
           <Link
             href={base}
-            className="hidden rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:bg-white/5 hover:text-ink md:inline-block"
+            className="hidden min-h-11 items-center rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:bg-white/5 hover:text-ink md:inline-flex"
           >
             {dict.nav.home}
           </Link>
           <Link
             href={`${base}/age-calculator`}
-            className="hidden rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:bg-white/5 hover:text-ink sm:inline-block"
+            className="hidden min-h-11 items-center rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:bg-white/5 hover:text-ink sm:inline-flex"
           >
             {dict.nav.ageCalculator}
           </Link>
           <Link
             href={`${base}/#categories`}
-            className="hidden rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:bg-white/5 hover:text-ink sm:inline-block"
+            className="hidden min-h-11 items-center rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:bg-white/5 hover:text-ink sm:inline-flex"
           >
             {dict.nav.categories}
           </Link>
           <Link
             href={`${base}/#faq`}
-            className="hidden rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:bg-white/5 hover:text-ink sm:inline-block"
+            className="hidden min-h-11 items-center rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:bg-white/5 hover:text-ink sm:inline-flex"
           >
             {dict.nav.faq}
           </Link>

@@ -1,4 +1,7 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useRef, type ReactNode } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 interface CalculatorShellProps {
   title: string;
@@ -13,8 +16,24 @@ interface CalculatorShellProps {
  * Keeps every calculator visually consistent.
  */
 export default function CalculatorShell({ title, description, badge, children }: CalculatorShellProps) {
+  const shellRef = useRef<HTMLElement | null>(null);
+
+  // GA4: a Calculate submit is an attempt; after React settles, a
+  // visible role=alert means validation error, otherwise success.
+  // Only the calculator slug + locale are sent (see lib/analytics).
+  const handleSubmitCapture = () => {
+    trackEvent("calculator_calculate_attempt");
+    window.setTimeout(() => {
+      const hasError = shellRef.current?.querySelector('[role="alert"]') !== null &&
+        shellRef.current?.querySelector('[role="alert"]') !== undefined;
+      trackEvent(hasError ? "calculator_calculate_error" : "calculator_calculate_success");
+    }, 50);
+  };
+
   return (
     <section
+      ref={shellRef}
+      onSubmitCapture={handleSubmitCapture}
       aria-label={title}
       className="relative overflow-hidden rounded-[28px] border border-white/20 bg-gradient-to-br from-white/[0.09] via-white/[0.04] to-brand/[0.07] p-5 shadow-2xl shadow-black/50 backdrop-blur-xl sm:p-9"
     >

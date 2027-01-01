@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 interface ResultActionsProps {
   /** Plain-text result, e.g. "I am 26 years, 1 month and 1 day old …". */
@@ -53,26 +54,34 @@ export default function ResultActions({ text, copyLabel, copiedLabel, shareLabel
   };
 
   const handleCopy = async () => {
-    if (await copyToClipboard(text)) flash("copy");
+    if (await copyToClipboard(text)) {
+      trackEvent("result_copy");
+      flash("copy");
+    }
   };
 
   const handleShare = async () => {
     if (typeof navigator.share === "function") {
       try {
         await navigator.share({ text });
+        trackEvent("result_share");
         flash("share");
       } catch {
         // User cancelled the share sheet, or sharing failed —
         // fall back to copying so the result is still shared.
-        if (await copyToClipboard(text)) flash("copy");
+        if (await copyToClipboard(text)) {
+          trackEvent("result_copy");
+          flash("copy");
+        }
       }
     } else if (await copyToClipboard(text)) {
+      trackEvent("result_copy");
       flash("copy");
     }
   };
 
   const buttonClass =
-    "rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-bold text-ink transition hover:border-lavender/50 hover:bg-white/10 active:translate-y-px";
+    "inline-flex min-h-11 items-center rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-bold text-ink transition hover:border-lavender/50 hover:bg-white/10 active:translate-y-px";
 
   return (
     <div className="mt-4 flex flex-wrap gap-2">

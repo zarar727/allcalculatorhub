@@ -86,9 +86,14 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
   };
 
   const working = (r: PercentageResult): string => {
-    if (r.mode === "of") return `${formatNumber(r.first)}% of ${formatNumber(r.second)} = ${formatNumber(r.answer)}`;
-    if (r.mode === "is") return `${formatNumber(r.first)} is ${formatNumber(r.answer)}% of ${formatNumber(r.second)}`;
-    if (r.mode === "original") return `${formatNumber(r.first)} is ${formatNumber(r.second)}% of ${formatNumber(r.answer)}`;
+    const fill = (tpl: string) =>
+      tpl
+        .replace("{first}", formatNumber(r.first))
+        .replace("{second}", formatNumber(r.second))
+        .replace("{answer}", formatNumber(r.answer));
+    if (r.mode === "of") return fill(dict.workOf);
+    if (r.mode === "is") return fill(dict.workIs);
+    if (r.mode === "original") return fill(dict.workOriginal);
     const sign = r.answer > 0 ? "+" : "";
     const direction =
       r.direction === "increase" ? dict.increase : r.direction === "decrease" ? dict.decrease : dict.noChange;
@@ -162,7 +167,7 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
           <p className="text-[clamp(19px,4.5vw,26px)] font-bold leading-[2.1] text-ink">
             {mode === "of" && (
               <>
-                What is{" "}
+                {dict.frameOfBefore}
                 <input
                   type="text"
                   inputMode="decimal"
@@ -175,7 +180,7 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
                   onChange={(e) => setFirst(e.target.value)}
                   className={blankClass}
                 />
-                % of{" "}
+                {dict.frameOfMiddle}
                 <input
                   type="text"
                   inputMode="decimal"
@@ -188,7 +193,7 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
                   onChange={(e) => setSecond(e.target.value)}
                   className={blankClass}
                 />
-                ?
+                {dict.frameOfAfter}
               </>
             )}
             {mode === "is" && (
@@ -205,7 +210,7 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
                   onChange={(e) => setFirst(e.target.value)}
                   className={blankClass}
                 />
-                is what % of{" "}
+                {dict.frameIsMiddle}
                 <input
                   type="text"
                   inputMode="decimal"
@@ -218,12 +223,12 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
                   onChange={(e) => setSecond(e.target.value)}
                   className={blankClass}
                 />
-                ?
+                {dict.frameIsAfter}
               </>
             )}
             {mode === "change" && (
               <>
-                From{" "}
+                {dict.frameChangeBefore}
                 <input
                   type="text"
                   inputMode="decimal"
@@ -236,7 +241,7 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
                   onChange={(e) => setFirst(e.target.value)}
                   className={blankClass}
                 />
-                to{" "}
+                {dict.frameChangeMiddle}
                 <input
                   type="text"
                   inputMode="decimal"
@@ -249,14 +254,15 @@ export default function PercentageCalculator({ dict }: PercentageCalculatorProps
                   onChange={(e) => setSecond(e.target.value)}
                   className={blankClass}
                 />
+                {dict.frameChangeAfter}
               </>
             )}
             {mode === "original" && (
               <>
                 <input type="text" inputMode="decimal" id="pct-first" name="pct-first" autoComplete="off" aria-label={labels.first} placeholder={labels.firstPlaceholder} value={first} onChange={(e) => setFirst(e.target.value)} className={blankClass} />
-                {" "}is{" "}
+                {dict.frameOriginalMiddle}
                 <input type="text" inputMode="decimal" id="pct-second" name="pct-second" autoComplete="off" aria-label={labels.second} placeholder={labels.secondPlaceholder} value={second} onChange={(e) => setSecond(e.target.value)} className={blankClass} />
-                % of what number?
+                {dict.frameOriginalAfter}
               </>
             )}
           </p>

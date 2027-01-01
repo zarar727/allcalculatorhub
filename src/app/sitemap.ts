@@ -22,26 +22,32 @@ const infoPages = ["about", "contact", "privacy", "terms", "disclaimer"];
  * + trimmed meta descriptions: 2026-12-25. Percentage fix +
  * Global Zakat: 2026-12-27. Deep guides (Age/Date/Scientific/
  * Unit/Bill/Percentage) + expanded related links on every
- * calculator page: 2026-12-28.
+ * calculator page: 2026-12-28. Guides for the remaining 7
+ * calculators (BMI/Compound/Discount/GPA/Loan/Salary/VAT),
+ * percentage sentence frame in ur/hi/ar, section labels in all
+ * languages, seoTitles and GA4 interaction events: 2027-01-01.
+ * NOTE: if this build is deployed after 2027-01-01, bump the
+ * 2027-01-01 dates below to the real deploy date — lastmod must
+ * stay honest.
  */
 const DEFAULT_LAST_MOD = "2026-12-21";
 const lastModBySlug: Record<string, string> = {
-  "age-calculator": "2026-12-28",
-  "percentage-calculator": "2026-12-28",
-  "bmi-calculator": "2026-12-28",
-  "loan-calculator": "2026-12-28",
-  "compound-interest-calculator": "2026-12-28",
-  "discount-calculator": "2026-12-28",
-  "gpa-calculator": "2026-12-28",
-  "date-calculator": "2026-12-28",
-  "salary-calculator": "2026-12-28",
-  "scientific-calculator": "2026-12-28",
-  "unit-converter": "2026-12-28",
-  "vat-gst-calculator": "2026-12-28",
-  "zakat-calculator": "2026-12-28",
-  "bill-split-calculator": "2026-12-28",
-  "marks-percentage-calculator": "2026-12-28",
-  "cgpa-calculator": "2026-12-28",
+  "age-calculator": "2027-01-01",
+  "percentage-calculator": "2027-01-01",
+  "bmi-calculator": "2027-01-01",
+  "loan-calculator": "2027-01-01",
+  "compound-interest-calculator": "2027-01-01",
+  "discount-calculator": "2027-01-01",
+  "gpa-calculator": "2027-01-01",
+  "date-calculator": "2027-01-01",
+  "salary-calculator": "2027-01-01",
+  "scientific-calculator": "2027-01-01",
+  "unit-converter": "2027-01-01",
+  "vat-gst-calculator": "2027-01-01",
+  "zakat-calculator": "2027-01-01",
+  "bill-split-calculator": "2027-01-01",
+  "marks-percentage-calculator": "2027-01-01",
+  "cgpa-calculator": "2027-01-01",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -50,7 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const locale of locales) {
     entries.push({
       url: `${base}/${locale}`,
-      lastModified: "2026-12-25",
+      lastModified: "2027-01-01",
       changeFrequency: "weekly",
       priority: 1,
       alternates: { languages: localeAlternates(base, "") },
@@ -69,7 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const page of infoPages) {
       entries.push({
         url: `${base}/${locale}/${page}`,
-        lastModified: page === "about" ? "2026-12-28" : "2026-12-25",
+        lastModified: page === "about" ? "2026-12-28" : page === "contact" || page === "privacy" ? "2027-01-01" : "2026-12-25",
         changeFrequency: "monthly",
         priority: 0.5,
         alternates: {

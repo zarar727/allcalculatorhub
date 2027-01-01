@@ -165,7 +165,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <Link
               key={s.slug}
               href={`/${locale}/${s.slug}`}
-              className="min-h-[36px] whitespace-nowrap rounded-full border border-white/15 bg-white/[0.04] px-[11px] py-[6px] text-[0.82rem] font-semibold text-lavender transition hover:-translate-y-0.5 hover:border-brand-light hover:bg-brand/15 hover:text-ink hover:shadow-[0_0_18px_rgba(124,92,255,0.45)]"
+              className="min-h-[44px] whitespace-nowrap rounded-full border border-white/15 bg-white/[0.04] px-[11px] py-[6px] text-[0.82rem] font-semibold text-lavender transition hover:-translate-y-0.5 hover:border-brand-light hover:bg-brand/15 hover:text-ink hover:shadow-[0_0_18px_rgba(124,92,255,0.45)]"
             >
               {s.label}
             </Link>
@@ -365,7 +365,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* How it works */}
       <section className="reveal mt-11" aria-labelledby="how-title">
-        <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-brand-light">How it works</p>
+        <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-brand-light">{dict.site.howItWorks}</p>
         <h2 id="how-title" className="mt-2 font-display text-[clamp(1.4rem,4vw,1.9rem)] font-extrabold tracking-[-0.02em]">{dict.home.howTitle}</h2>
         <p className="mt-2 text-muted">{dict.home.howLead}</p>
         <div className="mt-7 grid gap-4 md:grid-cols-3">
@@ -396,7 +396,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* FAQ */}
       <section id="faq" className="reveal mt-11 scroll-mt-24" aria-labelledby="faq-title">
-        <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-brand-light">FAQ</p>
+        <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-brand-light">{dict.site.faq}</p>
         <h2 id="faq-title" className="mt-2 font-display text-[clamp(1.4rem,4vw,1.9rem)] font-extrabold tracking-[-0.02em]">{dict.home.faqTitle}</h2>
         <Faq items={faqs} />
       </section>

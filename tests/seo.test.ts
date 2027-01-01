@@ -39,7 +39,7 @@ describe("sitemap", () => {
     expect(entries.length).toBe(88);
     for (const entry of entries) {
       expect(entry.lastModified).toBeTruthy();
-      expect(String(entry.lastModified)).toMatch(/^2026-12-\d{2}$/);
+      expect(String(entry.lastModified)).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
   });
 });

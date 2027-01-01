@@ -7,6 +7,7 @@ import type { CalculatorContent } from "@/lib/calculators/types";
 export const billContent: CalculatorContent = {
   slug: "bill-split-calculator",
   title: "Bill Split Calculator",
+  seoTitle: "Bill Split Calculator – Split with Tip",
   description: "Free bill split calculator: split a restaurant bill with tip between friends — each person's share, tip included. No sign-up.",
   formula:
     "Tip = bill × tip % ÷ 100, total with tip = bill + tip, and each person pays total ÷ number of people. For example, a bill of Rs. 1,000 with a 10% tip and 4 people is Rs. 100 tip, Rs. 1,100 in total, and Rs. 275 each. If the total does not divide evenly, each share is rounded to 2 decimal places.",

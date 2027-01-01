@@ -7,6 +7,7 @@ import type { CalculatorContent } from "@/lib/calculators/types";
 export const unitsContent: CalculatorContent = {
   slug: "unit-converter",
   title: "Unit Converter",
+  seoTitle: "Unit Converter – Length, Weight, Temperature",
   description: "Free unit converter: length, weight, temperature and volume between metric and imperial units — cm to inches, kg to pounds, °C to °F and more. No sign-up.",
   formula:
     "Length, weight and volume convert through a base unit: the value is multiplied by the 'from' unit's factor and divided by the 'to' unit's factor. For example, 1 mile is 1,609.344 metres, so 2 miles is 3,218.688 metres. Temperature is different because it has an offset, not just a scale: °F = °C × 9/5 + 32, and K = °C + 273.15. So 37°C is 98.6°F.",

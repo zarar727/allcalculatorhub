@@ -117,7 +117,7 @@ export default async function BmiCalculatorPage({ params }: { params: Promise<{ 
 
       {/* How it works */}
       <section className="reveal mt-16" aria-labelledby="how-title">
-        <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-brand-light">How it works</p>
+        <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-brand-light">{dict.site.howItWorks}</p>
         <h2 id="how-title" className="mt-2 text-[clamp(26px,3.6vw,34px)] font-extrabold tracking-tight">
           {dict.bmi.howTitle}
         </h2>
@@ -140,14 +140,14 @@ export default async function BmiCalculatorPage({ params }: { params: Promise<{ 
 
       {/* Formula + example */}
       <section className="reveal mt-16" aria-labelledby="formula-title">
-        <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-brand-light">The maths</p>
+        <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-brand-light">{dict.site.theMaths}</p>
         <h2 id="formula-title" className="mt-2 text-[clamp(26px,3.6vw,34px)] font-extrabold tracking-tight">
           {dict.bmi.formulaTitle}
         </h2>
         <p className="mt-2 max-w-2xl text-muted">{dict.bmi.formulaLead}</p>
         <div className="mt-6 grid gap-4 md:grid-cols-[1.15fr_0.85fr]">
           <div className="rounded-3xl border border-brand-light/40 bg-gradient-to-br from-navy-700 to-navy-900 p-6 shadow-xl sm:p-7">
-            <h3 className="text-lg font-extrabold">The formula</h3>
+            <h3 className="text-lg font-extrabold">{dict.site.theFormula}</h3>
             <code className="mt-3 block overflow-x-auto rounded-xl border border-white/10 bg-navy-950/70 px-4 py-4 text-[15.5px] font-bold text-amber-200">
               {content.formulaCode}
             </code>
@@ -166,9 +166,31 @@ export default async function BmiCalculatorPage({ params }: { params: Promise<{ 
         </p>
       </section>
 
+      {/* Guide */}
+      {content.guide && content.guide.length > 0 && (
+        <section className="reveal mt-16" aria-labelledby="guide-title">
+          <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-brand-light">{dict.site.guide}</p>
+          <h2 id="guide-title" className="mt-2 text-[clamp(26px,3.6vw,34px)] font-extrabold tracking-tight">
+            {dict.bmi.guideTitle}
+          </h2>
+          <div className="mt-6 space-y-4">
+            {content.guide.map((section) => (
+              <article key={section.heading} className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-7">
+                <h3 className="text-lg font-extrabold">{section.heading}</h3>
+                {section.paragraphs.map((para, i) => (
+                  <p key={i} className="mt-3 text-[15.5px] leading-relaxed text-muted">
+                    {para}
+                  </p>
+                ))}
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* FAQ */}
       <section id="faq" className="reveal mt-16 scroll-mt-24" aria-labelledby="faq-title">
-        <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-brand-light">FAQ</p>
+        <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-brand-light">{dict.site.faq}</p>
         <h2 id="faq-title" className="mt-2 text-[clamp(26px,3.6vw,34px)] font-extrabold tracking-tight">
           {dict.bmi.faqTitle}
         </h2>
@@ -177,7 +199,7 @@ export default async function BmiCalculatorPage({ params }: { params: Promise<{ 
 
       {/* Related calculators */}
       <section className="reveal mt-16" aria-labelledby="related-title">
-        <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-brand-light">Keep going</p>
+        <p className="text-[13px] font-extrabold uppercase tracking-[0.16em] text-brand-light">{dict.site.keepGoing}</p>
         <h2 id="related-title" className="mt-2 text-[clamp(26px,3.6vw,34px)] font-extrabold tracking-tight">
           {dict.bmi.relatedTitle}
         </h2>
